@@ -1,0 +1,9 @@
+{
+  "prompt": "Website home page design, desktop browser viewport, flat front-on UI screenshot of a web page, not a photograph of a station. The whole page is one transit wayfinding sign panel in the Kinneir-Calvert and Unimark tradition: matte near-black enamel edge to edge, white clean grotesque sign lettering on a strict modular grid with generous margins, strictly black and white with no colour anywhere. Regions: (1) A slim station band at the top: \"Andriy Tyurnikov\" in medium white type on the left and \"Full-stack product developer \u2014 Kyiv, Ukraine\" on the right of the same line, a thin white rule beneath. (2) The two directions dominate the panel at sign scale, as two equal columns. Each column is headed by a very large square white tile with a black arrow (left column arrow points left, right column arrow points right), taller than the station name, followed by a large heading: \"Reach me\" on the left, \"The work \u2014 Garage\" on the right. Under each heading the destinations form a ruled destination board: each entry is its own full-width row separated by thin white rules, with a small white arrow glyph at the end of the row. Left column rows: \"Andriy.Tyurnikov@gmail.com\", \"Telegram @AndriyTyurnikov\". Right column rows: \"Field of View Map\", \"Ergonomic Typography\", \"NoMoreTopHamburger\", \"Mobile-first Layouts\", \"Glowing Ice\". (3) A thin foot strip under a white rule: small white links \"GitHub\", \"LinkedIn\", \"About\", \"Friends\" on the left, and on the right a small note \"cap height 1.2\u00b0 at your viewing distance\". No gradients, no glow, no 3D perspective, no route colours; one dominant move, the two giant arrow tiles.\n",
+  "createdAt": "2026-10-10T15:33:17.586Z",
+  "tool": "impeccable generate-image",
+  "model": "gpt-image-2.5-flare",
+  "background": "opaque",
+  "outputFormat": "png",
+  "approved": true
+}

@@ -26,3 +26,16 @@ vite.config.ts.timestamp-*
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# Impeccable: regenerable captures, scratch renders and local session state
+.impeccable/review/
+.impeccable/live/
+.impeccable/questions/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+.impeccable/build/*.png
+.impeccable/build/font-match/
+.impeccable/build/scaffold/
+.impeccable/mocks/*
+!.impeccable/mocks/home-sign-c.png
+!.impeccable/mocks/home-sign-c.png.json

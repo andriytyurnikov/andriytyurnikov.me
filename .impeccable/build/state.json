@@ -1,0 +1,336 @@
+{
+  "tool": "build-phase",
+  "version": 2,
+  "startedAt": "2026-10-10T15:32:32.003Z",
+  "comp": ".impeccable/mocks/home-sign-c.png",
+  "direction": "aa7e4fb9",
+  "breakpoint": "1536x1024",
+  "artifact": null,
+  "phase": "responsive",
+  "phases": {
+    "comps": {
+      "status": "closed",
+      "openedAt": "2026-10-10T15:32:32.002Z",
+      "closedAt": "2026-10-10T15:37:14.727Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "3 comps, 1 approved",
+        "approved": ".impeccable/mocks/home-sign-c.png",
+        "at": "2026-10-10T15:37:14.727Z"
+      },
+      "forced": null
+    },
+    "spec": {
+      "status": "closed",
+      "openedAt": "2026-10-10T15:37:14.745Z",
+      "closedAt": "2026-10-10T15:40:25.436Z",
+      "attempts": 2,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "17 regions, 0 plates, 5 text regions measured",
+        "at": "2026-10-10T15:40:25.436Z"
+      },
+      "forced": null
+    },
+    "plates": {
+      "status": "closed",
+      "openedAt": "2026-10-10T15:40:25.436Z",
+      "closedAt": "2026-10-10T16:14:45.870Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no plates owed",
+        "at": "2026-10-10T16:14:45.869Z"
+      },
+      "forced": null
+    },
+    "hero": {
+      "status": "closed",
+      "openedAt": "2026-10-10T16:14:45.870Z",
+      "closedAt": "2026-10-10T16:23:43.478Z",
+      "attempts": 3,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "hero 82% (match)",
+        "score": 0.8249,
+        "verdict": "match",
+        "report": ".impeccable/review/diff/hero/report.json",
+        "sideBySide": "/Users/andriytyurnikov/Code/andriytyurnikov/andriytyurnikov.me/.impeccable/review/diff/hero/side-by-side.png",
+        "worst": [
+          "name drift 52%",
+          "offer drift 55%",
+          "cap-note drift 55%"
+        ],
+        "worstIds": [
+          "name",
+          "offer",
+          "cap-note"
+        ],
+        "worstCrops": [
+          {
+            "id": "name",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.521,
+              "structure": 0.3276,
+              "color": 0.9637,
+              "colorIntersection": 0.9492,
+              "paletteMatch": 0.9716,
+              "detail": 0.4565,
+              "detailRaw": 0.5763,
+              "detailAdded": 0.2396,
+              "bands": 0.4778
+            },
+            "file": ".impeccable/review/diff/hero/regions/name.png"
+          },
+          {
+            "id": "offer",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.5461,
+              "structure": 0.3302,
+              "color": 0.9745,
+              "colorIntersection": 0.9613,
+              "paletteMatch": 0.9815,
+              "detail": 0.5427,
+              "detailRaw": 0.6521,
+              "detailAdded": 0.2188,
+              "bands": 0.56
+            },
+            "file": ".impeccable/review/diff/hero/regions/offer.png"
+          },
+          {
+            "id": "cap-note",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.5549,
+              "structure": 0.3161,
+              "color": 0.9765,
+              "colorIntersection": 0.962,
+              "paletteMatch": 0.9843,
+              "detail": 0.612,
+              "detailRaw": 0.6745,
+              "detailAdded": 0.125,
+              "bands": 0.6095
+            },
+            "file": ".impeccable/review/diff/hero/regions/cap-note.png"
+          }
+        ],
+        "regionVerdicts": {
+          "name": "drift",
+          "offer": "drift",
+          "band-rule": "drift",
+          "arrow-left": "drift",
+          "arrow-right": "drift",
+          "heading-reach": "drift",
+          "heading-work": "drift",
+          "row-email": "drift",
+          "row-telegram": "drift",
+          "row-fov": "drift",
+          "row-typography": "drift",
+          "row-hamburger": "drift",
+          "row-layouts": "drift",
+          "row-ice": "drift",
+          "foot-rule": "match",
+          "foot-links": "drift",
+          "cap-note": "drift"
+        },
+        "at": "2026-10-10T16:23:43.478Z"
+      },
+      "forced": null,
+      "readingsSeen": {
+        "text cap-note: the face renders 30% heavier than the comp's (ink density 0.75 vs 0.57); drop a weight step or use the ranked face": 1,
+        "control row-email: its rule sits 1px into the box in the comp and 71px in the build (+70px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "control row-telegram: its rule sits 1px into the box in the comp and 64px in the build (+63px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "control row-fov: its rule sits 1px into the box in the comp and 73px in the build (+72px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "control row-typography: its rule sits 1px into the box in the comp and 73px in the build (+72px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "control row-hamburger: its rule sits 1px into the box in the comp and 73px in the build (+72px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "control row-layouts: its rule sits 1px into the box in the comp and 73px in the build (+72px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "control row-ice: its rule sits 1px into the box in the comp and 72px in the build (+71px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "text cap-note: letter-spacing is wider than the comp's (gap 0.114 vs 0.074 of the cap height); set letter-spacing to close it by about 1px": 1,
+        "control row-telegram: its rule sits 1px into the box in the comp and 80px in the build (+79px), so the strip is taller than the comp's; match the height, not only the position": 1
+      },
+      "history": [
+        {
+          "at": "2026-10-10T16:20:34.483Z",
+          "score": 0.7969,
+          "worstIds": [
+            "heading-reach",
+            "row-telegram",
+            "row-layouts"
+          ],
+          "regionVerdicts": {
+            "name": "drift",
+            "offer": "drift",
+            "band-rule": "drift",
+            "arrow-left": "drift",
+            "arrow-right": "drift",
+            "heading-reach": "contradicted",
+            "heading-work": "drift",
+            "row-email": "contradicted",
+            "row-telegram": "contradicted",
+            "row-fov": "contradicted",
+            "row-typography": "contradicted",
+            "row-hamburger": "contradicted",
+            "row-layouts": "contradicted",
+            "row-ice": "contradicted",
+            "foot-rule": "match",
+            "foot-links": "contradicted",
+            "cap-note": "drift"
+          },
+          "artifactHash": null
+        },
+        {
+          "at": "2026-10-10T16:23:00.124Z",
+          "score": 0.8239,
+          "worstIds": [
+            "name",
+            "offer",
+            "cap-note"
+          ],
+          "regionVerdicts": {
+            "name": "drift",
+            "offer": "drift",
+            "band-rule": "drift",
+            "arrow-left": "drift",
+            "arrow-right": "drift",
+            "heading-reach": "drift",
+            "heading-work": "drift",
+            "row-email": "drift",
+            "row-telegram": "drift",
+            "row-fov": "drift",
+            "row-typography": "drift",
+            "row-hamburger": "drift",
+            "row-layouts": "drift",
+            "row-ice": "drift",
+            "foot-rule": "match",
+            "foot-links": "drift",
+            "cap-note": "drift"
+          },
+          "artifactHash": null
+        },
+        {
+          "at": "2026-10-10T16:23:43.478Z",
+          "score": 0.8249,
+          "worstIds": [
+            "name",
+            "offer",
+            "cap-note"
+          ],
+          "regionVerdicts": {
+            "name": "drift",
+            "offer": "drift",
+            "band-rule": "drift",
+            "arrow-left": "drift",
+            "arrow-right": "drift",
+            "heading-reach": "drift",
+            "heading-work": "drift",
+            "row-email": "drift",
+            "row-telegram": "drift",
+            "row-fov": "drift",
+            "row-typography": "drift",
+            "row-hamburger": "drift",
+            "row-layouts": "drift",
+            "row-ice": "drift",
+            "foot-rule": "match",
+            "foot-links": "drift",
+            "cap-note": "drift"
+          },
+          "artifactHash": null
+        }
+      ]
+    },
+    "sections": {
+      "status": "closed",
+      "openedAt": "2026-10-10T16:23:43.478Z",
+      "closedAt": "2026-10-10T16:25:06.181Z",
+      "attempts": 1,
+      "notes": [
+        {
+          "at": "2026-10-10T16:25:06.153Z",
+          "text": "sections: the comp is one viewport and the page is that sign; nothing added beyond it. Home metadata title/description rewritten to the full-stack offer the brief records. Corner note carries '≈' per the brief's 'labelled approximate'."
+        }
+      ],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no mechanical gate",
+        "at": "2026-10-10T16:25:06.181Z"
+      },
+      "forced": null
+    },
+    "motion": {
+      "status": "closed",
+      "openedAt": "2026-10-10T16:25:06.181Z",
+      "closedAt": "2026-10-10T16:26:00.389Z",
+      "attempts": 1,
+      "notes": [
+        {
+          "at": "2026-10-10T16:26:00.368Z",
+          "text": "motion: one arrival moment (both sign arrows push out from the sign's middle, 0.9s expo-out, visible from first paint); signature interaction: pointing at any destination row inverts it and lights its direction tile, whose arrow leans the way it points. Movement gated on prefers-reduced-motion: no-preference; inversions remain."
+        }
+      ],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no mechanical gate",
+        "at": "2026-10-10T16:26:00.389Z"
+      },
+      "forced": null
+    },
+    "responsive": {
+      "status": "open",
+      "openedAt": "2026-10-10T16:26:00.389Z",
+      "closedAt": null,
+      "attempts": 6,
+      "notes": [
+        {
+          "at": "2026-10-10T16:33:38.981Z",
+          "text": "responsive: user chose 'Keep angular rem' — comp exact at 1536x1024; other widths keep letter visual angle (rem per tier) and columns flex. User chose 'Whole sign in view' — on short landscape screens foot bottom margin yields first, then tiles shrink to a 6.5rem floor. Compact layout (portrait, height<507): tile beside legend on the side it points. desktop.png is 1440x900 full page."
+        },
+        {
+          "at": "2026-10-10T17:00:25.120Z",
+          "text": "finish review: 3 verdict rounds; every material fix and regression resolved (height budget, row label scale/weight, legend step 1.08, flush inversion with inset, tile stays white, self-hosted face). Phone landscape 844x390 scrolls 36px by design (44px thumb rows, PRODUCT.md handheld rule). Responsive gate left open: user asked twice for own-words comp downgrade, replied 'go on'; reviewer overruled the width-only drift. Reviewer disposition: fix (process gate only)."
+        }
+      ],
+      "gate": {
+        "ok": false,
+        "reasons": [
+          "at desktop width, region name is missing",
+          "at desktop width, region offer is missing",
+          "at desktop width, region heading-reach (text) is contradicted (structure 6%)",
+          "at desktop width, region heading-work (text) is contradicted (structure 13%)"
+        ],
+        "summary": "desktop 65% (contradicted)",
+        "score": 0.6503,
+        "sideBySide": "/Users/andriytyurnikov/Code/andriytyurnikov/andriytyurnikov.me/.impeccable/review/diff/desktop/side-by-side.png",
+        "at": "2026-10-10T16:53:52.547Z"
+      },
+      "forced": null
+    },
+    "review": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    }
+  },
+  "finish": {
+    "disposition": "fix",
+    "at": "2026-10-10T17:00:25.174Z",
+    "phaseAtFinish": "responsive"
+  },
+  "plates": {}
+}

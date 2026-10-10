@@ -35,10 +35,6 @@
 }
 
 @layer components {
-	.ui-photo {
-		@apply w-24 h-24;
-	}
-
 	.ui-link--out {
 		@apply after:content-['_↗'];
 	}

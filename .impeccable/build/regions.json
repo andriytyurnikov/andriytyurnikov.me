@@ -1,0 +1,226 @@
+{
+ "regions": [
+  {
+   "id": "name",
+   "kind": "text",
+   "grid": "A0:B0",
+   "box": {
+    "x": 0.0299,
+    "y": 0.0293,
+    "w": 0.1602,
+    "h": 0.0391
+   },
+   "note": "station band name 'Andriy Tyurnikov', white medium grotesque, top left",
+   "snap": false
+  },
+  {
+   "id": "offer",
+   "kind": "text",
+   "grid": "G0:J0",
+   "box": {
+    "x": 0.6217,
+    "y": 0.0293,
+    "w": 0.3483,
+    "h": 0.0371
+   },
+   "note": "offer line 'Full-stack product developer \u2014 Kyiv, Ukraine', white, right-aligned in the station band",
+   "snap": false
+  },
+  {
+   "id": "band-rule",
+   "kind": "chrome",
+   "grid": "A0:J0",
+   "box": {
+    "x": 0.0299,
+    "y": 0.0742,
+    "w": 0.9401,
+    "h": 0.0068
+   },
+   "note": "thin full-width white rule under the station band",
+   "snap": false
+  },
+  {
+   "id": "arrow-left",
+   "kind": "chrome",
+   "grid": "A1:B3",
+   "box": {
+    "x": 0.0312,
+    "y": 0.124,
+    "w": 0.1458,
+    "h": 0.2139
+   },
+   "note": "large white square tile with a solid black left-pointing sign arrow",
+   "snap": false
+  },
+  {
+   "id": "arrow-right",
+   "kind": "control",
+   "grid": "F1:G3",
+   "box": {
+    "x": 0.5163,
+    "y": 0.124,
+    "w": 0.1426,
+    "h": 0.2139
+   },
+   "note": "large white square tile with a solid black right-pointing sign arrow, links to the Garage",
+   "snap": false
+  },
+  {
+   "id": "heading-reach",
+   "kind": "text",
+   "grid": "A3:D4",
+   "box": {
+    "x": 0.0299,
+    "y": 0.3633,
+    "w": 0.2773,
+    "h": 0.082
+   },
+   "note": "large bold white heading 'Reach me'",
+   "snap": false
+  },
+  {
+   "id": "heading-work",
+   "kind": "text",
+   "grid": "F3:J4",
+   "box": {
+    "x": 0.5163,
+    "y": 0.3633,
+    "w": 0.4551,
+    "h": 0.0918
+   },
+   "note": "large bold white heading 'The work \u2014 Garage'",
+   "snap": false
+  },
+  {
+   "id": "row-email",
+   "kind": "control",
+   "grid": "A4:E5",
+   "box": {
+    "x": 0.0299,
+    "y": 0.4727,
+    "w": 0.4531,
+    "h": 0.0859
+   },
+   "note": "destination row: rule above, 'Andriy.Tyurnikov@gmail.com' left, white arrow glyph at the right end",
+   "snap": false
+  },
+  {
+   "id": "row-telegram",
+   "kind": "control",
+   "grid": "A5:E6",
+   "box": {
+    "x": 0.0299,
+    "y": 0.5557,
+    "w": 0.4531,
+    "h": 0.0869
+   },
+   "note": "destination row: 'Telegram @AndriyTyurnikov', white arrow glyph at the right end, rule above and below",
+   "snap": false
+  },
+  {
+   "id": "row-fov",
+   "kind": "control",
+   "grid": "F4:J5",
+   "box": {
+    "x": 0.5163,
+    "y": 0.4707,
+    "w": 0.4538,
+    "h": 0.0791
+   },
+   "note": "destination row: rule above, 'Field of View Map', arrow glyph at the right end",
+   "snap": false
+  },
+  {
+   "id": "row-typography",
+   "kind": "control",
+   "grid": "F5:J6",
+   "box": {
+    "x": 0.5163,
+    "y": 0.5469,
+    "w": 0.4538,
+    "h": 0.0791
+   },
+   "note": "destination row: 'Ergonomic Typography', arrow glyph at the right end",
+   "snap": false
+  },
+  {
+   "id": "row-hamburger",
+   "kind": "control",
+   "grid": "F6:J7",
+   "box": {
+    "x": 0.5163,
+    "y": 0.623,
+    "w": 0.4538,
+    "h": 0.0791
+   },
+   "note": "destination row: 'NoMoreTopHamburger', arrow glyph at the right end",
+   "snap": false
+  },
+  {
+   "id": "row-layouts",
+   "kind": "control",
+   "grid": "F7:J7",
+   "box": {
+    "x": 0.5163,
+    "y": 0.6992,
+    "w": 0.4538,
+    "h": 0.0801
+   },
+   "note": "destination row: 'Mobile-first Layouts', arrow glyph at the right end",
+   "snap": false
+  },
+  {
+   "id": "row-ice",
+   "kind": "control",
+   "grid": "F7:J8",
+   "box": {
+    "x": 0.5163,
+    "y": 0.7764,
+    "w": 0.4538,
+    "h": 0.082
+   },
+   "note": "destination row: 'Glowing Ice', arrow glyph at the right end, rule below",
+   "snap": false
+  },
+  {
+   "id": "foot-rule",
+   "kind": "chrome",
+   "grid": "A8:J8",
+   "box": {
+    "x": 0.0299,
+    "y": 0.8809,
+    "w": 0.9401,
+    "h": 0.0078
+   },
+   "note": "thin full-width white rule above the foot strip",
+   "snap": false
+  },
+  {
+   "id": "foot-links",
+   "kind": "control",
+   "grid": "A9:C9",
+   "box": {
+    "x": 0.0299,
+    "y": 0.9102,
+    "w": 0.2656,
+    "h": 0.0332
+   },
+   "note": "small white links 'GitHub  LinkedIn  About  Friends' in the foot strip",
+   "snap": false
+  },
+  {
+   "id": "cap-note",
+   "kind": "text",
+   "grid": "H9:J9",
+   "box": {
+    "x": 0.7767,
+    "y": 0.9121,
+    "w": 0.1934,
+    "h": 0.0293
+   },
+   "note": "small white note 'cap height 1.2\u00b0 at your viewing distance', bottom right",
+   "snap": false
+  }
+ ],
+ "allowUncovered": true
+}

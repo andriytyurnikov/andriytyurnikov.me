@@ -23,9 +23,9 @@ export const DEFAULT_METADATA = {
 /** @type {Record<string, { title: string, description: string }>} */
 export const METADATA = {
 	'/(home)': {
-		title: 'Andriy Tyurnikov — Web Developer in Kyiv, Ukraine',
+		title: 'Andriy Tyurnikov — Full-stack Product Developer in Kyiv, Ukraine',
 		description:
-			'Web developer in Kyiv, Ukraine. Generalist and tweaker interested in typography, interfaces and systems.'
+			'Full-stack product developer in Kyiv, Ukraine. Write by email or Telegram, or open the Garage: research on sizing the web by visual angle.'
 	},
 	'/(home)/(navbar)/about': {
 		title: 'About — Andriy Tyurnikov',
