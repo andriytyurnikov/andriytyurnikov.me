@@ -41,6 +41,60 @@ typography:
     fontWeight: 500
     lineHeight: 1
     letterSpacing: "-0.015em"
+  featured:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "5rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  pillars:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.01em"
+  row-title:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "1.625rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.005em"
+  row-claim:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "normal"
+  row-title-compact:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.005em"
+  row-claim-compact:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "normal"
+  nav-label:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "normal"
+  nav-label-rail:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "normal"
+  nav-label-strip:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "normal"
 rounded:
   none: "0"
 spacing:
@@ -58,6 +112,17 @@ spacing:
   tile: "9.25rem"
   panel: "42.6rem"
   measure: "80rem"
+  tile-featured: "8.75rem"
+  tile-featured-min: "7.25rem"
+  tile-gap-featured: "1.5rem"
+  board-row: "3.75rem"
+  board-row-compact: "4.5rem"
+  board: "32.125rem"
+  navbar: "4rem"
+  rail: "4.5rem"
+  rail-cell: "3.5rem"
+  strip: "3.125rem"
+  strip-cell: "2.25rem"
 components:
   destination-row:
     backgroundColor: "{colors.enamel}"
@@ -93,11 +158,48 @@ components:
   foot-link-hover:
     backgroundColor: "{colors.paint}"
     textColor: "{colors.enamel}"
+  featured-departure:
+    textColor: "{colors.paint}"
+    typography: "{typography.featured}"
+    size: "{spacing.tile-featured}"
+  departure-row:
+    backgroundColor: "{colors.enamel}"
+    textColor: "{colors.paint}"
+    typography: "{typography.row-title}"
+    rounded: "{rounded.none}"
+    height: "{spacing.board-row}"
+  departure-row-hover:
+    backgroundColor: "{colors.paint}"
+    textColor: "{colors.enamel}"
+  departure-row-compact:
+    typography: "{typography.row-title-compact}"
+    height: "{spacing.board-row-compact}"
+    padding: "1rem 0"
+  navbar-item:
+    backgroundColor: "{colors.enamel}"
+    textColor: "{colors.paint}"
+    typography: "{typography.nav-label}"
+    rounded: "{rounded.none}"
+    height: "{spacing.navbar}"
+  navbar-item-current:
+    backgroundColor: "{colors.paint}"
+    textColor: "{colors.enamel}"
+  navbar-item-hover:
+    backgroundColor: "{colors.paint}"
+    textColor: "{colors.enamel}"
+  navbar-item-rail:
+    typography: "{typography.nav-label-rail}"
+    height: "{spacing.rail-cell}"
+    width: "{spacing.rail}"
+  navbar-item-strip:
+    typography: "{typography.nav-label-strip}"
+    height: "{spacing.strip-cell}"
+    padding: "0 0.75rem"
 ---
 
 # Design System: Andriy Tyurnikov
 
-> **Adoption.** This is the site's design system going forward, but only the home page (`/`, `src/routes/(home)/+page.svelte`) implements it so far. The Garage, About and Friends still carry the incumbent look (Tailwind, IBM Plex, sky and yellow) and do not conform yet; they move into this world later. Until then the tokens are scoped to the sign (`.sign` custom properties), not `:root`.
+> **Adoption.** This is the site's design system going forward. The home page (`/`) and the Garage index (`/garage`) implement it, and the navbar shell (`src/routes/(home)/(navbar)/+layout.svelte`) frames About, Friends and every Garage article in it. The content inside that shell does not conform yet: Garage article bodies, `/about` and `/friends` keep their incumbent look (Tailwind, IBM Plex, sky and yellow; the shell's `<main>` keeps its incumbent classes on purpose) until each is redone. The world is opted into by the `.ui-sign` class (`src/styles/home.css`, `@layer components`), which carries the shared tokens (`--enamel`, `--paint`, `--rule`, `--ease-out`), `color-scheme: dark`, Inter Tight and selection; `html:has(.ui-sign)` paints the page ground enamel. Layout tokens (edge, gutter, row, tile, tile-gap) live on each surface's own root, not `:root`.
 
 ## Overview
 
@@ -107,11 +209,13 @@ The site is a directional sign read at a distance. One matte near-black enamel p
 
 The density is low and the hierarchy blunt: a slim station band, then directions at sign scale, then a foot strip. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.
 
+The same sign carries on past the front door. The Garage is a platform departure board: one featured departure at sign scale, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.
+
 The sign also documents itself. A small corner note reads the legend's cap height in degrees from the size actually rendered, labelled approximate. The research the site argues for is visible in its own measurements.
 
 **Key Characteristics:**
 - One enamel panel, one paint colour, one grotesque.
-- Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most.
+- Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most, the Garage's single featured departure at 5rem.
 - Square white arrow tiles with heavy drawn arrows; thin white rules between every band and row.
 - One interactive state: inversion to the white panel.
 - Arrows are the only things that move.
@@ -131,7 +235,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 
 ## Typography
 
-**Display Font:** Inter Tight, self-hosted woff2 under SIL OFL (`static/fonts/inter-tight-latin.woff2`, plus `inter-tight-approx.woff2` carrying only U+2248 "≈"), weights 500–700, `font-display: swap`, preloaded.
+**Display Font:** Inter Tight, self-hosted woff2 under SIL OFL (`static/fonts/inter-tight-latin.woff2`, plus `inter-tight-approx.woff2` carrying only U+2248 "≈"), weights 500–700, `font-display: swap`, declared once in `src/styles/home.css` and preloaded by the home page and the navbar shell.
 **Body Font:** the same Inter Tight. One grotesque for everything.
 **Fallback:** "Inter Tight Fallback", an Arial/Helvetica/Liberation Sans local face at `size-adjust: 94.5%`, so a fallback frame is never wider than Inter Tight and cannot overrun a nowrap legend or label.
 
@@ -144,11 +248,16 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 - **Offer** (600, 1.125rem, line-height 1.3): the band's role and place; it may wrap after the dash, never inside the place name.
 - **Foot** (600, 0.9375rem): secondary links in the foot strip.
 - **Note** (500, 0.75rem, -0.015em): the computed cap-height note. This is the floor; nothing is set smaller.
+- **Featured** (700, 5rem max, line-height 1, -0.02em, nowrap): the Garage's featured departure ("The Ergonomic Web"), `min(5rem, room × fit)` where room is the board width less the tile and its gap. The one size above the legend; see the Legend Height Rule.
+- **Pillars** (700, 1.5rem max, line-height 1.3, -0.01em, `text-wrap: balance`): the line under the featured departure, `max(1rem, min(1.5rem, room × fit))`; one line while it fits, wrapping rather than shrinking below 1rem.
+- **Row Title** (700, 1.625rem, -0.005em): departure-row titles on the Garage board; 1.375rem in the compact board.
+- **Row Claim** (500, 1.25rem, line-height 1.3, `text-wrap: pretty`): the one line on what an experiment proves; 1rem in the compact board.
+- **Nav Label** (600; 1rem in the bottom bar, 0.875rem in the side rail, 1.25rem in the top strip): navbar destinations.
 
 Every text line box is trimmed to cap height and alphabetic baseline (`text-box: trim-both cap alphabetic`), so rules and gaps measure from ink, not from leading.
 
 ### Named Rules
-**The Legend Height Rule.** Legends are 4rem at most, and the two legends on one panel differ by at most one size step (×1.08). A legend steps down only when its words would overrun its column, computed from measured em widths of the set text in Inter Tight (fit factor = 0.99 / measured em width). The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to.
+**The Legend Height Rule.** Legends are 4rem at most, and the two legends on one panel differ by at most one size step (×1.08). A legend steps down only when its words would overrun its column, computed from measured em widths of the set text in Inter Tight (fit factor = 0.99 / measured em width). The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. **Exception: the featured departure.** A board's single featured departure, standing alone beside its tile with no second legend to match, reaches 5rem, fitted by the same measured-em method.
 
 **The One Grotesque Rule.** One family, weights 500–700. No second face, no italic, no mono, no system display face.
 
@@ -168,6 +277,17 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Touch targets.** On coarse pointers foot links extend to a full-height target (1.0625rem block padding) without changing their visual position.
 
+**Garage board.** One column inside the `measure`, side margin `edge` (1.875rem), 2rem above and 3rem below. The featured departure (an 8.75rem tile, a 1.5rem gap, then featured and pillars 1.6875rem apart, starting 0.875rem below the tile's top) sits 1.375rem above the departure rows. Row pitch is 3.75rem (`board-row`). Each row is three columns, title, claim and arrow, 1rem apart. The title column is `min(21.25rem, 100cqi − longest claim − 3.625rem)`, so claims stay on one line and the title column gives way first. When the board is narrower than 47.5rem (container query) each claim drops under its title, 0.625rem below it, with 1rem block padding.
+
+**Garage height budget.** The board needs the bar (3.125rem under the laptop top strip, otherwise 0) plus 32.125rem (`board`). On a shorter landscape screen it gives way in order: (1) the tile, 8.75rem down to 7.25rem; (2) the space above and below the departure (up to 1.125rem, two-thirds from above, one-third from below); (3) row pitch, 3.75rem down to 3.25rem. Past that the page scrolls; lettering never shrinks.
+
+**Compact board.** In portrait, or at 506px or less on either axis, the budget is off and the page scrolls. The edge is 1.25rem and the top padding 1.5rem; the tile is clamp(3.5rem, 13cqi, 5rem) with a 1rem gap and stands beside the featured departure, the pillars run full width beneath (1.25rem below), and every row stacks its claim under its title at 1.375rem/1rem with a 4.5rem (`board-row-compact`) pitch.
+
+**Navbar placements.** The shell places the bar where the ergonomic research puts it, and the sign world only sets its size and lettering:
+- *Portrait:* a bottom bar of equal columns, 4rem tall plus the bottom safe-area inset, a rule on top, inset 1.25rem from the sides.
+- *Landscape under 1200px:* a right rail 4.5rem wide plus the right safe-area inset, destinations stacked at the bottom (1.25rem block padding), a rule on its left, cells 3.5rem tall.
+- *Landscape at 1200px and up:* a top strip 3.125rem tall with a rule beneath, inside the same margins as the board (`max(1.875rem, (100% − 80rem) / 2)`); cells 2.25rem tall with 0.75rem inline padding, 0.5rem apart, standing on the rule. The first cell is pulled out by its padding so its letters, not its cell, start on the page edge.
+
 ### Named Rules
 **The Budget Order Rule.** When height runs short, give back space in the recorded order and only down to the recorded floors. Below the floors, change layout (compact sign); never shrink lettering to fit height.
 
@@ -180,7 +300,7 @@ None. The sign is a single flat enamel plane with paint on it. There are no shad
 
 ## Shapes
 
-Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none`). Rules are full-width hairlines at 0.125rem, drawn above every destination row and closing the list beneath, under the station band and over the foot strip. Arrow tiles are true squares (aspect-ratio 1). The tile arrow is a heavy, flat-ended filled chevron-and-shaft drawn in SVG (viewBox 100, filling the tile); the row arrow is a stroked line arrow (viewBox 24, stroke 3, 1.625rem). Arrows are drawn, never typed glyphs.
+Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none`). Rules are full-width hairlines at 0.125rem, drawn above every destination row and closing the list beneath, under the station band and over the foot strip. Arrow tiles are true squares (aspect-ratio 1). The tile arrow is a heavy, flat-ended filled chevron-and-shaft drawn in SVG (viewBox 100, filling the tile); the row arrow is a stroked line arrow (viewBox 24, stroke 3, 1.625rem). Arrows are drawn, never typed glyphs. Both paths are shared from `src/lib/sign/arrows.js` (`SIGN_ARROW`, pointing right and mirrored with `scale: -1 1`; `ROW_ARROW`).
 
 ## Components
 
@@ -205,9 +325,29 @@ Name on the left, offer on the right, aligned on their last baselines, a rule be
 ### Foot Strip
 Under a rule: secondary links (GitHub, LinkedIn, About, Friends) on the left at `foot` size, the computed cap-height note on the right. Foot links invert to a paint panel on hover and focus exactly as rows do, with a 0.5rem hit pad that does not shift their position.
 
+### Featured Departure
+The Garage's starting point: a paint arrow tile with the featured legend beside it and the pillars line beneath.
+- **Size:** tile `tile-featured` (8.75rem), giving to `tile-featured-min` (7.25rem) under the Garage budget; `tile-gap-featured` (1.5rem) to the text.
+- **Linking:** the whole tile-and-text block is one link.
+- **Hover / Focus:** the tile stays white and its arrow leans 7% the way it points; the text does not invert. Focus is a `rule` (0.125rem) paint outline drawn inside the link box (offset −0.125rem), flush with the board column.
+
+### Departure Row
+A destination row that says what it proves: title, claim, stroked arrow, ruled above and closed beneath like every destination row.
+- **Height:** `board-row` (3.75rem) pitch less the rule, giving to 3.25rem under the budget; `board-row-compact` (4.5rem) in the compact board, with 1rem block padding whenever the claim sits under the title.
+- **Type:** Row Title and Row Claim; arrow 1.625rem, stroke 3.
+- **Hover / Focus:** the Inversion Rule, exactly as the Destination Row: a paint panel flush with the rules, enamel type (0.12s ease-out); the title and arrow step `inset` (0.375rem) inside. The claim holds still.
+
+### Navbar
+The site's wayfinding strip on every page inside the shell: Home, Garage, Friends, About, in Nav Label type on enamel behind a thin rule. No icons.
+- **Placement:** bottom bar, right rail or top strip (see Layout).
+- **Current destination:** an inverted paint cell. The destination's own page carries `aria-current="page"`; an article inside a section marks the section `aria-current="true"`. Home is never marked from inside the shell.
+- **Hover:** the cell inverts (0.12s ease-out).
+- **Focus:** the cell inverts and adds an enamel `rule` (0.125rem) ring at −0.25rem offset inside it, so focus stays visible on the current cell and never reads as a second current page.
+- **Cells:** equal columns, 4rem tall in the bottom bar; 3.5rem tall in the rail; 2.25rem tall with 0.75rem inline padding in the strip.
+
 ### Motion
 - **Arrival (once):** both tile arrows push outward from the middle of the sign, away from each other (from 9% inward, 0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).
-- **Lean:** tile arrow translates 7% the way it points (0.3s, same easing).
+- **Lean:** tile arrow translates 7% the way it points (0.3s, same easing). On the Garage the single featured arrow pushes out from 9% behind and leans when the departure is hovered or focused.
 - **Inset step:** row label and arrow translate 0.375rem (0.3s, same easing).
 - All movement is gated on `prefers-reduced-motion: no-preference`; the colour inversions stay for everyone.
 
@@ -220,12 +360,14 @@ Under a rule: secondary links (GitHub, LinkedIn, About, Friends) on the left at 
 
 ### Do:
 - **Do** set every size in rem and reason about it in degrees (1° ≈ 2.4rem); state measured figures as approximate (≈).
-- **Do** keep legends at 4rem or less, with the two legends on one panel within one step (×1.08) of each other, stepping down only when the words would overrun the column.
+- **Do** keep legends at 4rem or less, with the two legends on one panel within one step (×1.08) of each other, stepping down only when the words would overrun the column; only a board's single featured departure reaches 5rem.
 - **Do** present destinations as ruled rows ending in a drawn line arrow, with rules at 0.125rem.
 - **Do** invert to the paint panel, flush with the rules, for hover and focus; step the label and arrow 0.375rem inside.
 - **Do** give back height in the recorded budget order and switch to the compact sign below 31rem; keep 2.75rem (44px) compact row pitch on phones even if landscape scrolls.
 - **Do** keep the Arial-metric fallback at size-adjust 94.5% wherever Inter Tight sets nowrap text.
 - **Do** gate every movement on prefers-reduced-motion.
+- **Do** mark the current navbar destination as an inverted paint cell with `aria-current`, and give focus an enamel ring inside the cell (−0.25rem) on top of the inversion.
+- **Do** keep row claims to one line beside their titles while they fit, giving way in the title column first and dropping the claim under the title below 47.5rem.
 
 ### Don't:
 - **Don't** introduce a third colour, a tint, a gradient or translucency on the panel.

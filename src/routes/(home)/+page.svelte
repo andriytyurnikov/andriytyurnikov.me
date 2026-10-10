@@ -1,5 +1,6 @@
 <script>
 	import { asset, resolve } from '$app/paths';
+	import { ROW_ARROW, SIGN_ARROW } from '#lib/sign/arrows.js';
 
 	// Letter heights follow the site's angular model: rem tracks visual angle across device
 	// tiers, and 1° ≈ 2.4rem (see breakpoints.root.rem.css). Headings are set at 4rem, as a
@@ -85,13 +86,13 @@
 
 {#snippet signArrow()}
 	<svg class="sign-arrow" viewBox="0 0 100 100" aria-hidden="true">
-		<path d="M13 42H63L37 16H57L91 50L57 84H37L63 58H13Z" />
+		<path d={SIGN_ARROW} />
 	</svg>
 {/snippet}
 
 {#snippet rowArrow()}
 	<svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true">
-		<path d="M1 12H21.5M12.5 3L21.5 12L12.5 21" />
+		<path d={ROW_ARROW} />
 	</svg>
 {/snippet}
 
@@ -108,7 +109,7 @@
 	</ul>
 {/snippet}
 
-<div class="sign h-card" style="--heading-max: {HEADING_MAX_REM}rem; {fitStyle}">
+<div class="sign ui-sign h-card" style="--heading-max: {HEADING_MAX_REM}rem; {fitStyle}">
 	<header class="band">
 		<h1 class="name p-name">Andriy Tyurnikov</h1>
 		<p class="offer">
@@ -145,54 +146,13 @@
 </div>
 
 <style>
-	/* Inter Tight, self-hosted (SIL OFL, static/fonts/InterTight-OFL.txt): Google's latin subset, plus ≈. */
-	@font-face {
-		font-family: 'Inter Tight';
-		font-weight: 500 700;
-		font-display: swap;
-		src: url('/fonts/inter-tight-latin.woff2') format('woff2');
-		unicode-range:
-			U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-			U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-	}
-
-	@font-face {
-		font-family: 'Inter Tight';
-		font-weight: 500 700;
-		font-display: swap;
-		src: url('/fonts/inter-tight-approx.woff2') format('woff2');
-		unicode-range: U+2248;
-	}
-
-	/*
-	 * Until it arrives: Arial-metric faces scaled to 94.5%, at which every nowrap legend and
-	 * label set in them is no wider than in Inter Tight, so a fallback frame can't overrun.
-	 */
-	@font-face {
-		font-family: 'Inter Tight Fallback';
-		font-weight: 400 599;
-		src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
-		size-adjust: 94.5%;
-	}
-
-	@font-face {
-		font-family: 'Inter Tight Fallback';
-		font-weight: 600 900;
-		src:
-			local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'),
-			local('Liberation Sans Bold'), local('LiberationSans-Bold');
-		size-adjust: 94.5%;
-	}
-
 	/*
 	 * A wayfinding sign: one enamel panel, white lettering in one grotesque, white arrow
 	 * tiles and thin white rules. Nothing else. Every size is in rem, so the sign keeps its
-	 * visual angle across device tiers; the rem itself is set per tier in home.css.
+	 * visual angle across device tiers; the rem itself is set per tier in home.css, and the
+	 * sign's paints, face and rule come from .ui-sign there.
 	 */
 	.sign {
-		--enamel: #080808;
-		--paint: #f6f6f6;
-		--rule: 0.125rem;
 		--edge: 1.875rem;
 		--gutter: 2rem;
 		--row: 3.25rem;
@@ -221,9 +181,7 @@
 			var(--tile-give-b)
 		);
 		--tile: calc(9.25rem - var(--give-tile-a) - var(--give-tile-b));
-		--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-		color-scheme: dark;
 		display: grid;
 		grid-template-rows: auto 1fr auto;
 		min-height: 100dvh;
@@ -231,21 +189,7 @@
 		padding-top: max(1.25rem, env(safe-area-inset-top));
 		padding-inline: max(var(--edge), env(safe-area-inset-left), (100% - 80rem) / 2)
 			max(var(--edge), env(safe-area-inset-right), (100% - 80rem) / 2);
-		background: var(--enamel);
-		color: var(--paint);
-		font-family: 'Inter Tight', 'Inter Tight Fallback', sans-serif;
 		font-weight: 650;
-		line-height: 1;
-		-webkit-font-smoothing: antialiased;
-	}
-
-	:global(html:has(.sign)) {
-		background: #080808;
-	}
-
-	.sign ::selection {
-		background: var(--paint);
-		color: var(--enamel);
 	}
 
 	/* Trim every line box to cap height and baseline, so rules and gaps measure from ink. */

@@ -1,0 +1,12 @@
+{
+  "prompt": "Website page design, desktop browser viewport, flat front-on UI screenshot of a web page, not a photograph and not a poster. Same visual system as the reference image: one matte near-black enamel panel edge to edge, white sign lettering in one bold neo-grotesque, white square tiles carrying solid black sign arrows, thin white rules. Nothing else: no colour, no shadow, no gradient, no photographs, no icons other than arrows. Take only palette, type and component character from the reference; do not copy its content (no \"Reach me\", no email address, no \"The work\" heading). The page is the Garage index of a developer's research notebook, drawn as a platform departure indicator. Regions top to bottom: (1) Navigation strip across the top: four white labels \"Home\", \"Garage\", \"Friends\", \"About\" along the left, \"Garage\" active: inverted to a white cell with black type; a thin white rule beneath. (2) Featured departure, the dominant move: a giant white square tile with a solid black right-pointing sign arrow on the left, and to its right the very large bold white heading \"The Ergonomic Web\", with a white line beneath it \"Four pillars: field of view, device form factors, typography, handedness\". (3) Five full-width ruled destination rows below, thin white rules between them, each with a bold white title on the left, a short regular white claim in a second column, and a white arrow at the right end: \"Field of View Map\" \u2014 \"Composition zoned by visual acuity\"; \"Ergonomic Typography\" \u2014 \"Type sized by angle at the eye\"; \"NoMoreTopHamburger\" \u2014 \"Bottom navigation within thumb reach\"; \"Mobile-first Layouts\" \u2014 \"Layouts from device categories and finger reach\"; \"Glowing Ice\" \u2014 \"Rule-driven page transitions for SvelteKit\". (4) A thin white rule closes the board near the bottom; empty enamel below.\n",
+  "createdAt": "2026-10-10T17:13:48.585Z",
+  "tool": "impeccable generate-image",
+  "model": "gpt-image-2.5-flare",
+  "background": "opaque",
+  "outputFormat": "png",
+  "refs": [
+    ".impeccable/review/comp-size.png"
+  ],
+  "approved": true
+}

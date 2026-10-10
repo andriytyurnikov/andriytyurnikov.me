@@ -1,225 +1,145 @@
 {
  "regions": [
   {
-   "id": "name",
-   "kind": "text",
-   "grid": "A0:B0",
-   "box": {
-    "x": 0.0299,
-    "y": 0.0293,
-    "w": 0.1602,
-    "h": 0.0391
-   },
-   "note": "station band name 'Andriy Tyurnikov', white medium grotesque, top left",
-   "snap": false
+   "id": "nav-home",
+   "kind": "control",
+   "grid": "A0:A0",
+   "note": "navbar label 'Home', white medium grotesque"
   },
   {
-   "id": "offer",
-   "kind": "text",
-   "grid": "G0:J0",
-   "box": {
-    "x": 0.6217,
-    "y": 0.0293,
-    "w": 0.3483,
-    "h": 0.0371
-   },
-   "note": "offer line 'Full-stack product developer \u2014 Kyiv, Ukraine', white, right-aligned in the station band",
-   "snap": false
+   "id": "nav-garage",
+   "kind": "control",
+   "grid": "B0:B0",
+   "note": "navbar label 'Garage', current page: inverted white cell with black type"
   },
   {
-   "id": "band-rule",
+   "id": "nav-friends",
+   "kind": "control",
+   "grid": "C0:C0",
+   "note": "navbar label 'Friends', white"
+  },
+  {
+   "id": "nav-about",
+   "kind": "control",
+   "grid": "D0:D0",
+   "note": "navbar label 'About', white"
+  },
+  {
+   "id": "nav-rule",
    "kind": "chrome",
    "grid": "A0:J0",
+   "snap": false,
    "box": {
-    "x": 0.0299,
-    "y": 0.0742,
-    "w": 0.9401,
-    "h": 0.0068
+    "x": 0.0286,
+    "y": 0.0664,
+    "w": 0.9427,
+    "h": 0.0088
    },
-   "note": "thin full-width white rule under the station band",
-   "snap": false
+   "note": "thin full-width white rule under the navbar strip"
   },
   {
-   "id": "arrow-left",
-   "kind": "chrome",
+   "id": "tile",
+   "kind": "control",
    "grid": "A1:B3",
+   "snap": false,
    "box": {
-    "x": 0.0312,
-    "y": 0.124,
-    "w": 0.1458,
-    "h": 0.2139
+    "x": 0.028,
+    "y": 0.1211,
+    "w": 0.1393,
+    "h": 0.2109
    },
-   "note": "large white square tile with a solid black left-pointing sign arrow",
-   "snap": false
+   "note": "large white square tile with a solid black right-pointing sign arrow, links to the overview"
   },
   {
-   "id": "arrow-right",
-   "kind": "control",
-   "grid": "F1:G3",
-   "box": {
-    "x": 0.5163,
-    "y": 0.124,
-    "w": 0.1426,
-    "h": 0.2139
-   },
-   "note": "large white square tile with a solid black right-pointing sign arrow, links to the Garage",
-   "snap": false
-  },
-  {
-   "id": "heading-reach",
+   "id": "featured-title",
    "kind": "text",
-   "grid": "A3:D4",
+   "grid": "B1:I2",
+   "note": "featured departure heading 'The Ergonomic Web', very large bold white grotesque",
+   "snap": false,
    "box": {
-    "x": 0.0299,
-    "y": 0.3633,
-    "w": 0.2773,
-    "h": 0.082
-   },
-   "note": "large bold white heading 'Reach me'",
-   "snap": false
+    "x": 0.1875,
+    "y": 0.1406,
+    "w": 0.709,
+    "h": 0.1191
+   }
   },
   {
-   "id": "heading-work",
+   "id": "featured-pillars",
    "kind": "text",
-   "grid": "F3:J4",
+   "grid": "B2:J3",
+   "snap": false,
    "box": {
-    "x": 0.5163,
-    "y": 0.3633,
-    "w": 0.4551,
-    "h": 0.0918
+    "x": 0.1895,
+    "y": 0.2617,
+    "w": 0.7891,
+    "h": 0.0488
    },
-   "note": "large bold white heading 'The work \u2014 Garage'",
-   "snap": false
-  },
-  {
-   "id": "row-email",
-   "kind": "control",
-   "grid": "A4:E5",
-   "box": {
-    "x": 0.0299,
-    "y": 0.4727,
-    "w": 0.4531,
-    "h": 0.0859
-   },
-   "note": "destination row: rule above, 'Andriy.Tyurnikov@gmail.com' left, white arrow glyph at the right end",
-   "snap": false
-  },
-  {
-   "id": "row-telegram",
-   "kind": "control",
-   "grid": "A5:E6",
-   "box": {
-    "x": 0.0299,
-    "y": 0.5557,
-    "w": 0.4531,
-    "h": 0.0869
-   },
-   "note": "destination row: 'Telegram @AndriyTyurnikov', white arrow glyph at the right end, rule above and below",
-   "snap": false
+   "note": "white line under the heading: 'Four pillars: field of view, device form factors, typography, handedness'"
   },
   {
    "id": "row-fov",
    "kind": "control",
-   "grid": "F4:J5",
+   "grid": "A3:J4",
+   "snap": false,
    "box": {
-    "x": 0.5163,
-    "y": 0.4707,
-    "w": 0.4538,
-    "h": 0.0791
+    "x": 0.0286,
+    "y": 0.3555,
+    "w": 0.9427,
+    "h": 0.0889
    },
-   "note": "destination row: rule above, 'Field of View Map', arrow glyph at the right end",
-   "snap": false
+   "note": "destination row: rule above, bold 'Field of View Map' left, claim 'Composition zoned by visual acuity' in a second column, white arrow at the right end"
   },
   {
    "id": "row-typography",
    "kind": "control",
-   "grid": "F5:J6",
+   "grid": "A4:J5",
+   "snap": false,
    "box": {
-    "x": 0.5163,
-    "y": 0.5469,
-    "w": 0.4538,
-    "h": 0.0791
+    "x": 0.0286,
+    "y": 0.4443,
+    "w": 0.9427,
+    "h": 0.083
    },
-   "note": "destination row: 'Ergonomic Typography', arrow glyph at the right end",
-   "snap": false
+   "note": "destination row: bold 'Ergonomic Typography', claim 'Type sized by angle at the eye', arrow at the right end"
   },
   {
    "id": "row-hamburger",
    "kind": "control",
-   "grid": "F6:J7",
+   "grid": "A5:J6",
+   "snap": false,
    "box": {
-    "x": 0.5163,
-    "y": 0.623,
-    "w": 0.4538,
-    "h": 0.0791
+    "x": 0.0286,
+    "y": 0.5273,
+    "w": 0.9427,
+    "h": 0.0898
    },
-   "note": "destination row: 'NoMoreTopHamburger', arrow glyph at the right end",
-   "snap": false
+   "note": "destination row: bold 'NoMoreTopHamburger', claim 'Bottom navigation within thumb reach', arrow at the right end"
   },
   {
    "id": "row-layouts",
    "kind": "control",
-   "grid": "F7:J7",
+   "grid": "A6:J7",
+   "snap": false,
    "box": {
-    "x": 0.5163,
-    "y": 0.6992,
-    "w": 0.4538,
-    "h": 0.0801
+    "x": 0.0286,
+    "y": 0.6172,
+    "w": 0.9427,
+    "h": 0.0908
    },
-   "note": "destination row: 'Mobile-first Layouts', arrow glyph at the right end",
-   "snap": false
+   "note": "destination row: bold 'Mobile-first Layouts', claim 'Layouts from device categories and finger reach', arrow at the right end"
   },
   {
    "id": "row-ice",
    "kind": "control",
-   "grid": "F7:J8",
+   "grid": "A7:J8",
+   "snap": false,
    "box": {
-    "x": 0.5163,
-    "y": 0.7764,
-    "w": 0.4538,
-    "h": 0.082
+    "x": 0.0286,
+    "y": 0.708,
+    "w": 0.9427,
+    "h": 0.0957
    },
-   "note": "destination row: 'Glowing Ice', arrow glyph at the right end, rule below",
-   "snap": false
-  },
-  {
-   "id": "foot-rule",
-   "kind": "chrome",
-   "grid": "A8:J8",
-   "box": {
-    "x": 0.0299,
-    "y": 0.8809,
-    "w": 0.9401,
-    "h": 0.0078
-   },
-   "note": "thin full-width white rule above the foot strip",
-   "snap": false
-  },
-  {
-   "id": "foot-links",
-   "kind": "control",
-   "grid": "A9:C9",
-   "box": {
-    "x": 0.0299,
-    "y": 0.9102,
-    "w": 0.2656,
-    "h": 0.0332
-   },
-   "note": "small white links 'GitHub  LinkedIn  About  Friends' in the foot strip",
-   "snap": false
-  },
-  {
-   "id": "cap-note",
-   "kind": "text",
-   "grid": "H9:J9",
-   "box": {
-    "x": 0.7767,
-    "y": 0.9121,
-    "w": 0.1934,
-    "h": 0.0293
-   },
-   "note": "small white note 'cap height 1.2\u00b0 at your viewing distance', bottom right",
-   "snap": false
+   "note": "destination row: bold 'Glowing Ice', claim 'Rule-driven page transitions for SvelteKit', arrow at the right end, rule below"
   }
  ],
  "allowUncovered": true

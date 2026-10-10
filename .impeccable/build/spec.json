@@ -1,40 +1,26 @@
 {
   "tool": "comp-spec",
   "version": 1,
-  "createdAt": "2026-10-10T15:38:41.353Z",
-  "comp": ".impeccable/mocks/home-sign-c.png",
+  "createdAt": "2026-10-10T17:15:34.907Z",
+  "comp": ".impeccable/mocks/decision/garage-next-departure.png",
   "warnings": [],
   "uncoveredInkCells": [
-    "C0",
-    "D0",
     "E0",
     "F0",
+    "G0",
+    "H0",
+    "I0",
+    "J2",
     "A3",
     "B3",
     "C3",
+    "D3",
+    "E3",
     "F3",
     "G3",
     "H3",
     "I3",
-    "J3",
-    "A4",
-    "B4",
-    "C4",
-    "D4",
-    "A6",
-    "B6",
-    "C6",
-    "D6",
-    "E6",
-    "B8",
-    "C8",
-    "D8",
-    "E8",
-    "A9",
-    "B9",
-    "C9",
-    "I9",
-    "J9"
+    "J3"
   ],
   "compSize": {
     "width": 1536,
@@ -45,229 +31,168 @@
   "palette": [
     {
       "hex": "#080808",
-      "coverage": 0.8838
+      "coverage": 0.8705
     },
     {
-      "hex": "#f6f6f6",
-      "coverage": 0.1014
+      "hex": "#f7f7f7",
+      "coverage": 0.108
     },
     {
-      "hex": "#464646",
-      "coverage": 0.0061
+      "hex": "#cbcbcb",
+      "coverage": 0.0097
     },
     {
-      "hex": "#959595",
-      "coverage": 0.0054
+      "hex": "#8f8f8f",
+      "coverage": 0.0066
     },
     {
-      "hex": "#6f6f6f",
-      "coverage": 0.0033
+      "hex": "#5e5e5e",
+      "coverage": 0.0052
     }
   ],
   "bands": [
     {
-      "y": 0.0353,
-      "strength": 0.4906
+      "y": 0.0235,
+      "strength": 0.2075
     },
     {
       "y": 0.0824,
-      "strength": 0.8797
+      "strength": 0.885
     },
     {
       "y": 0.1294,
-      "strength": 0.794
+      "strength": 0.2464
     },
     {
-      "y": 0.2118,
-      "strength": 0.3455
+      "y": 0.1765,
+      "strength": 0.797
     },
     {
-      "y": 0.2471,
-      "strength": 0.4614
-    },
-    {
-      "y": 0.3412,
-      "strength": 0.6424
-    },
-    {
-      "y": 0.3882,
+      "y": 0.2353,
       "strength": 1
+    },
+    {
+      "y": 0.2706,
+      "strength": 0.9217
+    },
+    {
+      "y": 0.2941,
+      "strength": 0.7679
+    },
+    {
+      "y": 0.3294,
+      "strength": 0.4019
+    },
+    {
+      "y": 0.3647,
+      "strength": 0.9149
     },
     {
       "y": 0.4118,
-      "strength": 0.2003
+      "strength": 0.5955
     },
     {
       "y": 0.4353,
-      "strength": 1
+      "strength": 0.7712
     },
     {
       "y": 0.4824,
-      "strength": 0.7108
+      "strength": 0.6366
     },
     {
       "y": 0.5059,
-      "strength": 0.7377
+      "strength": 0.5483
     },
     {
-      "y": 0.5294,
-      "strength": 0.7422
+      "y": 0.5412,
+      "strength": 0.3414
+    },
+    {
+      "y": 0.5647,
+      "strength": 0.9199
     },
     {
       "y": 0.5882,
-      "strength": 0.5038
+      "strength": 0.8448
     },
     {
       "y": 0.6118,
-      "strength": 0.5806
+      "strength": 0.9088
+    },
+    {
+      "y": 0.6588,
+      "strength": 0.7868
+    },
+    {
+      "y": 0.6824,
+      "strength": 0.6733
     },
     {
       "y": 0.7059,
-      "strength": 0.3505
-    },
-    {
-      "y": 0.7294,
-      "strength": 0.3096
+      "strength": 1
     },
     {
       "y": 0.7529,
-      "strength": 0.4195
+      "strength": 0.6234
     },
     {
-      "y": 0.7882,
-      "strength": 0.3317
+      "y": 0.7765,
+      "strength": 0.3583
     },
     {
-      "y": 0.8588,
-      "strength": 0.318
-    },
-    {
-      "y": 0.8941,
-      "strength": 0.7881
-    },
-    {
-      "y": 0.9176,
-      "strength": 0.4131
-    },
-    {
-      "y": 0.9412,
-      "strength": 0.2197
+      "y": 0.8118,
+      "strength": 0.5095
     }
   ],
   "regions": [
     {
-      "id": "name",
-      "kind": "text",
-      "note": "station band name 'Andriy Tyurnikov', white medium grotesque, top left",
-      "grid": "A0:B0",
-      "snap": false,
+      "id": "nav-home",
+      "kind": "control",
+      "note": "navbar label 'Home', white medium grotesque",
+      "grid": "A0:A0",
+      "coverBox": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
       "box": {
-        "x": 0.0299,
-        "y": 0.0293,
-        "w": 0.1602,
-        "h": 0.0391
+        "x": 0.0234,
+        "y": 0.0234,
+        "w": 0.0625,
+        "h": 0.0352
       },
       "px": {
-        "x": 46,
-        "y": 30,
-        "w": 246,
-        "h": 40
+        "x": 36,
+        "y": 24,
+        "w": 96,
+        "h": 36
       },
-      "aspect": 6.15,
+      "aspect": 2.6667,
       "palette": [
         {
           "hex": "#090909",
-          "coverage": 0.7327
-        },
-        {
-          "hex": "#f3f4f4",
-          "coverage": 0.1973
-        },
-        {
-          "hex": "#707172",
-          "coverage": 0.0416
-        },
-        {
-          "hex": "#40403f",
-          "coverage": 0.0168
-        },
-        {
-          "hex": "#c6c6c7",
-          "coverage": 0.0115
-        }
-      ],
-      "detail": {
-        "energy": 64.9764
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null,
-      "type": {
-        "comp": {
-          "lines": 1,
-          "glyphs": 14,
-          "capHeightPx": 23.8,
-          "inkIsDark": false,
-          "allCaps": false,
-          "advance": 0.6523,
-          "advTall": 0.4629,
-          "advX": 0.6523,
-          "gap": 0.0737,
-          "xRatio": 0.7273,
-          "stemW": 0.2055,
-          "contrast": 1.072,
-          "serif": 0.9393,
-          "densTall": 0.7083,
-          "densX": 0.6261,
-          "weight": 0.7083
-        },
-        "widthClass": "normal",
-        "weightClass": "black"
-      }
-    },
-    {
-      "id": "offer",
-      "kind": "text",
-      "note": "offer line 'Full-stack product developer — Kyiv, Ukraine', white, right-aligned in the station band",
-      "grid": "G0:J0",
-      "snap": false,
-      "box": {
-        "x": 0.6217,
-        "y": 0.0293,
-        "w": 0.3483,
-        "h": 0.0371
-      },
-      "px": {
-        "x": 955,
-        "y": 30,
-        "w": 535,
-        "h": 38
-      },
-      "aspect": 14.0789,
-      "palette": [
-        {
-          "hex": "#090909",
-          "coverage": 0.7906
+          "coverage": 0.7624
         },
         {
           "hex": "#f5f5f5",
-          "coverage": 0.1358
+          "coverage": 0.1828
         },
         {
-          "hex": "#454646",
-          "coverage": 0.0322
+          "hex": "#747474",
+          "coverage": 0.0287
         },
         {
-          "hex": "#b3b2b3",
-          "coverage": 0.0266
+          "hex": "#c1c1c6",
+          "coverage": 0.0183
         },
         {
-          "hex": "#787878",
-          "coverage": 0.0148
+          "hex": "#38383d",
+          "coverage": 0.0078
         }
       ],
       "detail": {
-        "energy": 99.8076
+        "energy": 23.9911
       },
       "medium": "semantic",
       "plate": null,
@@ -275,304 +200,316 @@
       "type": {
         "comp": {
           "lines": 1,
-          "glyphs": 38,
-          "capHeightPx": 19.8,
+          "glyphs": 3,
+          "capHeightPx": 21.7,
           "inkIsDark": false,
           "allCaps": false,
-          "advance": 0.5802,
-          "advTall": 0.4289,
-          "advX": 0.5802,
-          "gap": 0.0883,
-          "xRatio": 0.7,
-          "stemW": 0.1848,
-          "contrast": 1.0689,
-          "serif": 2.2903,
-          "densTall": 0.5693,
-          "densX": 0.609,
-          "weight": 0.5693
+          "advance": 0.8536,
+          "advTall": 0.8536,
+          "advX": 1.2688,
+          "gap": 0.0461,
+          "xRatio": 0.7475,
+          "stemW": 0.2293,
+          "contrast": 1.1574,
+          "serif": 0.9092,
+          "densTall": 0.6085,
+          "densX": 0.6354,
+          "weight": 0.6085
         },
-        "widthClass": "condensed",
+        "widthClass": "wide",
         "weightClass": "bold"
       }
     },
     {
-      "id": "band-rule",
-      "kind": "chrome",
-      "note": "thin full-width white rule under the station band",
-      "grid": "A0:J0",
-      "snap": false,
+      "id": "nav-garage",
+      "kind": "control",
+      "note": "navbar label 'Garage', current page: inverted white cell with black type",
+      "grid": "B0:B0",
+      "coverBox": {
+        "x": 0.1,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
       "box": {
-        "x": 0.0299,
-        "y": 0.0742,
-        "w": 0.9401,
-        "h": 0.0068
+        "x": 0.1003,
+        "y": 0.0117,
+        "w": 0.1003,
+        "h": 0.0703
       },
       "px": {
-        "x": 46,
-        "y": 76,
-        "w": 1444,
-        "h": 7
+        "x": 154,
+        "y": 12,
+        "w": 154,
+        "h": 72
       },
-      "aspect": 206.2857,
-      "palette": [
-        {
-          "hex": "#0a0a0a",
-          "coverage": 0.4587
-        },
-        {
-          "hex": "#7f807f",
-          "coverage": 0.1957
-        },
-        {
-          "hex": "#f1f1f2",
-          "coverage": 0.1554
-        },
-        {
-          "hex": "#b3b4b3",
-          "coverage": 0.1034
-        },
-        {
-          "hex": "#505453",
-          "coverage": 0.0867
-        }
-      ],
-      "detail": {
-        "energy": 87.0533
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null
-    },
-    {
-      "id": "arrow-left",
-      "kind": "chrome",
-      "note": "large white square tile with a solid black left-pointing sign arrow",
-      "grid": "A1:B3",
-      "snap": false,
-      "box": {
-        "x": 0.0312,
-        "y": 0.124,
-        "w": 0.1458,
-        "h": 0.2139
-      },
-      "px": {
-        "x": 48,
-        "y": 127,
-        "w": 224,
-        "h": 219
-      },
-      "aspect": 1.0228,
+      "aspect": 2.1389,
       "palette": [
         {
           "hex": "#f8f8f8",
-          "coverage": 0.7294
+          "coverage": 0.4976
         },
         {
-          "hex": "#080808",
-          "coverage": 0.2386
+          "hex": "#0b0b0b",
+          "coverage": 0.467
         },
         {
-          "hex": "#3e3e3d",
-          "coverage": 0.02
+          "hex": "#8e8e8f",
+          "coverage": 0.0225
         },
         {
-          "hex": "#c1c2c2",
-          "coverage": 0.0068
+          "hex": "#cbc9cb",
+          "coverage": 0.0088
         },
         {
-          "hex": "#7e7e7e",
-          "coverage": 0.0053
+          "hex": "#686568",
+          "coverage": 0.004
         }
       ],
       "detail": {
-        "energy": 14.2051
+        "energy": 35.6841
       },
       "medium": "semantic",
       "plate": null,
       "text": null
     },
     {
-      "id": "arrow-right",
+      "id": "nav-friends",
       "kind": "control",
-      "note": "large white square tile with a solid black right-pointing sign arrow, links to the Garage",
-      "grid": "F1:G3",
-      "snap": false,
+      "note": "navbar label 'Friends', white",
+      "grid": "C0:C0",
+      "coverBox": {
+        "x": 0.2,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
       "box": {
-        "x": 0.5163,
-        "y": 0.124,
-        "w": 0.1426,
-        "h": 0.2139
+        "x": 0.2038,
+        "y": 0.0234,
+        "w": 0.0703,
+        "h": 0.0352
       },
       "px": {
-        "x": 793,
-        "y": 127,
-        "w": 219,
-        "h": 219
+        "x": 313,
+        "y": 24,
+        "w": 108,
+        "h": 36
       },
-      "aspect": 1,
-      "palette": [
-        {
-          "hex": "#f7f7f7",
-          "coverage": 0.7464
-        },
-        {
-          "hex": "#090909",
-          "coverage": 0.2389
-        },
-        {
-          "hex": "#4e4e4e",
-          "coverage": 0.0119
-        },
-        {
-          "hex": "#b2b2b2",
-          "coverage": 0.0028
-        }
-      ],
-      "detail": {
-        "energy": 14.5747
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null
-    },
-    {
-      "id": "heading-reach",
-      "kind": "text",
-      "note": "large bold white heading 'Reach me'",
-      "grid": "A3:D4",
-      "snap": false,
-      "box": {
-        "x": 0.0299,
-        "y": 0.3633,
-        "w": 0.2773,
-        "h": 0.082
-      },
-      "px": {
-        "x": 46,
-        "y": 372,
-        "w": 426,
-        "h": 84
-      },
-      "aspect": 5.0714,
+      "aspect": 3,
       "palette": [
         {
           "hex": "#080808",
-          "coverage": 0.5757
-        },
-        {
-          "hex": "#f7f7f7",
-          "coverage": 0.3803
-        },
-        {
-          "hex": "#343636",
-          "coverage": 0.0262
-        },
-        {
-          "hex": "#646466",
-          "coverage": 0.0109
-        },
-        {
-          "hex": "#c1c4c4",
-          "coverage": 0.0069
-        }
-      ],
-      "detail": {
-        "energy": 60.9774
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null,
-      "type": {
-        "comp": {
-          "lines": 1,
-          "glyphs": 7,
-          "capHeightPx": 69.7,
-          "inkIsDark": false,
-          "allCaps": false,
-          "advance": 0.7027,
-          "advTall": 0.7528,
-          "advX": 0.7027,
-          "gap": 0.0574,
-          "xRatio": 0.7365,
-          "stemW": 0.2221,
-          "contrast": 1.2055,
-          "serif": null,
-          "densTall": 0.6557,
-          "densX": 0.6776,
-          "weight": 0.6557
-        },
-        "widthClass": "normal",
-        "weightClass": "bold",
-        "chosen": {
-          "family": "Inter Tight",
-          "weight": 700,
-          "fontSizePx": 96,
-          "source": "index",
-          "fp": {
-            "lines": 1,
-            "glyphs": 7,
-            "capHeightPx": 69.9,
-            "inkIsDark": true,
-            "allCaps": false,
-            "advance": 0.7152,
-            "advTall": 0.751,
-            "advX": 0.7152,
-            "gap": 0.0858,
-            "xRatio": 0.7438,
-            "stemW": 0.2181,
-            "contrast": 1.2355,
-            "serif": 1,
-            "densTall": 0.6254,
-            "densX": 0.6544,
-            "weight": 0.6254
-          },
-          "stamp": "e63f160ffe11"
-        }
-      }
-    },
-    {
-      "id": "heading-work",
-      "kind": "text",
-      "note": "large bold white heading 'The work — Garage'",
-      "grid": "F3:J4",
-      "snap": false,
-      "box": {
-        "x": 0.5163,
-        "y": 0.3633,
-        "w": 0.4551,
-        "h": 0.0918
-      },
-      "px": {
-        "x": 793,
-        "y": 372,
-        "w": 699,
-        "h": 94
-      },
-      "aspect": 7.4362,
-      "palette": [
-        {
-          "hex": "#080808",
-          "coverage": 0.6894
+          "coverage": 0.7183
         },
         {
           "hex": "#f6f6f6",
-          "coverage": 0.2795
+          "coverage": 0.1995
         },
         {
-          "hex": "#9a999a",
-          "coverage": 0.0125
+          "hex": "#c9cccd",
+          "coverage": 0.0305
         },
         {
-          "hex": "#bfbfbf",
-          "coverage": 0.0114
+          "hex": "#313233",
+          "coverage": 0.0305
         },
         {
-          "hex": "#404040",
-          "coverage": 0.0072
+          "hex": "#8d8d8f",
+          "coverage": 0.0211
         }
       ],
       "detail": {
-        "energy": 78.8755
+        "energy": 32.6158
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "nav-about",
+      "kind": "control",
+      "note": "navbar label 'About', white",
+      "grid": "D0:D0",
+      "coverBox": {
+        "x": 0.3,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.3001,
+        "y": 0.0234,
+        "w": 0.0547,
+        "h": 0.0352
+      },
+      "px": {
+        "x": 461,
+        "y": 24,
+        "w": 84,
+        "h": 36
+      },
+      "aspect": 2.3333,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.6964
+        },
+        {
+          "hex": "#f4f5f5",
+          "coverage": 0.2649
+        },
+        {
+          "hex": "#b3b3b3",
+          "coverage": 0.0208
+        },
+        {
+          "hex": "#3c3c3c",
+          "coverage": 0.0119
+        },
+        {
+          "hex": "#707070",
+          "coverage": 0.006
+        }
+      ],
+      "detail": {
+        "energy": 24.21
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "nav-rule",
+      "kind": "chrome",
+      "note": "thin full-width white rule under the navbar strip",
+      "grid": "A0:J0",
+      "snap": false,
+      "box": {
+        "x": 0.0286,
+        "y": 0.0664,
+        "w": 0.9427,
+        "h": 0.0088
+      },
+      "px": {
+        "x": 44,
+        "y": 68,
+        "w": 1448,
+        "h": 9
+      },
+      "aspect": 160.8889,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.6356
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.363
+        },
+        {
+          "hex": "#686868",
+          "coverage": 0.0014
+        }
+      ],
+      "detail": {
+        "energy": 69.9861
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "tile",
+      "kind": "control",
+      "note": "large white square tile with a solid black right-pointing sign arrow, links to the overview",
+      "grid": "A1:B3",
+      "snap": false,
+      "box": {
+        "x": 0.028,
+        "y": 0.1211,
+        "w": 0.1393,
+        "h": 0.2109
+      },
+      "px": {
+        "x": 43,
+        "y": 124,
+        "w": 214,
+        "h": 216
+      },
+      "aspect": 0.9907,
+      "palette": [
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.7222
+        },
+        {
+          "hex": "#080808",
+          "coverage": 0.2667
+        },
+        {
+          "hex": "#bdbdbd",
+          "coverage": 0.0093
+        },
+        {
+          "hex": "#404040",
+          "coverage": 0.0012
+        },
+        {
+          "hex": "#686868",
+          "coverage": 0.0006
+        }
+      ],
+      "detail": {
+        "energy": 13.8025
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "featured-title",
+      "kind": "text",
+      "note": "featured departure heading 'The Ergonomic Web', very large bold white grotesque",
+      "grid": "B1:I2",
+      "snap": false,
+      "box": {
+        "x": 0.1875,
+        "y": 0.1406,
+        "w": 0.709,
+        "h": 0.1191
+      },
+      "px": {
+        "x": 288,
+        "y": 144,
+        "w": 1089,
+        "h": 122
+      },
+      "aspect": 8.9262,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.6062
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.3713
+        },
+        {
+          "hex": "#505050",
+          "coverage": 0.0081
+        },
+        {
+          "hex": "#c9c9c9",
+          "coverage": 0.0079
+        },
+        {
+          "hex": "#8e8e8e",
+          "coverage": 0.0065
+        }
+      ],
+      "detail": {
+        "energy": 98.5204
       },
       "medium": "semantic",
       "plate": null,
@@ -581,93 +518,93 @@
         "comp": {
           "lines": 1,
           "glyphs": 13,
-          "capHeightPx": 64.6,
+          "capHeightPx": 89.9,
           "inkIsDark": false,
           "allCaps": false,
-          "advance": 0.6194,
-          "advTall": 0.6271,
-          "advX": 0.6194,
-          "gap": 0.0542,
-          "xRatio": 0.7296,
-          "stemW": 0.2068,
-          "contrast": 1.0263,
-          "serif": 0.9867,
-          "densTall": 0.6233,
-          "densX": 0.6691,
-          "weight": 0.6233
+          "advance": 0.7232,
+          "advTall": 0.6843,
+          "advX": 0.7288,
+          "gap": 0.0445,
+          "xRatio": 0.7455,
+          "stemW": 0.2398,
+          "contrast": 1.1733,
+          "serif": null,
+          "densTall": 0.7098,
+          "densX": 0.6785,
+          "weight": 0.7098
         },
-        "widthClass": "normal",
-        "weightClass": "bold",
+        "widthClass": "wide",
+        "weightClass": "black",
         "chosen": {
-          "family": "Cossette Texte",
+          "family": "Alan Sans",
           "weight": 700,
-          "fontSizePx": 80,
+          "fontSizePx": 131,
           "source": "index",
           "fp": {
             "lines": 1,
-            "glyphs": 14,
-            "capHeightPx": 64.5,
+            "glyphs": 15,
+            "capHeightPx": 90,
             "inkIsDark": true,
             "allCaps": false,
-            "advance": 0.6279,
-            "advTall": 0.6202,
-            "advX": 0.6279,
-            "gap": 0.1085,
-            "xRatio": 0.7343,
-            "stemW": 0.1963,
-            "contrast": 1.0072,
-            "serif": 1,
-            "densTall": 0.6131,
-            "densX": 0.6653,
-            "weight": 0.6131
+            "advance": 0.7222,
+            "advTall": 0.7389,
+            "advX": 0.7222,
+            "gap": 0.1,
+            "xRatio": 0.7333,
+            "stemW": 0.239,
+            "contrast": 1.1633,
+            "serif": 0.9974,
+            "densTall": 0.6628,
+            "densX": 0.6564,
+            "weight": 0.6628
           },
-          "stamp": "dac3d007abb2"
+          "stamp": "5d1ad5091ae6"
         }
       }
     },
     {
-      "id": "row-email",
-      "kind": "control",
-      "note": "destination row: rule above, 'Andriy.Tyurnikov@gmail.com' left, white arrow glyph at the right end",
-      "grid": "A4:E5",
+      "id": "featured-pillars",
+      "kind": "text",
+      "note": "white line under the heading: 'Four pillars: field of view, device form factors, typography, handedness'",
+      "grid": "B2:J3",
       "snap": false,
       "box": {
-        "x": 0.0299,
-        "y": 0.4727,
-        "w": 0.4531,
-        "h": 0.0859
+        "x": 0.1895,
+        "y": 0.2617,
+        "w": 0.7891,
+        "h": 0.0488
       },
       "px": {
-        "x": 46,
-        "y": 484,
-        "w": 696,
-        "h": 88
+        "x": 291,
+        "y": 268,
+        "w": 1212,
+        "h": 50
       },
-      "aspect": 7.9091,
+      "aspect": 24.24,
       "palette": [
         {
-          "hex": "#080808",
-          "coverage": 0.8125
+          "hex": "#090909",
+          "coverage": 0.6932
         },
         {
-          "hex": "#f0f1f1",
-          "coverage": 0.1525
+          "hex": "#f5f5f5",
+          "coverage": 0.2286
         },
         {
-          "hex": "#7f7f7f",
-          "coverage": 0.0132
+          "hex": "#b0b1b1",
+          "coverage": 0.027
         },
         {
-          "hex": "#bababa",
-          "coverage": 0.0112
+          "hex": "#383839",
+          "coverage": 0.026
         },
         {
-          "hex": "#444444",
-          "coverage": 0.0106
+          "hex": "#6d6e6e",
+          "coverage": 0.0252
         }
       ],
       "detail": {
-        "energy": 69.643
+        "energy": 121.274
       },
       "medium": "semantic",
       "plate": null,
@@ -675,187 +612,139 @@
       "type": {
         "comp": {
           "lines": 1,
-          "glyphs": 23,
-          "capHeightPx": 29.8,
+          "glyphs": 54,
+          "capHeightPx": 29.6,
           "inkIsDark": false,
           "allCaps": false,
-          "advance": 0.6046,
-          "advTall": 0.1847,
-          "advX": 0.6046,
-          "gap": 0.1008,
-          "xRatio": 0.7229,
-          "stemW": 0.1804,
-          "contrast": 1.0045,
-          "serif": 0.5533,
-          "densTall": 0.8,
-          "densX": 0.6256,
-          "weight": 0.8
-        },
-        "widthClass": "normal",
-        "weightClass": "black"
-      }
-    },
-    {
-      "id": "row-telegram",
-      "kind": "control",
-      "note": "destination row: 'Telegram @AndriyTyurnikov', white arrow glyph at the right end, rule above and below",
-      "grid": "A5:E6",
-      "snap": false,
-      "box": {
-        "x": 0.0299,
-        "y": 0.5557,
-        "w": 0.4531,
-        "h": 0.0869
-      },
-      "px": {
-        "x": 46,
-        "y": 569,
-        "w": 696,
-        "h": 89
-      },
-      "aspect": 7.8202,
-      "palette": [
-        {
-          "hex": "#080808",
-          "coverage": 0.7944
-        },
-        {
-          "hex": "#f4f5f5",
-          "coverage": 0.1086
-        },
-        {
-          "hex": "#333535",
-          "coverage": 0.0543
-        },
-        {
-          "hex": "#8e8e8e",
-          "coverage": 0.0285
-        },
-        {
-          "hex": "#595d5d",
-          "coverage": 0.0142
-        }
-      ],
-      "detail": {
-        "energy": 69.1118
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null
-    },
-    {
-      "id": "row-fov",
-      "kind": "control",
-      "note": "destination row: rule above, 'Field of View Map', arrow glyph at the right end",
-      "grid": "F4:J5",
-      "snap": false,
-      "box": {
-        "x": 0.5163,
-        "y": 0.4707,
-        "w": 0.4538,
-        "h": 0.0791
-      },
-      "px": {
-        "x": 793,
-        "y": 482,
-        "w": 697,
-        "h": 81
-      },
-      "aspect": 8.6049,
-      "palette": [
-        {
-          "hex": "#080808",
-          "coverage": 0.8817
-        },
-        {
-          "hex": "#f6f6f6",
-          "coverage": 0.0956
-        },
-        {
-          "hex": "#b7b7b7",
-          "coverage": 0.0098
-        },
-        {
-          "hex": "#5a5a5a",
-          "coverage": 0.008
-        },
-        {
-          "hex": "#888888",
-          "coverage": 0.005
-        }
-      ],
-      "detail": {
-        "energy": 48.5171
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null,
-      "type": {
-        "comp": {
-          "lines": 1,
-          "glyphs": 14,
-          "capHeightPx": 29,
-          "inkIsDark": false,
-          "allCaps": false,
-          "advance": 0.6374,
-          "advTall": 0.4996,
-          "advX": 0.6718,
-          "gap": 0.1034,
-          "xRatio": 0.7326,
-          "stemW": 0.1855,
-          "contrast": 1.0426,
-          "serif": 0.2716,
-          "densTall": 0.6292,
-          "densX": 0.6202,
-          "weight": 0.6292
+          "advance": 0.6413,
+          "advTall": 0.5063,
+          "advX": 0.6413,
+          "gap": 0.0675,
+          "xRatio": 0.7426,
+          "stemW": 0.21,
+          "contrast": 1.145,
+          "serif": null,
+          "densTall": 0.6134,
+          "densX": 0.6317,
+          "weight": 0.6134
         },
         "widthClass": "normal",
         "weightClass": "bold"
       }
     },
     {
-      "id": "row-typography",
+      "id": "row-fov",
       "kind": "control",
-      "note": "destination row: 'Ergonomic Typography', arrow glyph at the right end",
-      "grid": "F5:J6",
+      "note": "destination row: rule above, bold 'Field of View Map' left, claim 'Composition zoned by visual acuity' in a second column, white arrow at the right end",
+      "grid": "A3:J4",
       "snap": false,
       "box": {
-        "x": 0.5163,
-        "y": 0.5469,
-        "w": 0.4538,
-        "h": 0.0791
+        "x": 0.0286,
+        "y": 0.3555,
+        "w": 0.9427,
+        "h": 0.0889
       },
       "px": {
-        "x": 793,
-        "y": 560,
-        "w": 697,
-        "h": 81
+        "x": 44,
+        "y": 364,
+        "w": 1448,
+        "h": 91
       },
-      "aspect": 8.6049,
+      "aspect": 15.9121,
       "palette": [
         {
           "hex": "#080808",
-          "coverage": 0.822
+          "coverage": 0.8605
         },
         {
-          "hex": "#efefef",
-          "coverage": 0.1129
+          "hex": "#f6f6f6",
+          "coverage": 0.111
         },
         {
-          "hex": "#474747",
-          "coverage": 0.0477
+          "hex": "#c1c1c1",
+          "coverage": 0.0183
         },
         {
-          "hex": "#b2b2b2",
-          "coverage": 0.0096
+          "hex": "#464646",
+          "coverage": 0.0053
         },
         {
-          "hex": "#777777",
-          "coverage": 0.0078
+          "hex": "#818181",
+          "coverage": 0.0049
         }
       ],
       "detail": {
-        "energy": 61.944
+        "energy": 50.0478
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 45,
+          "capHeightPx": 29.3,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.4431,
+          "advTall": null,
+          "advX": 0.4772,
+          "gap": 0.0682,
+          "xRatio": 0.5254,
+          "stemW": 0.1335,
+          "contrast": 0.8649,
+          "serif": 0.9817,
+          "densTall": null,
+          "densX": 0.5813,
+          "weight": 0.5813
+        },
+        "widthClass": "condensed",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "row-typography",
+      "kind": "control",
+      "note": "destination row: bold 'Ergonomic Typography', claim 'Type sized by angle at the eye', arrow at the right end",
+      "grid": "A4:J5",
+      "snap": false,
+      "box": {
+        "x": 0.0286,
+        "y": 0.4443,
+        "w": 0.9427,
+        "h": 0.083
+      },
+      "px": {
+        "x": 44,
+        "y": 455,
+        "w": 1448,
+        "h": 85
+      },
+      "aspect": 17.0353,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.8559
+        },
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.103
+        },
+        {
+          "hex": "#484848",
+          "coverage": 0.0237
+        },
+        {
+          "hex": "#c0c0c0",
+          "coverage": 0.0098
+        },
+        {
+          "hex": "#818181",
+          "coverage": 0.0077
+        }
+      ],
+      "detail": {
+        "energy": 48.0148
       },
       "medium": "semantic",
       "plate": null,
@@ -864,46 +753,46 @@
     {
       "id": "row-hamburger",
       "kind": "control",
-      "note": "destination row: 'NoMoreTopHamburger', arrow glyph at the right end",
-      "grid": "F6:J7",
+      "note": "destination row: bold 'NoMoreTopHamburger', claim 'Bottom navigation within thumb reach', arrow at the right end",
+      "grid": "A5:J6",
       "snap": false,
       "box": {
-        "x": 0.5163,
-        "y": 0.623,
-        "w": 0.4538,
-        "h": 0.0791
+        "x": 0.0286,
+        "y": 0.5273,
+        "w": 0.9427,
+        "h": 0.0898
       },
       "px": {
-        "x": 793,
-        "y": 638,
-        "w": 697,
-        "h": 81
+        "x": 44,
+        "y": 540,
+        "w": 1448,
+        "h": 92
       },
-      "aspect": 8.6049,
+      "aspect": 15.7391,
       "palette": [
         {
           "hex": "#090909",
-          "coverage": 0.8406
+          "coverage": 0.8568
         },
         {
-          "hex": "#f6f6f6",
-          "coverage": 0.0834
+          "hex": "#f7f7f7",
+          "coverage": 0.0896
         },
         {
-          "hex": "#454545",
-          "coverage": 0.0577
+          "hex": "#c2c2c2",
+          "coverage": 0.0246
         },
         {
-          "hex": "#aeaeae",
-          "coverage": 0.0115
+          "hex": "#8c8c8c",
+          "coverage": 0.0155
         },
         {
-          "hex": "#777777",
-          "coverage": 0.0067
+          "hex": "#4e4e4e",
+          "coverage": 0.0135
         }
       ],
       "detail": {
-        "energy": 61.1618
+        "energy": 52.0999
       },
       "medium": "semantic",
       "plate": null,
@@ -912,46 +801,46 @@
     {
       "id": "row-layouts",
       "kind": "control",
-      "note": "destination row: 'Mobile-first Layouts', arrow glyph at the right end",
-      "grid": "F7:J7",
+      "note": "destination row: bold 'Mobile-first Layouts', claim 'Layouts from device categories and finger reach', arrow at the right end",
+      "grid": "A6:J7",
       "snap": false,
       "box": {
-        "x": 0.5163,
-        "y": 0.6992,
-        "w": 0.4538,
-        "h": 0.0801
+        "x": 0.0286,
+        "y": 0.6172,
+        "w": 0.9427,
+        "h": 0.0908
       },
       "px": {
-        "x": 793,
-        "y": 716,
-        "w": 697,
-        "h": 82
+        "x": 44,
+        "y": 632,
+        "w": 1448,
+        "h": 93
       },
-      "aspect": 8.5,
+      "aspect": 15.5699,
       "palette": [
         {
           "hex": "#080808",
-          "coverage": 0.8414
+          "coverage": 0.842
         },
         {
-          "hex": "#f3f3f3",
-          "coverage": 0.1338
+          "hex": "#f6f6f6",
+          "coverage": 0.1068
         },
         {
-          "hex": "#3e3d3f",
-          "coverage": 0.009
+          "hex": "#434343",
+          "coverage": 0.0365
         },
         {
-          "hex": "#6c6c6c",
-          "coverage": 0.0084
+          "hex": "#9e9e9e",
+          "coverage": 0.0096
         },
         {
-          "hex": "#9b9b9d",
-          "coverage": 0.0074
+          "hex": "#6f6f6f",
+          "coverage": 0.0051
         }
       ],
       "detail": {
-        "energy": 52.4224
+        "energy": 53.6171
       },
       "medium": "semantic",
       "plate": null,
@@ -960,238 +849,50 @@
     {
       "id": "row-ice",
       "kind": "control",
-      "note": "destination row: 'Glowing Ice', arrow glyph at the right end, rule below",
-      "grid": "F7:J8",
+      "note": "destination row: bold 'Glowing Ice', claim 'Rule-driven page transitions for SvelteKit', arrow at the right end, rule below",
+      "grid": "A7:J8",
       "snap": false,
       "box": {
-        "x": 0.5163,
-        "y": 0.7764,
-        "w": 0.4538,
-        "h": 0.082
+        "x": 0.0286,
+        "y": 0.708,
+        "w": 0.9427,
+        "h": 0.0957
       },
       "px": {
-        "x": 793,
-        "y": 795,
-        "w": 697,
-        "h": 84
+        "x": 44,
+        "y": 725,
+        "w": 1448,
+        "h": 98
       },
-      "aspect": 8.2976,
+      "aspect": 14.7755,
       "palette": [
         {
           "hex": "#080808",
-          "coverage": 0.8776
+          "coverage": 0.8455
         },
         {
-          "hex": "#e6e6e6",
-          "coverage": 0.1037
+          "hex": "#f5f5f5",
+          "coverage": 0.1039
         },
         {
-          "hex": "#b0b3b3",
-          "coverage": 0.0126
+          "hex": "#a0a0a0",
+          "coverage": 0.0322
         },
         {
-          "hex": "#434343",
-          "coverage": 0.0032
+          "hex": "#454545",
+          "coverage": 0.0123
         },
         {
-          "hex": "#797979",
-          "coverage": 0.0028
+          "hex": "#707373",
+          "coverage": 0.006
         }
       ],
       "detail": {
-        "energy": 39.9834
+        "energy": 51.0406
       },
       "medium": "semantic",
       "plate": null,
       "text": null
-    },
-    {
-      "id": "foot-rule",
-      "kind": "chrome",
-      "note": "thin full-width white rule above the foot strip",
-      "grid": "A8:J8",
-      "snap": false,
-      "box": {
-        "x": 0.0299,
-        "y": 0.8809,
-        "w": 0.9401,
-        "h": 0.0078
-      },
-      "px": {
-        "x": 46,
-        "y": 902,
-        "w": 1444,
-        "h": 8
-      },
-      "aspect": 180.5,
-      "palette": [
-        {
-          "hex": "#080808",
-          "coverage": 0.6623
-        },
-        {
-          "hex": "#f8f8f8",
-          "coverage": 0.2997
-        },
-        {
-          "hex": "#959696",
-          "coverage": 0.0208
-        },
-        {
-          "hex": "#c8c9c9",
-          "coverage": 0.0111
-        },
-        {
-          "hex": "#414341",
-          "coverage": 0.0062
-        }
-      ],
-      "detail": {
-        "energy": 86.2181
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null
-    },
-    {
-      "id": "foot-links",
-      "kind": "control",
-      "note": "small white links 'GitHub  LinkedIn  About  Friends' in the foot strip",
-      "grid": "A9:C9",
-      "snap": false,
-      "box": {
-        "x": 0.0299,
-        "y": 0.9102,
-        "w": 0.2656,
-        "h": 0.0332
-      },
-      "px": {
-        "x": 46,
-        "y": 932,
-        "w": 408,
-        "h": 34
-      },
-      "aspect": 12,
-      "palette": [
-        {
-          "hex": "#090909",
-          "coverage": 0.8334
-        },
-        {
-          "hex": "#f4f5f5",
-          "coverage": 0.0596
-        },
-        {
-          "hex": "#c2c2c4",
-          "coverage": 0.0381
-        },
-        {
-          "hex": "#474849",
-          "coverage": 0.0356
-        },
-        {
-          "hex": "#808081",
-          "coverage": 0.0332
-        }
-      ],
-      "detail": {
-        "energy": 70.4777
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null,
-      "type": {
-        "comp": {
-          "lines": 1,
-          "glyphs": 26,
-          "capHeightPx": 16.5,
-          "inkIsDark": false,
-          "allCaps": false,
-          "advance": 0.6078,
-          "advTall": 0.6078,
-          "advX": 0.6078,
-          "gap": 0.0912,
-          "xRatio": 0.7426,
-          "stemW": 0.1822,
-          "contrast": 1.0155,
-          "serif": 0.3924,
-          "densTall": 0.5562,
-          "densX": 0.6283,
-          "weight": 0.5562
-        },
-        "widthClass": "normal",
-        "weightClass": "medium"
-      }
-    },
-    {
-      "id": "cap-note",
-      "kind": "text",
-      "note": "small white note 'cap height 1.2° at your viewing distance', bottom right",
-      "grid": "H9:J9",
-      "snap": false,
-      "box": {
-        "x": 0.7767,
-        "y": 0.9121,
-        "w": 0.1934,
-        "h": 0.0293
-      },
-      "px": {
-        "x": 1193,
-        "y": 934,
-        "w": 297,
-        "h": 30
-      },
-      "aspect": 9.9,
-      "palette": [
-        {
-          "hex": "#080808",
-          "coverage": 0.7957
-        },
-        {
-          "hex": "#f1f2f1",
-          "coverage": 0.0915
-        },
-        {
-          "hex": "#363736",
-          "coverage": 0.0467
-        },
-        {
-          "hex": "#a9a8aa",
-          "coverage": 0.0376
-        },
-        {
-          "hex": "#656465",
-          "coverage": 0.0285
-        }
-      ],
-      "detail": {
-        "energy": 81.8336
-      },
-      "medium": "semantic",
-      "plate": null,
-      "text": null,
-      "type": {
-        "comp": {
-          "lines": 1,
-          "glyphs": 33,
-          "capHeightPx": 13.5,
-          "inkIsDark": false,
-          "allCaps": false,
-          "advance": 0.5535,
-          "advTall": 0.4059,
-          "advX": 0.5904,
-          "gap": 0.0738,
-          "xRatio": 0.7196,
-          "stemW": 0.188,
-          "contrast": 1.0276,
-          "serif": 0.2466,
-          "densTall": 0.5734,
-          "densX": 0.6558,
-          "weight": 0.5734
-        },
-        "widthClass": "normal",
-        "weightClass": "bold"
-      }
     }
   ]
 }
