@@ -54,9 +54,9 @@
 	const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'; // --ease-out
 
 	/**
-	 * Pointing at a link in a direction, or reaching one from the keyboard, replays its tile
-	 * arrow's arrival in full: it draws back to --push (set in CSS) and pushes out to rest.
-	 * Nothing interrupts it. A link reached while it plays (or while the arrival itself still
+	 * Pointing at a link in a direction, or reaching one from the keyboard, sends its tile
+	 * arrow on, only ever forward: it leaves through the tile's far edge (--exit, set in CSS)
+	 * and arrives again from behind (--enter) to rest. Nothing interrupts it. A link reached while it plays (or while the arrival itself still
 	 * runs) queues one more play, however many links that was.
 	 * @param {HTMLElement} direction
 	 */
@@ -71,14 +71,15 @@
 				again = true;
 				return;
 			}
-			const push = getComputedStyle(arrow).getPropertyValue('--push');
+			const style = getComputedStyle(arrow);
 			const run = arrow.animate(
 				[
 					{ translate: '0 0', easing: EASE_IN },
-					{ translate: push, offset: 0.2, easing: EASE_OUT },
+					{ translate: style.getPropertyValue('--exit'), offset: 0.25 },
+					{ translate: style.getPropertyValue('--enter'), offset: 0.25, easing: EASE_OUT },
 					{ translate: '0 0' }
 				],
-				1100
+				1200
 			);
 			run.onfinish = next;
 		};
@@ -284,18 +285,24 @@
 		--work-size: min(var(--heading-max), var(--heading-room) * var(--fit-work));
 	}
 
+	/* The tile clips its arrow, so a replayed arrow can leave through one edge and return
+	   through the other. */
 	.tile {
 		display: grid;
 		place-items: center;
 		width: var(--tile);
 		aspect-ratio: 1;
+		overflow: hidden;
 		background: var(--paint);
 		color: var(--enamel);
 	}
 
-	/* Each arrow arrives from behind (--push), the way it points. */
+	/* Each arrow arrives from behind (--push), the way it points. A replay sends it out
+	   through the far edge (--exit) and back in from behind (--enter). */
 	.sign-arrow {
 		--push: -9% 0;
+		--exit: 100% 0;
+		--enter: -100% 0;
 		width: 100%;
 		height: 100%;
 		fill: currentColor;
@@ -304,6 +311,8 @@
 	/* Reach me leaves the site, so its tile carries the heavy up-right arrow (the Leaving Rule). */
 	.sign-arrow--out {
 		--push: -9% 9%;
+		--exit: 100% -100%;
+		--enter: -100% 100%;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 13;
@@ -490,8 +499,8 @@
 
 	/* Movement only for those who haven't asked for less; the inversions above stay. */
 	@media (prefers-reduced-motion: no-preference) {
-		/* Once, on arrival: each arrow pushes out the way it points. Pointing at a link plays
-		   it again from the script (arrowPlays), which reads --push from here. */
+		/* Once, on arrival: each arrow pushes out the way it points. Pointing at a link sends
+		   it on again from the script (arrowPlays), which reads --exit and --enter from here. */
 		.sign-arrow {
 			animation: push-out 0.9s 0.15s var(--ease-out) backwards;
 		}
