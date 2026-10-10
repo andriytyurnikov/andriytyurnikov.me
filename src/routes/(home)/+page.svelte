@@ -1,6 +1,6 @@
 <script>
 	import { asset, resolve } from '$app/paths';
-	import { SIGN_ARROW } from '#lib/sign/arrows.js';
+	import { OUT_ARROW, SIGN_ARROW } from '#lib/sign/arrows.js';
 	import { linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
 
 	// Letter heights follow the site's angular model: rem tracks visual angle across device
@@ -61,9 +61,10 @@
 	/>
 </svelte:head>
 
-{#snippet signArrow()}
-	<svg class="sign-arrow" viewBox="0 0 100 100" aria-hidden="true">
-		<path d={SIGN_ARROW} />
+<!-- The tile arrows: Reach me leaves the site (↗), the work stays on it (→). -->
+{#snippet signArrow(/** @type {boolean} */ out)}
+	<svg class={['sign-arrow', out && 'sign-arrow--out']} viewBox="0 0 100 100" aria-hidden="true">
+		<path d={out ? OUT_ARROW : SIGN_ARROW} />
 	</svg>
 {/snippet}
 
@@ -101,13 +102,14 @@
 
 	<main class="directions">
 		<section class="direction direction--reach" aria-labelledby="reach-me">
-			<div class="tile tile--left" aria-hidden="true">{@render signArrow()}</div>
+			<div class="tile" aria-hidden="true">{@render signArrow(true)}</div>
 			<h2 id="reach-me" class="heading heading--reach">Reach me</h2>
 			{@render rows(reach)}
 		</section>
 
 		<section class="direction direction--work" aria-labelledby="the-work">
-			<a class="tile" href={resolve('garage')} aria-label="Open the Garage">{@render signArrow()}</a
+			<a class="tile" href={resolve('garage')} aria-label="Open the Garage"
+				>{@render signArrow(false)}</a
 			>
 			<h2 id="the-work" class="heading heading--work">The work — Garage</h2>
 			{@render rows(work)}
@@ -229,17 +231,23 @@
 		color: var(--enamel);
 	}
 
-	/* --dir is the way an arrow points: -1 left, 1 right. */
+	/* Each arrow arrives from behind (--push) and leans (--lean) the way it points. */
 	.sign-arrow {
-		--dir: 1;
+		--push: -9% 0;
+		--lean: 7% 0;
 		width: 100%;
 		height: 100%;
 		fill: currentColor;
 	}
 
-	.tile--left .sign-arrow {
-		--dir: -1;
-		scale: -1 1;
+	/* Reach me leaves the site, so its tile carries the heavy up-right arrow (the Leaving Rule). */
+	.sign-arrow--out {
+		--push: -9% 9%;
+		--lean: 6% -6%;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 13;
+		stroke-linejoin: miter;
 	}
 
 	/* The heading track keeps a 4rem legend's cap height, so rows hold their line whatever size the legends step to. */
@@ -304,8 +312,8 @@
 
 	/*
 	 * Compact sign, for portrait screens and phones held sideways: each tile stands beside
-	 * its legend on the side it points, as on a directional sign, and the directions stack
-	 * in portrait.
+	 * its legend, Reach me's before it and the Garage's on the side it points, as on a
+	 * directional sign, and the directions stack in portrait.
 	 */
 	/*
 	 * The compact sign takes over where the panel can't fit even with its budget spent:
@@ -422,14 +430,14 @@
 
 	/* Movement only for those who haven't asked for less; the inversions above stay. */
 	@media (prefers-reduced-motion: no-preference) {
-		/* Once, on arrival: both arrows push out from the middle of the sign, away from each other. */
+		/* Once, on arrival: each arrow pushes out the way it points. */
 		.sign-arrow {
 			animation: push-out 0.9s 0.15s var(--ease-out) backwards;
 		}
 
 		@keyframes push-out {
 			from {
-				translate: calc(var(--dir) * -9%) 0;
+				translate: var(--push);
 			}
 		}
 
@@ -442,7 +450,7 @@
 		a.tile:hover .sign-arrow,
 		a.tile:focus-visible .sign-arrow,
 		.direction:has(.row:hover, .row:focus-visible) .sign-arrow {
-			translate: calc(var(--dir) * 7%) 0;
+			translate: var(--lean);
 		}
 	}
 </style>

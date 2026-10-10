@@ -354,7 +354,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 
 ## Typography
 
-**Display Font:** Inter Tight, self-hosted woff2 under SIL OFL (`static/fonts/inter-tight-latin.woff2`, plus `inter-tight-approx.woff2` carrying only U+2248 "≈"), weights 500–700, `font-display: swap`, declared once in `src/styles/home.css` and preloaded by the home page and the navbar shell.
+**Display Font:** Inter Tight, self-hosted woff2 under SIL OFL (`static/fonts/inter-tight-latin.woff2`), weights 500–700, `font-display: swap`, declared once in `src/styles/home.css` and preloaded by the home page and the navbar shell.
 **Body Font:** the same Inter Tight. One grotesque for everything.
 **Fallback:** "Inter Tight Fallback", an Arial/Helvetica/Liberation Sans local face at `size-adjust: 94.5%`, so a fallback frame is never wider than Inter Tight and cannot overrun a nowrap legend or label.
 
@@ -395,7 +395,7 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Height budget.** At full spacing the panel stands 39.4rem (`panel`). On a shorter landscape screen it gives way in a fixed order, each stage starting where the previous one ends: (1) the panel's bottom padding (1.875rem, giving up to 1.5625rem); (2) the tiles, from 9.25rem down to 6.5rem; (3) the spacing between bands (up to 2rem); (4) row pitch, down to 2.5rem (`row-min`); (5) the tiles again, down to 5rem (`tile-min`). With the budget spent the panel stands about 28rem. Every landscape size from 1280×720 to 1920×1080 fits without scrolling.
 
-**Compact sign.** Below 28rem of height (written out per tier in px: 506/560/672/784/896px), and in any portrait orientation, the compact sign takes over. Each tile stands beside its legend on the side it points (left tile left of "Reach me", right tile right of "The work"), tiles sized clamp(3.5rem, 13% of the column, 5rem) with `tile-gap` between, and rows span the full direction width. In portrait the directions stack in a single column 2.75rem apart. The compact sign needs 29.5rem and spends the same budget without the tile stages: compact tiles do not give, and rows give from the 3.25rem pitch only down to 2.75rem (44px on a phone), for thumbs. Phone landscape (844×390) fits, with 47px rows.
+**Compact sign.** Below 28rem of height (written out per tier in px: 506/560/672/784/896px), and in any portrait orientation, the compact sign takes over. Each tile stands beside its legend: the ↗ tile before "Reach me", the → tile after "The work", on the side it points, tiles sized clamp(3.5rem, 13% of the column, 5rem) with `tile-gap` between, and rows span the full direction width. In portrait the directions stack in a single column 2.75rem apart. The compact sign needs 29.5rem and spends the same budget without the tile stages: compact tiles do not give, and rows give from the 3.25rem pitch only down to 2.75rem (44px on a phone), for thumbs. Phone landscape (844×390) fits, with 47px rows.
 
 **Portrait never gives way.** In portrait the budget is off: the page scrolls as a phone page does, a few px on a phone, by design.
 
@@ -432,7 +432,7 @@ None. The sign is a single flat enamel plane with paint on it. There are no shad
 
 ## Shapes
 
-Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none`). Rules are full-width hairlines at 0.125rem, drawn above every destination row and closing the list beneath, and under the station band. Arrow tiles are true squares (aspect-ratio 1). The tile arrow is a heavy, flat-ended filled chevron-and-shaft drawn in SVG (viewBox 100, filling the tile); the row arrow is a stroked line arrow (viewBox 24, stroke 3, 1.625rem). Arrows are drawn, never typed glyphs. Both paths are shared from `src/lib/sign/arrows.js` (`SIGN_ARROW`, pointing right and mirrored with `scale: -1 1`; `ROW_ARROW`). Two up-right arrows, from the same file, mean the link leaves the site: `OUT_ARROW`, the heavy one for tiles and badges (an open corner and shaft in a 100 box, stroked at 13 with butt caps and a mitred corner; badges crop it to its ink, viewBox 12 12 76 76), and `OUT_ROW_ARROW`, the row-scale one ending a name (24 box, stroke 3.5, 1.125rem) and, at the row arrow's size and stroke, a destination row that leaves.
+Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none`). Rules are full-width hairlines at 0.125rem, drawn above every destination row and closing the list beneath, and under the station band. Arrow tiles are true squares (aspect-ratio 1). The tile arrow is a heavy, flat-ended filled chevron-and-shaft drawn in SVG (viewBox 100, filling the tile); the row arrow is a stroked line arrow (viewBox 24, stroke 3, 1.625rem). Arrows are drawn, never typed glyphs. Both paths are shared from `src/lib/sign/arrows.js` (`SIGN_ARROW`, pointing right; `ROW_ARROW`). Two up-right arrows, from the same file, mean the link leaves the site: `OUT_ARROW`, the heavy one for tiles and badges, on Reach me's tile and the Friends tile (an open corner and shaft in a 100 box, stroked at 13 with butt caps and a mitred corner; badges crop it to its ink, viewBox 12 12 76 76), and `OUT_ROW_ARROW`, the row-scale one ending a name (24 box, stroke 3.5, 1.125rem) and, at the row arrow's size and stroke, a destination row that leaves.
 
 ## Components
 
@@ -444,10 +444,10 @@ The primary action. A ruled row: label on the left, line arrow on the right (→
 - **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out). On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline.
 
 ### Arrow Tile
-The sign's memorable element: a paint square carrying an enamel arrow pointing the way of its direction (left for Reach me, right for The work).
+The sign's memorable element: a paint square carrying an enamel arrow pointing the way of its direction: up-right for Reach me (`OUT_ARROW`, since every way to reach him leaves the site), right for The work (`SIGN_ARROW`).
 - **Size:** `tile` (9.25rem), giving to `tile-min` under the budget; clamp(3.5rem, 13% of column, 5rem) in the compact sign.
 - **Linking:** where a direction has a single destination index (the Garage), its tile is a link; otherwise it is decorative (`aria-hidden`), as is the Friends ↗ tile (8.75rem, `tile-featured`, giving to 7.25rem under its budget, carrying `OUT_ARROW`).
-- **Hover / Focus:** the tile itself stays white and does not invert. Pointing at the tile, or at any row in its direction, leans the tile's arrow 7% the way it points. A linked tile's own focus is a 2px (`rule`) paint outline at `inset` (0.375rem) offset.
+- **Hover / Focus:** the tile itself stays white and does not invert. Pointing at the tile, or at any row in its direction, leans the tile's arrow the way it points: 7% for →, 6% each way for ↗. A linked tile's own focus is a 2px (`rule`) paint outline at `inset` (0.375rem) offset.
 
 ### Legend
 The direction heading at sign scale; see the Legend Height Rule. Nowrap, sized per column from measured em widths; About's tile-less exit legend is the one that wraps, balanced, below 2.25rem.
@@ -500,10 +500,10 @@ The site's wayfinding strip on every page inside the shell: Home, Garage, Friend
 - **Cells:** equal columns, 4rem tall in the bottom bar; 3.5rem tall in the rail; 2.25rem tall with 0.75rem inline padding in the strip.
 
 ### Motion
-- **Arrival (once):** both tile arrows push outward from the middle of the sign, away from each other (from 9% inward, 0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Arrival (once):** each tile arrow pushes out the way it points: the home → from 9% behind, the ↗ along its diagonal (0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).
 - **Lean:** tile arrow translates 7% the way it points (0.3s, same easing). On the Garage the single featured arrow pushes out from 9% behind and leans when the departure is hovered or focused.
 - **Inset step:** row label and arrow translate 0.375rem (0.3s, same easing); on an exit row the numeral tile steps with the label.
-- **Up-right (Friends):** the ↗ tile arrow arrives once along its diagonal (from −9% 9%, 0.9s, 0.15s delay, same easing). Pointing at any name leans the tile arrow 6% up-right, and the row's badge arrow and the name's own arrow 8% up-right (0.3s, same easing).
+- **Up-right (Reach me, Friends):** a ↗ tile arrow arrives once along its diagonal (from −9% 9%, 0.9s, 0.15s delay, same easing). On the home page pointing at any Reach me row leans it 6% up-right. On Friends pointing at any name leans the tile arrow 6% up-right, and the row's badge arrow and the name's own arrow 8% up-right (0.3s, same easing).
 - All movement is gated on `prefers-reduced-motion: no-preference`; the colour inversions stay for everyone.
 
 ### Named Rules
