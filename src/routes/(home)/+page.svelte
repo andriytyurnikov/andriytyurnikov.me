@@ -9,26 +9,66 @@
 	// overrun the column.
 	const HEADING_MAX_REM = 4;
 
+	// Each way to reach him is named by its medium; the address itself is one copy away.
 	const reach = [
 		{
-			label: 'Andriy.Tyurnikov@gmail.com',
+			label: 'Email',
 			href: 'mailto:Andriy.Tyurnikov@gmail.com',
+			copy: { text: 'Andriy.Tyurnikov@gmail.com', what: 'email address' },
 			class: 'u-email'
 		},
 		{
-			label: 'Telegram @AndriyTyurnikov',
+			label: 'Telegram',
 			href: 'https://t.me/AndriyTyurnikov/',
+			copy: { text: 'https://t.me/AndriyTyurnikov/', what: 'Telegram link' },
 			class: 'u-url',
 			rel: 'me'
 		},
-		{ label: 'GitHub', href: 'https://github.com/andriytyurnikov', class: 'u-url', rel: 'me' },
+		{
+			label: 'GitHub',
+			href: 'https://github.com/andriytyurnikov',
+			copy: { text: 'https://github.com/andriytyurnikov', what: 'GitHub link' },
+			class: 'u-url',
+			rel: 'me'
+		},
 		{
 			label: 'LinkedIn',
 			href: 'https://www.linkedin.com/in/andriy-tyurnikov-05672176/',
+			copy: {
+				text: 'https://www.linkedin.com/in/andriy-tyurnikov-05672176/',
+				what: 'LinkedIn link'
+			},
 			class: 'u-url',
 			rel: 'me'
 		}
 	];
+
+	// Copy and copied, drawn in the row arrows' 24 box and weight.
+	const COPY_GLYPH = 'M8.5 8.5H20.5V20.5H8.5Z M15.5 3.5H3.5V15.5';
+	const COPIED_GLYPH = 'M3.5 12.5L9.5 18.5L20.5 6.5';
+
+	/** The copied row's href, shown with a check for a moment, and what was said about it. */
+	let copied = $state('');
+	let status = $state('');
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	let copiedTimer;
+
+	/** @param {{ href: string, copy: { text: string, what: string } }} item */
+	async function copy(item) {
+		try {
+			await navigator.clipboard.writeText(item.copy.text);
+			copied = item.href;
+			status = `Copied the ${item.copy.what}`;
+		} catch {
+			copied = '';
+			status = `Couldn't copy the ${item.copy.what}`;
+		}
+		clearTimeout(copiedTimer);
+		copiedTimer = setTimeout(() => {
+			copied = '';
+			status = '';
+		}, 1600);
+	}
 
 	const work = [
 		{ label: 'Field of View Map', href: resolve('garage/fov-map') },
@@ -39,12 +79,13 @@
 	];
 
 	// Set widths in em (Inter Tight), turned into "font-size per unit of room" factors so
-	// CSS can size each line to the width it has. The email is the longest row label.
+	// CSS can size each line to the width it has.
 	const fit = (/** @type {number} */ em) => (0.99 / em).toFixed(4);
 	const FIT = {
 		'--fit-reach': fit(4.361), // "Reach me", -0.02em
 		'--fit-work': fit(4.681), // "My garage", -0.02em
-		'--fit-label': fit(13.347) // "Andriy.Tyurnikov@gmail.com", 650, -0.005em
+		'--fit-work-label': fit(10.479), // "Ergonomic Typography", 650, -0.005em
+		'--fit-reach-label': fit(4.224) // "Telegram", 650, -0.005em
 	};
 	const fitStyle = Object.entries(FIT)
 		.map(([name, value]) => `${name}: ${value}`)
@@ -150,6 +191,18 @@
 						<path d={rowArrow(item.href)} />
 					</svg>
 				</a>
+				{#if item.copy}
+					<button
+						class="copy"
+						type="button"
+						aria-label="Copy the {item.copy.what}"
+						onclick={() => copy(item)}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d={copied === item.href ? COPIED_GLYPH : COPY_GLYPH} />
+						</svg>
+					</button>
+				{/if}
 			</li>
 		{/each}
 	</ul>
@@ -171,6 +224,7 @@
 			<div class="tile" aria-hidden="true">{@render signArrow(true)}</div>
 			<h2 id="reach-me" class="heading heading--reach">Reach me</h2>
 			{@render rows(reach)}
+			<p class="sr-only" role="status">{status}</p>
 		</section>
 
 		<section class="direction direction--work" aria-labelledby="my-garage" {@attach arrowPlays}>
@@ -346,12 +400,23 @@
 
 	/* Destination rows */
 	.rows {
+		--row-height: calc(var(--row) - var(--give-rows) / 5 - var(--rule));
+		--copy-gap: 1rem;
+
 		margin-top: calc(1.71875rem - var(--give-space) / 4);
 		border-bottom: var(--rule) solid var(--paint);
 	}
 
+	/* Each stop is one panel: its link fills it, and a copy cell, where there is one, lies
+	   over the link just before the arrow. */
 	.rows li {
+		display: grid;
 		border-top: var(--rule) solid var(--paint);
+	}
+
+	.row,
+	.copy {
+		grid-area: 1 / 1;
 	}
 
 	.row {
@@ -359,9 +424,14 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		height: calc(var(--row) - var(--give-rows) / 5 - var(--rule));
-		/* Row labels share one size: the largest at which the email fits beside its arrow. */
-		font-size: min(1.5rem, (var(--column) - 2.625rem) * var(--fit-label));
+		height: var(--row-height);
+		/* Row labels share one size, the largest at which every label fits its room: a work
+		   row's beside its arrow, a reach row's beside its copy cell and arrow. */
+		font-size: min(
+			1.5rem,
+			(var(--column) - 2.625rem) * var(--fit-work-label),
+			(var(--column) - 2.625rem - var(--row-height) - var(--copy-gap)) * var(--fit-reach-label)
+		);
 		font-weight: 650;
 		letter-spacing: -0.005em;
 		text-decoration: none;
@@ -371,6 +441,33 @@
 	.row-label {
 		min-width: 0;
 		overflow-wrap: anywhere;
+		translate: var(--inset, 0rem) 0;
+	}
+
+	/* A label never runs under its row's copy cell. */
+	.row:has(+ .copy) .row-label {
+		margin-right: calc(var(--row-height) + var(--copy-gap));
+	}
+
+	/* The copy cell: a square as tall as the row, flush with its rules. */
+	.copy {
+		justify-self: end;
+		display: grid;
+		place-items: center;
+		width: var(--row-height);
+		height: var(--row-height);
+		margin-right: calc(1.625rem + var(--copy-gap));
+		color: inherit;
+		cursor: pointer;
+	}
+
+	/* The glyph's stroke matches the row arrow's (0.2rem). */
+	.copy svg {
+		width: 1.5rem;
+		height: 1.5rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3.25;
 	}
 
 	.row-arrow {
@@ -380,6 +477,7 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 3;
+		translate: calc(var(--inset, 0rem) * -1) 0;
 	}
 
 	/*
@@ -468,47 +566,47 @@
 
 	/*
 	 * Hover and focus invert to a white panel, flush with the rules: the sign's one
-	 * interactive state. Pointing at a destination also replays its direction's arrow
-	 * (arrowPlays, in the script).
+	 * interactive state. The whole stop inverts when its link or its copy cell is pointed
+	 * at or focused; the copy cell itself then inverts back, an enamel square in the white
+	 * panel. At rest the label and arrow sit on the rule's edges; on the white panel they
+	 * step inside it (--inset). Pointing at a destination also replays its direction's
+	 * arrow (arrowPlays, in the script). Touch screens invert only while pressed, so a
+	 * tapped row isn't left inverted (a sticky hover) on returning from the page it opened.
 	 */
-	.row {
+	.rows li,
+	.copy {
 		transition:
 			background-color 0.12s ease-out,
 			color 0.12s ease-out;
 	}
 
-	/* Touch screens invert a row only while it is pressed, so a tapped row isn't left
-	   inverted (a sticky hover) on returning from the page it opened. */
-	.row:focus-visible,
-	.row:active {
+	.rows li:has(:focus-visible, :active) {
+		--inset: 0.375rem;
 		background: var(--paint);
 		color: var(--enamel);
+	}
+
+	.copy:focus-visible,
+	.copy:active {
+		background: var(--enamel);
+		color: var(--paint);
+	}
+
+	.row:focus-visible,
+	.copy:focus-visible {
 		outline: none;
 	}
 
-	/* At rest the label and arrow sit on the rule's edges; on the white panel they step inside it. */
-	.row:focus-visible .row-label,
-	.row:active .row-label {
-		translate: 0.375rem 0;
-	}
-
-	.row:focus-visible .row-arrow,
-	.row:active .row-arrow {
-		translate: -0.375rem 0;
-	}
-
 	@media (hover: hover) {
-		.row:hover {
+		.rows li:hover {
+			--inset: 0.375rem;
 			background: var(--paint);
 			color: var(--enamel);
 		}
 
-		.row:hover .row-label {
-			translate: 0.375rem 0;
-		}
-
-		.row:hover .row-arrow {
-			translate: -0.375rem 0;
+		.copy:hover {
+			background: var(--enamel);
+			color: var(--paint);
 		}
 	}
 

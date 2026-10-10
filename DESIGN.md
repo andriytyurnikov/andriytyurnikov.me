@@ -197,6 +197,13 @@ components:
   destination-row-hover:
     backgroundColor: "{colors.paint}"
     textColor: "{colors.enamel}"
+  copy-cell:
+    textColor: "{colors.paint}"
+    rounded: "{rounded.none}"
+    size: "row pitch less the rule, square"
+  copy-cell-hover:
+    backgroundColor: "{colors.enamel}"
+    textColor: "{colors.paint}"
   arrow-tile:
     backgroundColor: "{colors.paint}"
     textColor: "{colors.enamel}"
@@ -362,7 +369,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 
 ### Hierarchy
 - **Legend** (700, 4rem max, line-height 1, -0.02em, nowrap): the direction headings ("Reach me", "My garage"). The only display size.
-- **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which the longest label (the email) fits beside its arrow. (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
+- **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which every label fits its room, a work row's beside its arrow and a reach row's beside its copy cell and arrow (the longest are "Ergonomic Typography" and "Telegram"). (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
 - **Name** (700, 1.375rem, -0.01em): the station band's name.
 - **Offer** (600, 1.125rem, line-height 1.3): the band's role and place; it may wrap after the dash, never inside the place name.
 - **Featured** (700, 5rem max, line-height 1, -0.02em, nowrap): the Garage's featured departure ("The Ergonomic Web"), `min(5rem, room × fit)` where room is the board width less the tile and its gap. The one size above the legend; see the Legend Height Rule.
@@ -440,8 +447,15 @@ Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none
 The primary action. A ruled row: label on the left, line arrow on the right (→ when it stays on the site, ↗ when it leaves, per the Leaving Rule), both at rest on the rules' edges.
 - **Shape:** square, full column width, rule above (and beneath the last row).
 - **Height:** `row` pitch less the rule, the same in both directions; gives down to `row-min` under the height budget; down to `row-compact` at most in the compact sign.
-- **Reach me:** four rows, email, Telegram, GitHub and LinkedIn, all ending in ↗; GitHub and LinkedIn open in a new tab (`rel="me noopener"`).
-- **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out). On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline. Hover inverts only where the device can hover (`@media (hover: hover)`); a touch screen inverts a row while it is pressed (`:active`), so a tapped row is never left inverted on returning from the page it opened.
+- **Reach me:** four rows named by their medium only (Email, Telegram, GitHub, LinkedIn), all ending in ↗; Telegram, GitHub and LinkedIn open in a new tab (`rel="me noopener"`). Each carries a Copy Cell just before its arrow, so the address itself is one copy away.
+- **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out), whether its link or its copy cell is pointed at or focused. On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline. Hover inverts only where the device can hover (`@media (hover: hover)`); a touch screen inverts a row while it is pressed (`:active`), so a tapped row is never left inverted on returning from the page it opened.
+
+### Copy Cell
+The reach rows' second control: a square as tall as the row, flush with its rules, lying over the row's link 1rem before the arrow. It carries a drawn copy glyph (two offset squares in a 24 box, stroke 3.25 at 1.5rem, matching the row arrow's 0.2rem stroke) and copies the medium's address: the bare email address for Email, the profile URL for the others.
+- **Hover / Focus:** the row inverts as it does for its link, and the cell inverts back: an enamel square with a paint glyph inside the white panel (0.12s ease-out). Hover only where the device can hover; on touch, while pressed. No separate outline.
+- **Copied:** the glyph turns to a drawn check for 1.6s, and a visually hidden status line says what was copied ("Copied the Telegram link"), or that the clipboard refused ("Couldn't copy the …").
+- **Name and order:** "Copy the email address", "Copy the Telegram link" and so on; its own tab stop, right after its row's link.
+- **Motion:** none. The cell holds still; only the row's label and arrow step inside (the Arrows Move Rule).
 
 ### Arrow Tile
 The sign's memorable element: a paint square carrying an enamel arrow pointing the way of its direction: up-right for Reach me (`OUT_ARROW`, since every way to reach him leaves the site), right for My garage (`SIGN_ARROW`).

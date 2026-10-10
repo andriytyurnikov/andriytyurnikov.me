@@ -27,6 +27,7 @@ related_targets: []
 - Approved comp: `.impeccable/mocks/home-sign-c.png` (comp-led).
 - Memorable moment: two giant arrow tiles, ↗ and →, over ruled destination rows.
 - Foot strip removed (user, 2026-10-10): GitHub and LinkedIn are promoted to Reach me rows; About, Friends and the cap-height note leave the home page (About and Friends stay reachable from the navbar on every other page).
+- Reach me rows are labelled by medium only (Email, Telegram, GitHub, LinkedIn), each with a copy button before its arrow (user, 2026-10-11): Email copies the bare address, the others their URL.
 - Links follow the Leaving Rule (user, 2026-10-10): rows that leave the site end in ↗, rows that stay in →.
 - Reach me's tile carries the external-link arrow ↗ (user, 2026-10-10), since every way to reach him leaves the site; My garage's tile keeps →.
 - The Garage is labelled "My garage" (user, 2026-10-10): it is a pile of unfinished work, not a portfolio. The legend "The work — Garage" becomes "My garage".
@@ -44,7 +45,7 @@ OWN-WORLD: A matte near-black enamel panel, edge to edge. White sign lettering i
 
 STORY: A founder reads "Andriy Tyurnikov · Full-stack product developer — Kyiv, Ukraine" in one glance and sees two equal ways forward. They write or follow a profile, or they open the Garage.
 
-FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (↗ on the left, → on the right), then a large heading (Reach me / My garage), then ruled full-width rows: email, Telegram, GitHub and LinkedIn on the left ending in ↗, the five Garage titles on the right ending in →, level row for row. No foot strip. The rows are the primary actions, at equal weight.
+FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (↗ on the left, → on the right), then a large heading (Reach me / My garage), then ruled full-width rows: Email, Telegram, GitHub and LinkedIn on the left, each with a copy cell and ending in ↗, the five Garage titles on the right ending in →, level row for row. No foot strip. The rows are the primary actions, at equal weight.
 
 FORM: Wayfinding Sign (Kinneir & Calvert / Unimark transit wayfinding). Position 1 on the ordered grounded list, taken as Impeccable's pick card. Seed key aa7e4fb9.
 
