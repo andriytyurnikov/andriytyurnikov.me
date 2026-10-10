@@ -15,19 +15,19 @@ related_targets: []
 ## Audience, job, action, proof
 
 - A founder, CTO or hiring manager arrives from LinkedIn, GitHub or a referral, on a laptop or a phone, with about 30 seconds.
-- They should come away with "full-stack product developer, Kyiv" and take one of two equally weighted paths: **Reach me** (email, Telegram, GitHub, LinkedIn) or **My garage** (the Garage).
+- They should come away with "full-stack product developer, Kyiv" and take one of two equally weighted paths: **Reach me** (email, Telegram, GitHub, LinkedIn, X) or **My garage** (the Garage).
 - Proof: the Garage, one tile away.
 
 ## Decisions
 
 - Route discs: dropped. No extra research line in the Garage module.
-- Off the home page: phone number, X link, portrait.
+- Off the home page: phone number, portrait. The X link was off too, until the user gave it (2026-10-11): it is the fifth Reach me row, "Twitter/X".
 - The h-card microformat classes stay on the new elements (`p-name`, `p-job-title`, `p-locality`, `p-country-name`, `u-email`, `u-url` with `rel="me"`).
 - Anti-goals: agency gloss; anything too precious to scan in 30 seconds; any real transit authority's identity, marks or licensed typeface; brand marks of any kind.
 - Approved comp: `.impeccable/mocks/home-sign-c.png` (comp-led).
 - Memorable moment: two giant arrow tiles, ↗ and →, over ruled destination rows.
 - Foot strip removed (user, 2026-10-10): GitHub and LinkedIn are promoted to Reach me rows; About, Friends and the cap-height note leave the home page (About and Friends stay reachable from the navbar on every other page).
-- Reach me rows are labelled by medium only (Email, Telegram, GitHub, LinkedIn), each with a copy button before its arrow (user, 2026-10-11): Email copies the bare address, the others their URL.
+- Reach me rows are labelled by medium only (Email, Telegram, GitHub, LinkedIn, Twitter/X), each with a copy button before its arrow (user, 2026-10-11): Email copies the bare address, the others their URL.
 - Links follow the Leaving Rule (user, 2026-10-10): rows that leave the site end in ↗, rows that stay in →.
 - Reach me's tile carries the external-link arrow ↗ (user, 2026-10-10), since every way to reach him leaves the site; My garage's tile keeps →.
 - The Garage is labelled "My garage" (user, 2026-10-10): it is a pile of unfinished work, not a portfolio. The legend "The work — Garage" becomes "My garage".
@@ -45,7 +45,7 @@ OWN-WORLD: A matte near-black enamel panel, edge to edge. White sign lettering i
 
 STORY: A founder reads "Andriy Tyurnikov · Full-stack product developer — Kyiv, Ukraine" in one glance and sees two equal ways forward. They write or follow a profile, or they open the Garage.
 
-FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (↗ on the left, → on the right), then a large heading (Reach me / My garage), then ruled full-width rows: Email, Telegram, GitHub and LinkedIn on the left, each with a copy cell and ending in ↗, the five Garage titles on the right ending in →, level row for row. No foot strip. The rows are the primary actions, at equal weight.
+FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (↗ on the left, → on the right), then a large heading (Reach me / My garage), then ruled full-width rows: Email, Telegram, GitHub, LinkedIn and Twitter/X on the left, each with a copy cell and ending in ↗, the five Garage titles on the right ending in →, level row for row. No foot strip. The rows are the primary actions, at equal weight.
 
 FORM: Wayfinding Sign (Kinneir & Calvert / Unimark transit wayfinding). Position 1 on the ordered grounded list, taken as Impeccable's pick card. Seed key aa7e4fb9.
 

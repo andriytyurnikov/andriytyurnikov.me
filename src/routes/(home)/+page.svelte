@@ -41,6 +41,13 @@
 			},
 			class: 'u-url',
 			rel: 'me'
+		},
+		{
+			label: 'Twitter/X',
+			href: 'https://x.com/AndriyTyurnikov',
+			copy: { text: 'https://x.com/AndriyTyurnikov', what: 'X link' },
+			class: 'u-url',
+			rel: 'me'
 		}
 	];
 

@@ -398,7 +398,7 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Panel.** A full-viewport grid in two bands: station band, directions (`auto 1fr`, min-height 100dvh), with 1.875rem of bottom padding beneath the last rule. The panel runs edge to edge with a side margin of `edge` (1.25rem on phone-sized screens), honouring safe-area insets. Past 80rem (`measure`) of width the lettering stays together in the middle while the enamel continues to the edges.
 
-**Directions.** On the panel, two equal columns separated by `gutter`, sharing tile, legend and row tracks through subgrid so both sides' rows start level. Each column: tile, then legend 1rem below, then rows. Both directions share the `row` pitch, so Reach me's four rows sit level with the first four work rows.
+**Directions.** On the panel, two equal columns separated by `gutter`, sharing tile, legend and row tracks through subgrid so both sides' rows start level. Each column: tile, then legend 1rem below, then rows. Both directions share the `row` pitch, so Reach me's five rows sit level with the five work rows.
 
 **Height budget.** At full spacing the panel stands 39.4rem (`panel`). On a shorter landscape screen it gives way in a fixed order, each stage starting where the previous one ends: (1) the panel's bottom padding (1.875rem, giving up to 1.5625rem); (2) the tiles, from 9.25rem down to 6.5rem; (3) the spacing between bands (up to 2rem); (4) row pitch, down to 2.5rem (`row-min`); (5) the tiles again, down to 5rem (`tile-min`). With the budget spent the panel stands about 28rem. Every landscape size from 1280×720 to 1920×1080 fits without scrolling.
 
@@ -447,7 +447,7 @@ Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none
 The primary action. A ruled row: label on the left, line arrow on the right (→ when it stays on the site, ↗ when it leaves, per the Leaving Rule), both at rest on the rules' edges.
 - **Shape:** square, full column width, rule above (and beneath the last row).
 - **Height:** `row` pitch less the rule, the same in both directions; gives down to `row-min` under the height budget; down to `row-compact` at most in the compact sign.
-- **Reach me:** four rows named by their medium only (Email, Telegram, GitHub, LinkedIn), all ending in ↗; Telegram, GitHub and LinkedIn open in a new tab (`rel="me noopener"`). Each carries a Copy Cell just before its arrow, so the address itself is one copy away.
+- **Reach me:** five rows named by their medium only (Email, Telegram, GitHub, LinkedIn, Twitter/X), all ending in ↗; all but Email open in a new tab (`rel="me noopener"`). Each carries a Copy Cell just before its arrow, so the address itself is one copy away.
 - **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out), whether its link or its copy cell is pointed at or focused. On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline. Hover inverts only where the device can hover (`@media (hover: hover)`); a touch screen inverts a row while it is pressed (`:active`), so a tapped row is never left inverted on returning from the page it opened.
 
 ### Copy Cell
