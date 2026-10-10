@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-11T01:00:00Z",
+  "generatedAt": "2026-10-11T01:30:00Z",
   "title": "Design System: Andriy Tyurnikov",
   "extensions": {
     "adoption": "/, /garage, /friends and /about implement this system, the last three inside the navbar shell (src/routes/(home)/(navbar)/+layout.svelte), which also frames every Garage article. Garage article bodies keep the incumbent look (Tailwind, IBM Plex, sky/yellow; the shell's <main> keeps its incumbent classes) until each is redone. The world is opted into by .ui-sign (src/styles/home.css, @layer components): --enamel, --paint, --rule, --ease-out, color-scheme dark, Inter Tight, selection; html:has(.ui-sign) paints the ground enamel. Layout tokens (--edge, --gutter, --row, --tile-gap, --step, --tile) live on each surface's root, not :root.",
@@ -175,12 +175,12 @@
       {
         "name": "lean",
         "value": "translate: dir * 7%, 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Tile arrow leans the way it points when the Garage's featured departure link is hovered or focused; on the home page it is where play-through ends. Gated."
+        "purpose": "Tile arrow leans the way it points when the Garage's featured departure link is hovered or focused. Not used on the home page (see replay). Gated."
       },
       {
-        "name": "play-through",
-        "value": "Web Animations from the current translate: to --push in 0.22s cubic-bezier(0.5, 0, 0.75, 0), then to --lean in 0.88s cubic-bezier(0.16, 1, 0.3, 1), held; back to rest in 0.3s on leave",
-        "purpose": "Home only: pointing at any link in a direction (rows or the Garage tile), or keyboard focus on one, replays its tile arrow's arrival and holds the lean. Each link replays from the arrow's current position. Skipped under prefers-reduced-motion: reduce."
+        "name": "replay",
+        "value": "Web Animations, 1.1s: rest to --push in 0.22s cubic-bezier(0.5, 0, 0.75, 0), then back to rest in 0.88s cubic-bezier(0.16, 1, 0.3, 1); never interrupted; one queued replay at most",
+        "purpose": "Home only: pointing at any link in a direction (rows or the Garage tile), or keyboard focus on one, replays its tile arrow's arrival in full. A link reached during a play (or during the arrival) sets a flag for one more play when it ends. Skipped under prefers-reduced-motion: reduce."
       },
       {
         "name": "inset-step",
@@ -195,7 +195,7 @@
       {
         "name": "lean-out",
         "value": "translate: 6% -6% (tile), 8% -8% (badge and name arrows); 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Pointing at a Reach me row plays its tile arrow through to 6% up-right (play-through); pointing at a Friends name leans the tile arrow, its row's badge arrow and the name's own arrow up-right. Gated."
+        "purpose": "Pointing at a Friends name leans the tile arrow, its row's badge arrow and the name's own arrow up-right. Gated."
       }
     ],
     "breakpoints": [

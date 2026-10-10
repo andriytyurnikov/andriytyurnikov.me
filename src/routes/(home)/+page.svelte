@@ -54,86 +54,61 @@
 	const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'; // --ease-out
 
 	/**
-	 * Pointing at a link in a direction, or reaching one from the keyboard, plays its tile
-	 * arrow through as on arrival: it draws back, pushes out the way it points (--push to
-	 * --lean, set in CSS), and leans there until the link is left. Each link plays it again,
-	 * from wherever the arrow is, so moving down the rows never makes it jump.
+	 * Pointing at a link in a direction, or reaching one from the keyboard, replays its tile
+	 * arrow's arrival in full: it draws back to --push (set in CSS) and pushes out to rest.
+	 * Nothing interrupts it. A link reached while it plays (or while the arrival itself still
+	 * runs) queues one more play, however many links that was.
 	 * @param {HTMLElement} direction
 	 */
 	function arrowPlays(direction) {
 		const arrow = /** @type {SVGSVGElement} */ (direction.querySelector('.sign-arrow'));
 		const still = matchMedia('(prefers-reduced-motion: reduce)');
-		/** @type {Element | null} */
-		let current = null;
-
-		/**
-		 * Moves the arrow from where it is now through the given keyframes.
-		 * @param {Keyframe[]} frames
-		 * @param {string} easing the first stretch's easing
-		 * @param {number} duration
-		 */
-		const move = (frames, easing, duration) => {
-			const from = getComputedStyle(arrow).translate;
-			for (const animation of arrow.getAnimations()) animation.cancel();
-			return arrow.animate([{ translate: from === 'none' ? '0 0' : from, easing }, ...frames], {
-				duration,
-				fill: 'forwards'
-			});
-		};
+		let again = false;
 
 		const play = () => {
-			const style = getComputedStyle(arrow);
-			move(
+			if (still.matches) return;
+			if (arrow.getAnimations().some((animation) => animation.playState === 'running')) {
+				again = true;
+				return;
+			}
+			const push = getComputedStyle(arrow).getPropertyValue('--push');
+			const run = arrow.animate(
 				[
-					{ translate: style.getPropertyValue('--push'), offset: 0.2, easing: EASE_OUT },
-					{ translate: style.getPropertyValue('--lean') }
+					{ translate: '0 0', easing: EASE_IN },
+					{ translate: push, offset: 0.2, easing: EASE_OUT },
+					{ translate: '0 0' }
 				],
-				EASE_IN,
 				1100
 			);
+			run.onfinish = next;
 		};
 
-		const rest = () => {
-			const back = move([{ translate: '0 0' }], EASE_OUT, 300);
-			back.onfinish = () => back.cancel();
+		const next = () => {
+			if (!again) return;
+			again = false;
+			play();
 		};
 
 		const linkOf = (/** @type {EventTarget | null} */ node) =>
 			node instanceof Element && direction.contains(node) ? node.closest('a') : null;
 
-		const enter = (/** @type {Element | null} */ link) => {
-			if (!link || link === current) return;
-			current = link;
-			if (!still.matches) play();
+		/** @param {PointerEvent} event Only entering a link counts, not moving inside one. */
+		const over = (event) => {
+			const link = linkOf(event.target);
+			if (link && link !== linkOf(event.relatedTarget)) play();
 		};
-
-		const leave = () => {
-			if (!current) return;
-			current = null;
-			if (!still.matches) rest();
-		};
-
-		/** @param {PointerEvent} event */
-		const over = (event) => enter(linkOf(event.target));
-		/** @param {PointerEvent} event */
-		const out = (event) => linkOf(event.relatedTarget) !== current && leave();
 		/** @param {FocusEvent} event */
 		const focus = (event) => {
-			const link = linkOf(event.target);
-			if (link?.matches(':focus-visible')) enter(link);
+			if (linkOf(event.target)?.matches(':focus-visible')) play();
 		};
-		/** @param {FocusEvent} event */
-		const blur = (event) => linkOf(event.target) === current && leave();
 
+		arrow.addEventListener('animationend', next); // the arrival, a CSS animation
 		direction.addEventListener('pointerover', over);
-		direction.addEventListener('pointerout', out);
 		direction.addEventListener('focusin', focus);
-		direction.addEventListener('focusout', blur);
 		return () => {
+			arrow.removeEventListener('animationend', next);
 			direction.removeEventListener('pointerover', over);
-			direction.removeEventListener('pointerout', out);
 			direction.removeEventListener('focusin', focus);
-			direction.removeEventListener('focusout', blur);
 		};
 	}
 </script>
@@ -318,10 +293,9 @@
 		color: var(--enamel);
 	}
 
-	/* Each arrow arrives from behind (--push) and leans (--lean) the way it points. */
+	/* Each arrow arrives from behind (--push), the way it points. */
 	.sign-arrow {
 		--push: -9% 0;
-		--lean: 7% 0;
 		width: 100%;
 		height: 100%;
 		fill: currentColor;
@@ -330,7 +304,6 @@
 	/* Reach me leaves the site, so its tile carries the heavy up-right arrow (the Leaving Rule). */
 	.sign-arrow--out {
 		--push: -9% 9%;
-		--lean: 6% -6%;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 13;
@@ -483,7 +456,7 @@
 
 	/*
 	 * Hover and focus invert to a white panel, flush with the rules: the sign's one
-	 * interactive state. Pointing at a destination also plays its direction's arrow through
+	 * interactive state. Pointing at a destination also replays its direction's arrow
 	 * (arrowPlays, in the script).
 	 */
 	.row {
@@ -518,7 +491,7 @@
 	/* Movement only for those who haven't asked for less; the inversions above stay. */
 	@media (prefers-reduced-motion: no-preference) {
 		/* Once, on arrival: each arrow pushes out the way it points. Pointing at a link plays
-		   it again from the script, which reads --push and --lean from here. */
+		   it again from the script (arrowPlays), which reads --push from here. */
 		.sign-arrow {
 			animation: push-out 0.9s 0.15s var(--ease-out) backwards;
 		}
