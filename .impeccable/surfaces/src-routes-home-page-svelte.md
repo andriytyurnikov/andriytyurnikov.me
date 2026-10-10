@@ -15,8 +15,8 @@ related_targets: []
 ## Audience, job, action, proof
 
 - A founder, CTO or hiring manager arrives from LinkedIn, GitHub or a referral, on a laptop or a phone, with about 30 seconds.
-- They should come away with "full-stack product developer, Kyiv" and take one of two equally weighted paths: **Reach me** (email, Telegram) or **The work** (the Garage).
-- Proof: the corner note gives the cap height in degrees, computed from the site's own model (1° ≈ 2.4rem) and labelled approximate.
+- They should come away with "full-stack product developer, Kyiv" and take one of two equally weighted paths: **Reach me** (email, Telegram, GitHub, LinkedIn) or **The work** (the Garage).
+- Proof: the Garage, one tile away.
 
 ## Decisions
 
@@ -26,6 +26,8 @@ related_targets: []
 - Anti-goals: agency gloss; anything too precious to scan in 30 seconds; any real transit authority's identity, marks or licensed typeface; brand marks of any kind.
 - Approved comp: `.impeccable/mocks/home-sign-c.png` (comp-led).
 - Memorable moment: two giant opposing arrow tiles over ruled destination rows.
+- Foot strip removed (user, 2026-10-10): GitHub and LinkedIn are promoted to Reach me rows; About, Friends and the cap-height note leave the home page (About and Friends stay reachable from the navbar on every other page).
+- Links follow the Leaving Rule (user, 2026-10-10): rows that leave the site end in ↗, rows that stay in →.
 
 ## Unresolved
 
@@ -35,11 +37,11 @@ related_targets: []
 
 THESIS: The home page is a wayfinding sign. Two equal directions, Reach me and The work, share one enamel panel, and letter heights are set by reading distance, as sign standards always set them. It refuses the developer-portfolio hero with project cards.
 
-OWN-WORLD: A matte near-black enamel panel, edge to edge. White sign lettering in one grotesque. White square arrow tiles carrying black arrows, and thin white rules. Nothing else: no colour, no shadow, no gradient. Every link is a ruled destination row ending in →, and hover or focus inverts the row to a white panel with black type.
+OWN-WORLD: A matte near-black enamel panel, edge to edge. White sign lettering in one grotesque. White square arrow tiles carrying black arrows, and thin white rules. Nothing else: no colour, no shadow, no gradient. Every link is a ruled destination row ending in an arrow (→ stays on the site, ↗ leaves it), and hover or focus inverts the row to a white panel with black type.
 
-STORY: A founder reads "Andriy Tyurnikov · Full-stack product developer — Kyiv, Ukraine" in one glance and sees two equal ways forward. They write, or they open the Garage. The corner note tells them the letters were sized in degrees.
+STORY: A founder reads "Andriy Tyurnikov · Full-stack product developer — Kyiv, Ukraine" in one glance and sees two equal ways forward. They write or follow a profile, or they open the Garage.
 
-FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (← on the left, → on the right), then a large heading (Reach me / The work — Garage), then ruled full-width rows ending in →: email and Telegram on the left, the five Garage titles on the right. Then a foot strip under a rule: GitHub, LinkedIn, About and Friends on the left, the computed cap-height note on the right. The rows are the primary actions, at equal weight.
+FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (← on the left, → on the right), then a large heading (Reach me / The work — Garage), then ruled full-width rows: email, Telegram, GitHub and LinkedIn on the left ending in ↗, the five Garage titles on the right ending in →, level row for row. No foot strip. The rows are the primary actions, at equal weight.
 
 FORM: Wayfinding Sign (Kinneir & Calvert / Unimark transit wayfinding). Position 1 on the ordered grounded list, taken as Impeccable's pick card. Seed key aa7e4fb9.
 

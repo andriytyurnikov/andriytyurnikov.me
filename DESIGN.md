@@ -29,18 +29,6 @@ typography:
     fontWeight: 650
     lineHeight: 1
     letterSpacing: "-0.005em"
-  foot:
-    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "normal"
-  note:
-    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: "-0.015em"
   featured:
     fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
     fontSize: "5rem"
@@ -173,10 +161,9 @@ spacing:
   row-min: "2.5rem"
   row-compact: "2.75rem"
   row: "3.25rem"
-  row-sparse: "3.5625rem"
   tile-min: "5rem"
   tile: "9.25rem"
-  panel: "42.6rem"
+  panel: "39.4rem"
   measure: "80rem"
   tile-featured: "8.75rem"
   tile-featured-min: "7.25rem"
@@ -228,13 +215,6 @@ components:
     textColor: "{colors.paint}"
     typography: "{typography.name}"
     padding: "0 0 0.875rem"
-  foot-link:
-    textColor: "{colors.paint}"
-    typography: "{typography.foot}"
-    padding: "0.5rem"
-  foot-link-hover:
-    backgroundColor: "{colors.paint}"
-    textColor: "{colors.enamel}"
   featured-departure:
     textColor: "{colors.paint}"
     typography: "{typography.featured}"
@@ -346,13 +326,11 @@ components:
 
 The site is a directional sign read at a distance. One matte near-black enamel panel runs edge to edge. White sign lettering in one grotesque, white square arrow tiles carrying black arrows, and thin white rules do all the work. Nothing else is on the panel. Letter heights are set the way sign standards set them, by reading distance: every size is in rem, and rem is the site's angular unit (the root font-size is set per device tier at 16/20/24/28/32px for mobile/tablet/laptop/desktop/4K, and 1° ≈ 2.4rem). A legend therefore subtends roughly the same visual angle on a phone at 30cm and a 4K monitor at 70cm.
 
-The density is low and the hierarchy blunt: a slim station band, then directions at sign scale, then a foot strip. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.
+The density is low and the hierarchy blunt: a slim station band, then two directions at sign scale, and nothing beneath. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.
 
 The same sign carries on past the front door. The Garage is a platform departure board: one featured departure at sign scale, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.
 
 Friends in Craft is an interchange's connections panel: each field of craft is a line, shown as an inverted badge, and the people in it are the destinations it reaches, every one of them off the site. About is a station's exit board: who he is at sign scale, what interests him, the whole stack in ruled columns, then numbered exits to work together.
-
-The sign also documents itself. A small corner note reads the legend's cap height in degrees from the size actually rendered, labelled approximate. The research the site argues for is visible in its own measurements.
 
 **Key Characteristics:**
 - One enamel panel, one paint colour, one grotesque.
@@ -387,13 +365,11 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 - **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which the longest label (the email) fits beside its arrow. (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
 - **Name** (700, 1.375rem, -0.01em): the station band's name.
 - **Offer** (600, 1.125rem, line-height 1.3): the band's role and place; it may wrap after the dash, never inside the place name.
-- **Foot** (600, 0.9375rem): secondary links in the foot strip.
-- **Note** (500, 0.75rem, -0.015em): the computed cap-height note. This is the floor; nothing is set smaller.
 - **Featured** (700, 5rem max, line-height 1, -0.02em, nowrap): the Garage's featured departure ("The Ergonomic Web"), `min(5rem, room × fit)` where room is the board width less the tile and its gap. The one size above the legend; see the Legend Height Rule.
 - **Pillars** (700, 1.5rem max, line-height 1.3, -0.01em, `text-wrap: balance`): the line under the featured departure, `max(1rem, min(1.5rem, room × fit))`; one line while it fits, wrapping rather than shrinking below 1rem.
 - **Row Title** (700, 1.625rem, -0.005em): departure-row titles on the Garage board; 1.375rem in the compact board.
 - **Row Claim** (500, 1.25rem, line-height 1.3, `text-wrap: pretty`): the one line on what an experiment proves; 1rem in the compact board.
-- **Nav Label** (600; 1rem in the bottom bar, 0.875rem in the side rail, 1.25rem in the top strip): navbar destinations.
+- **Nav Label** (600; 1rem in the bottom bar, 0.875rem in the side rail, 1.25rem in the top strip): navbar destinations. The rail's 0.875rem is the floor; nothing on the sign is set smaller.
 - **Connections Legend** (700, 5.5rem max, line-height 1, -0.02em, nowrap): "Friends in Craft", `min(5.5rem, room × fit)` where room is the board width less the tile and its gap. Comp-measured; the second exception to the Legend Height Rule.
 - **Badge** (700, 1.5rem, -0.01em, nowrap; 1.25rem on phones): field labels inside the inverted field badges.
 - **Connection Name** (650, 1.5rem, letter-spacing normal; 1.375rem on phones): the people on the Friends board. In a crowded row they condense to share one line, never below 1.125rem.
@@ -411,21 +387,17 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **The One Grotesque Rule.** One family, weights 500–700. No second face, no italic, no mono, no system display face.
 
-**The Measured Note Rule.** Any figure the sign states about itself is computed live from what is rendered and labelled approximate (≈). The cap-height note is (rendered legend rem × 0.7275 cap-height/em) ÷ 2.4 rem/°.
-
 ## Layout
 
-**Panel.** A full-viewport grid in three bands: station band, directions, foot strip (`auto 1fr auto`, min-height 100dvh). The panel runs edge to edge with a side margin of `edge` (1.25rem on phone-sized screens), honouring safe-area insets. Past 80rem (`measure`) of width the lettering stays together in the middle while the enamel continues to the edges.
+**Panel.** A full-viewport grid in two bands: station band, directions (`auto 1fr`, min-height 100dvh), with 1.875rem of bottom padding beneath the last rule. The panel runs edge to edge with a side margin of `edge` (1.25rem on phone-sized screens), honouring safe-area insets. Past 80rem (`measure`) of width the lettering stays together in the middle while the enamel continues to the edges.
 
-**Directions.** On the panel, two equal columns separated by `gutter`, sharing tile, legend and row tracks through subgrid so both sides' rows start level. Each column: tile, then legend 1rem below, then rows. The side with fewer destinations takes a more generous row pitch (`row-sparse` vs `row`).
+**Directions.** On the panel, two equal columns separated by `gutter`, sharing tile, legend and row tracks through subgrid so both sides' rows start level. Each column: tile, then legend 1rem below, then rows. Both directions share the `row` pitch, so Reach me's four rows sit level with the first four work rows.
 
-**Height budget.** At full spacing the panel stands 42.6rem (`panel`). On a shorter landscape screen it gives way in a fixed order, each stage starting where the previous one ends: (1) the foot's bottom margin (up to 1.5625rem); (2) the tiles, from 9.25rem down to 6.5rem; (3) the spacing between bands (up to 2rem); (4) row pitch, down to 2.5rem (`row-min`); (5) the tiles again, down to 5rem (`tile-min`). With the budget spent the panel stands 31rem.
+**Height budget.** At full spacing the panel stands 39.4rem (`panel`). On a shorter landscape screen it gives way in a fixed order, each stage starting where the previous one ends: (1) the panel's bottom padding (1.875rem, giving up to 1.5625rem); (2) the tiles, from 9.25rem down to 6.5rem; (3) the spacing between bands (up to 2rem); (4) row pitch, down to 2.5rem (`row-min`); (5) the tiles again, down to 5rem (`tile-min`). With the budget spent the panel stands about 28rem. Every landscape size from 1280×720 to 1920×1080 fits without scrolling.
 
-**Compact sign.** Below 31rem of height (written out per tier in px: 506/620/744/868/992px), and in any portrait orientation, the compact sign takes over. Each tile stands beside its legend on the side it points (left tile left of "Reach me", right tile right of "The work"), tiles sized clamp(3.5rem, 13% of the column, 5rem) with `tile-gap` between, and rows span the full direction width. In portrait the directions stack in a single column 2.75rem apart. Compact tiles do not give, and compact rows keep a 2.75rem (44px on a phone) pitch for thumbs, so phone landscape scrolls by design.
+**Compact sign.** Below 28rem of height (written out per tier in px: 506/560/672/784/896px), and in any portrait orientation, the compact sign takes over. Each tile stands beside its legend on the side it points (left tile left of "Reach me", right tile right of "The work"), tiles sized clamp(3.5rem, 13% of the column, 5rem) with `tile-gap` between, and rows span the full direction width. In portrait the directions stack in a single column 2.75rem apart. The compact sign needs 29.5rem and spends the same budget without the tile stages: compact tiles do not give, and rows give from the 3.25rem pitch only down to 2.75rem (44px on a phone), for thumbs. Phone landscape (844×390) fits, with 47px rows.
 
-**Portrait never gives way.** In portrait the budget is off: the page scrolls as a phone page does.
-
-**Touch targets.** On coarse pointers foot links extend to a full-height target (1.0625rem block padding) without changing their visual position.
+**Portrait never gives way.** In portrait the budget is off: the page scrolls as a phone page does, a few px on a phone, by design.
 
 **Garage board.** One column inside the `measure`, side margin `edge` (1.875rem), 2rem above and 3rem below. The featured departure (an 8.75rem tile, a 1.5rem gap, then featured and pillars 1.6875rem apart, starting 0.875rem below the tile's top) sits 1.375rem above the departure rows. Row pitch is 3.75rem (`board-row`). Each row is three columns, title, claim and arrow, 1rem apart. The title column is `min(21.25rem, 100cqi − longest claim − 3.625rem)`, so claims stay on one line and the title column gives way first. When the board is narrower than 47.5rem (container query) each claim drops under its title, 0.625rem below it, with 1rem block padding.
 
@@ -460,14 +432,15 @@ None. The sign is a single flat enamel plane with paint on it. There are no shad
 
 ## Shapes
 
-Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none`). Rules are full-width hairlines at 0.125rem, drawn above every destination row and closing the list beneath, under the station band and over the foot strip. Arrow tiles are true squares (aspect-ratio 1). The tile arrow is a heavy, flat-ended filled chevron-and-shaft drawn in SVG (viewBox 100, filling the tile); the row arrow is a stroked line arrow (viewBox 24, stroke 3, 1.625rem). Arrows are drawn, never typed glyphs. Both paths are shared from `src/lib/sign/arrows.js` (`SIGN_ARROW`, pointing right and mirrored with `scale: -1 1`; `ROW_ARROW`). Two up-right arrows, from the same file, mean the link leaves the site: `OUT_ARROW`, the heavy one for tiles and badges (an open corner and shaft in a 100 box, stroked at 13 with butt caps and a mitred corner; badges crop it to its ink, viewBox 12 12 76 76), and `OUT_ROW_ARROW`, the row-scale one ending a name (24 box, stroke 3.5, 1.125rem).
+Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none`). Rules are full-width hairlines at 0.125rem, drawn above every destination row and closing the list beneath, and under the station band. Arrow tiles are true squares (aspect-ratio 1). The tile arrow is a heavy, flat-ended filled chevron-and-shaft drawn in SVG (viewBox 100, filling the tile); the row arrow is a stroked line arrow (viewBox 24, stroke 3, 1.625rem). Arrows are drawn, never typed glyphs. Both paths are shared from `src/lib/sign/arrows.js` (`SIGN_ARROW`, pointing right and mirrored with `scale: -1 1`; `ROW_ARROW`). Two up-right arrows, from the same file, mean the link leaves the site: `OUT_ARROW`, the heavy one for tiles and badges (an open corner and shaft in a 100 box, stroked at 13 with butt caps and a mitred corner; badges crop it to its ink, viewBox 12 12 76 76), and `OUT_ROW_ARROW`, the row-scale one ending a name (24 box, stroke 3.5, 1.125rem) and, at the row arrow's size and stroke, a destination row that leaves.
 
 ## Components
 
 ### Destination Row
 The primary action. A ruled row: label on the left, line arrow on the right (→ when it stays on the site, ↗ when it leaves, per the Leaving Rule), both at rest on the rules' edges.
 - **Shape:** square, full column width, rule above (and beneath the last row).
-- **Height:** `row` pitch less the rule; `row-sparse` on the sparser direction; gives down to `row-min` under the height budget; `row-compact` in the compact sign.
+- **Height:** `row` pitch less the rule, the same in both directions; gives down to `row-min` under the height budget; down to `row-compact` at most in the compact sign.
+- **Reach me:** four rows, email, Telegram, GitHub and LinkedIn, all ending in ↗; GitHub and LinkedIn open in a new tab (`rel="me noopener"`).
 - **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out). On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline.
 
 ### Arrow Tile
@@ -481,9 +454,6 @@ The direction heading at sign scale; see the Legend Height Rule. Nowrap, sized p
 
 ### Station Band
 Name on the left, offer on the right, aligned on their last baselines, a rule beneath (0.875rem below the ink). Wraps to stacked lines on narrow screens.
-
-### Foot Strip
-Under a rule: secondary links (GitHub, LinkedIn, About, Friends) on the left at `foot` size, the two that leave the site with a 0.75rem ↗ after the label, the computed cap-height note on the right. Foot links invert to a paint panel on hover and focus exactly as rows do, with a 0.5rem hit pad that does not shift their position.
 
 ### Featured Departure
 The Garage's starting point: a paint arrow tile with the featured legend beside it and the pillars line beneath.
@@ -541,16 +511,16 @@ The site's wayfinding strip on every page inside the shell: Home, Garage, Friend
 
 **The Arrows Move Rule.** Only arrows and the label (with an exit's numeral tile) stepping inside an inverted row move. Panels, legends and rules never animate.
 
-**The Leaving Rule.** A link's arrow says where it goes. A destination row ends in → when it stays on the site and in ↗ when it leaves (another site, mail, Telegram); an inline or foot link that leaves carries a small ↗ after its label, one that stays carries none. Web pages elsewhere open in a new tab with noopener and say so in visually hidden text; mail and app links open where they belong. One helper decides all of it from the href (`src/lib/sign/links.js`), so no page chooses by hand.
+**The Leaving Rule.** A link's arrow says where it goes. A destination row ends in → when it stays on the site and in ↗ when it leaves (another site, mail, Telegram); an inline link that leaves carries a small ↗ after its label, one that stays carries none. Web pages elsewhere open in a new tab with noopener and say so in visually hidden text; mail and app links open where they belong. One helper decides all of it from the href (`src/lib/sign/links.js`), so no page chooses by hand.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set every size in rem and reason about it in degrees (1° ≈ 2.4rem); state measured figures as approximate (≈).
+- **Do** set every size in rem and reason about it in degrees (1° ≈ 2.4rem).
 - **Do** keep legends at 4rem or less, with the two legends on one panel within one step (×1.08) of each other, stepping down only when the words would overrun the column; only a board's single featured departure (5rem) and the Friends connections legend (5.5rem) go above.
 - **Do** present destinations as ruled rows ending in a drawn line arrow, with rules at 0.125rem.
 - **Do** invert to the paint panel, flush with the rules, for hover and focus; step the label and arrow 0.375rem inside.
-- **Do** give back height in the recorded budget order and switch to the compact sign below 31rem; keep 2.75rem (44px) compact row pitch on phones even if landscape scrolls.
+- **Do** give back height in the recorded budget order and switch to the compact sign below 28rem; never let compact rows go below a 2.75rem (44px) pitch on phones, even if landscape must scroll.
 - **Do** keep the Arial-metric fallback at size-adjust 94.5% wherever Inter Tight sets nowrap text.
 - **Do** gate every movement on prefers-reduced-motion.
 - **Do** mark the current navbar destination as an inverted paint cell with `aria-current`, and give focus an enamel ring inside the cell (−0.25rem) on top of the inversion.
@@ -562,7 +532,7 @@ The site's wayfinding strip on every page inside the shell: Home, Garage, Friend
 - **Don't** introduce a third colour, a tint, a gradient or translucency on the panel.
 - **Don't** use shadows, elevation or blur; the sign is one flat plane.
 - **Don't** round corners on tiles, rows or panels.
-- **Don't** add a second typeface or set anything smaller than the 0.75rem note.
+- **Don't** add a second typeface or set anything smaller than 0.875rem, the rail's Nav Label.
 - **Don't** type arrows as text glyphs or use an icon font; draw them in SVG.
 - **Don't** shrink lettering to make a short landscape screen fit; spend the height budget, then go compact.
 - **Don't** invert the arrow tile on hover; its arrow leans, the tile stays white.

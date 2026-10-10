@@ -1,32 +1,13 @@
 <script>
 	import { asset, resolve } from '$app/paths';
-	import { OUT_ROW_ARROW, SIGN_ARROW } from '#lib/sign/arrows.js';
-	import { leavesSite, linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
+	import { SIGN_ARROW } from '#lib/sign/arrows.js';
+	import { linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
 
 	// Letter heights follow the site's angular model: rem tracks visual angle across device
 	// tiers, and 1° ≈ 2.4rem (see breakpoints.root.rem.css). Headings are set at 4rem, as a
 	// sign standard fixes its legend height, and step down only when their words would
-	// overrun the column. The corner note reads the size actually set.
+	// overrun the column.
 	const HEADING_MAX_REM = 4;
-	const CAP_HEIGHT_EM = 0.7275; // Inter Tight: capHeight 1490 / unitsPerEm 2048
-	const REM_PER_DEGREE = 2.4;
-
-	/** @type {HTMLElement | undefined} */
-	let heading = $state();
-	let headingRem = $state(HEADING_MAX_REM);
-	const capDegrees = $derived(((headingRem * CAP_HEIGHT_EM) / REM_PER_DEGREE).toFixed(1));
-
-	$effect(() => {
-		if (!heading) return;
-		const el = heading;
-		const measure = () => {
-			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-			headingRem = parseFloat(getComputedStyle(el).fontSize) / rem;
-		};
-		const observer = new ResizeObserver(measure);
-		observer.observe(el);
-		return () => observer.disconnect();
-	});
 
 	const reach = [
 		{
@@ -37,6 +18,13 @@
 		{
 			label: 'Telegram @AndriyTyurnikov',
 			href: 'https://t.me/AndriyTyurnikov/',
+			class: 'u-url',
+			rel: 'me'
+		},
+		{ label: 'GitHub', href: 'https://github.com/andriytyurnikov', class: 'u-url', rel: 'me' },
+		{
+			label: 'LinkedIn',
+			href: 'https://www.linkedin.com/in/andriy-tyurnikov-05672176/',
 			class: 'u-url',
 			rel: 'me'
 		}
@@ -61,18 +49,6 @@
 	const fitStyle = Object.entries(FIT)
 		.map(([name, value]) => `${name}: ${value}`)
 		.join('; ');
-
-	const foot = [
-		{ label: 'GitHub', href: 'https://github.com/andriytyurnikov', class: 'u-url', rel: 'me' },
-		{
-			label: 'LinkedIn',
-			href: 'https://www.linkedin.com/in/andriy-tyurnikov-05672176/',
-			class: 'u-url',
-			rel: 'me'
-		},
-		{ label: 'About', href: resolve('about') },
-		{ label: 'Friends', href: resolve('friends') }
-	];
 </script>
 
 <svelte:head>
@@ -126,7 +102,7 @@
 	<main class="directions">
 		<section class="direction direction--reach" aria-labelledby="reach-me">
 			<div class="tile tile--left" aria-hidden="true">{@render signArrow()}</div>
-			<h2 id="reach-me" class="heading heading--reach" bind:this={heading}>Reach me</h2>
+			<h2 id="reach-me" class="heading heading--reach">Reach me</h2>
 			{@render rows(reach)}
 		</section>
 
@@ -137,24 +113,6 @@
 			{@render rows(work)}
 		</section>
 	</main>
-
-	<footer class="foot">
-		<ul class="foot-links">
-			{#each foot as item (item.href)}
-				<li>
-					<a class={item.class} href={item.href} {...linkAttrs(item.href, item.rel)}>
-						{item.label}{@render newTab(item.href)}
-						{#if leavesSite(item.href)}
-							<svg class="foot-arrow" viewBox="0 0 24 24" aria-hidden="true">
-								<path d={OUT_ROW_ARROW} />
-							</svg>
-						{/if}
-					</a>
-				</li>
-			{/each}
-		</ul>
-		<p class="note">cap height ≈{capDegrees}° at your viewing distance</p>
-	</footer>
 </div>
 
 <style>
@@ -172,18 +130,18 @@
 		--step: 1.08;
 
 		/*
-		 * Height budget. At full spacing the panel stands 42.6rem. On a shorter screen the
-		 * shortfall is taken back in order: the foot's bottom margin; the tiles, down to 6.5rem;
-		 * the spacing between bands; row pitch, down to 2.5rem; and last the tiles again, down
-		 * to 5rem. With all of it spent the panel stands 31rem, and below that the compact sign
-		 * takes over. Each stage starts where the one before it ends.
+		 * Height budget. At full spacing the panel stands 39.4rem. On a shorter screen the
+		 * shortfall is taken back in order: the panel's bottom margin; the tiles, down to
+		 * 6.5rem; the spacing between bands; row pitch, down to 2.5rem; and last the tiles
+		 * again, down to 5rem. With all of it spent the panel stands 28rem, and below that the
+		 * compact sign takes over. Each stage starts where the one before it ends.
 		 */
-		--need: 42.6rem;
+		--need: 39.4rem;
 		--tile-give-a: 2.75rem;
 		--rows-give: 3.75rem;
 		--tile-give-b: 1.5rem;
 		--short: max(0rem, var(--need) - 100dvh);
-		--give-foot: min(var(--short), 1.5625rem);
+		--give-bottom: min(var(--short), 1.5625rem);
 		--give-tile-a: clamp(0rem, var(--short) - 1.5625rem, var(--tile-give-a));
 		--give-space: clamp(0rem, var(--short) - 1.5625rem - var(--tile-give-a), 2rem);
 		--give-rows: clamp(0rem, var(--short) - 3.5625rem - var(--tile-give-a), var(--rows-give));
@@ -195,10 +153,11 @@
 		--tile: calc(9.25rem - var(--give-tile-a) - var(--give-tile-b));
 
 		display: grid;
-		grid-template-rows: auto 1fr auto;
+		grid-template-rows: auto 1fr;
 		min-height: 100dvh;
 		/* Edge to edge, but past 80rem the lettering stays together in the middle of the panel. */
 		padding-top: max(1.25rem, env(safe-area-inset-top));
+		padding-bottom: calc(1.875rem - var(--give-bottom) + env(safe-area-inset-bottom));
 		padding-inline: max(var(--edge), env(safe-area-inset-left), (100% - 80rem) / 2)
 			max(var(--edge), env(safe-area-inset-right), (100% - 80rem) / 2);
 		font-weight: 650;
@@ -208,9 +167,7 @@
 	.name,
 	.offer,
 	.heading,
-	.row-label,
-	.foot-links a,
-	.note {
+	.row-label {
 		text-box: trim-both cap alphabetic;
 	}
 
@@ -261,11 +218,6 @@
 		--column: calc((100cqi - var(--gutter)) / 2);
 		--heading-room: var(--column);
 		--work-size: min(var(--heading-max), var(--heading-room) * var(--fit-work));
-	}
-
-	/* Fewer destinations on this side: a more generous row pitch. */
-	.direction--reach {
-		--row: 3.5625rem;
 	}
 
 	.tile {
@@ -350,52 +302,6 @@
 		stroke-width: 3;
 	}
 
-	/* A foot link that leaves the site carries a small ↗ after its label. */
-	.foot-arrow {
-		flex: none;
-		width: 0.75rem;
-		height: 0.75rem;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 3.5;
-	}
-
-	/* Foot strip */
-	.foot {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: last baseline;
-		gap: 1rem var(--gutter);
-		padding: 1.4375rem 0 calc(2.8125rem - var(--give-foot) + env(safe-area-inset-bottom));
-		border-top: var(--rule) solid var(--paint);
-	}
-
-	.foot-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 1.625rem;
-		margin: 0;
-	}
-
-	.foot-links a {
-		display: flex;
-		align-items: center;
-		gap: 0.3125rem;
-		margin: -0.5rem;
-		padding: 0.5rem;
-		font-size: 0.9375rem;
-		font-weight: 600;
-		text-decoration: none;
-		color: inherit;
-	}
-
-	.note {
-		font-size: 0.75rem;
-		font-weight: 500;
-		letter-spacing: -0.015em;
-	}
-
 	/*
 	 * Compact sign, for portrait screens and phones held sideways: each tile stands beside
 	 * its legend on the side it points, as on a directional sign, and the directions stack
@@ -403,17 +309,17 @@
 	 */
 	/*
 	 * The compact sign takes over where the panel can't fit even with its budget spent:
-	 * 31rem, written out in each tier's px, since media queries don't read the tier rem.
+	 * 28rem, written out in each tier's px, since media queries don't read the tier rem.
 	 * Its tiles don't give, and its rows keep a 2.75rem pitch: 44px under a thumb.
 	 */
 	@media (orientation: portrait),
 		(max-height: 506px),
-		(min-width: 507px) and (max-width: 1199px) and (max-height: 620px),
-		(min-width: 1200px) and (max-width: 1536px) and (max-height: 744px),
-		(min-width: 1537px) and (max-width: 2048px) and (max-height: 868px),
-		(min-width: 2049px) and (max-height: 992px) {
+		(min-width: 507px) and (max-width: 1199px) and (max-height: 560px),
+		(min-width: 1200px) and (max-width: 1536px) and (max-height: 672px),
+		(min-width: 1537px) and (max-width: 2048px) and (max-height: 784px),
+		(min-width: 2049px) and (max-height: 896px) {
 		.sign {
-			--need: 33rem;
+			--need: 29.5rem;
 			--tile-give-a: 0rem;
 			--rows-give: 2.5rem;
 			--tile-give-b: 0rem;
@@ -473,17 +379,10 @@
 		}
 	}
 
-	/* Phone-sized screens: a narrower margin. Touch: foot links get a full-height target. */
+	/* Phone-sized screens: a narrower margin. */
 	@media (max-width: 506px), (max-height: 506px) {
 		.sign {
 			--edge: 1.25rem;
-		}
-	}
-
-	@media (pointer: coarse) {
-		.foot-links a {
-			margin-block: -1.0625rem;
-			padding-block: 1.0625rem;
 		}
 	}
 
@@ -492,17 +391,14 @@
 	 * interactive state. Pointing at a destination also leans its direction's arrow the way
 	 * it points (see the motion block below).
 	 */
-	.row,
-	.foot-links a {
+	.row {
 		transition:
 			background-color 0.12s ease-out,
 			color 0.12s ease-out;
 	}
 
 	.row:hover,
-	.row:focus-visible,
-	.foot-links a:hover,
-	.foot-links a:focus-visible {
+	.row:focus-visible {
 		background: var(--paint);
 		color: var(--enamel);
 		outline: none;
