@@ -9,7 +9,7 @@
 
 	const destinations = [
 		{ label: 'Home', href: resolve('/'), route: null },
-		{ label: 'Garage', href: resolve('garage'), route: '/(home)/(navbar)/garage' },
+		{ label: 'My garage', href: resolve('garage'), route: '/(home)/(navbar)/garage' },
 		{ label: 'Friends', href: resolve('friends'), route: '/(home)/(navbar)/friends' },
 		{ label: 'About', href: resolve('about'), route: '/(home)/(navbar)/about' }
 	];
@@ -78,12 +78,18 @@
 		border-top: var(--rule) solid var(--paint);
 	}
 
+	/* A label too long for its cell ("My garage" on a narrow phone, or in the rail) breaks
+	   onto two centred lines rather than touching the cell's edges. */
 	.signbar-item {
 		display: grid;
 		place-items: center;
 		height: 100%;
+		padding-inline: 0.375rem;
 		font-size: 1rem;
 		font-weight: 600;
+		line-height: 1.1;
+		text-align: center;
+		text-wrap: balance;
 		color: inherit;
 		text-decoration: none;
 		transition:
@@ -159,6 +165,7 @@
 			height: 2.25rem;
 			padding-inline: 0.75rem;
 			font-size: 1.25rem;
+			white-space: nowrap;
 		}
 
 		/* The first label's letters, not its cell, start on the page edge. */

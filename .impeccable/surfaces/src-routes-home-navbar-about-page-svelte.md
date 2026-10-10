@@ -36,7 +36,7 @@ THESIS: About is a station exit board: the facts first (who he is, what interest
 
 OWN-WORLD: DESIGN.md's sign: matte enamel #080808, Sign Paint #f6f6f6 lettering in Inter Tight, thin white rules, small white numeral tiles with black figures, inversion as the only state. Nothing else.
 
-STORY: An evaluator reads the three words and the interests, checks the stack against their own in seconds, and leaves through an exit: email, Telegram, or the Garage.
+STORY: An evaluator reads the three words and the interests, checks the stack against their own in seconds, and leaves through an exit: email, Telegram, or My garage.
 
 FIRST VIEWPORT: The navbar with About inverted. "Web enthusiast, generalist, tweaker." at legend scale across the width, "Interested in web, typography, interfaces, systems." beneath. A "Stack" label over the nineteen names in four ruled columns. Then three full-width ruled exit rows, each a white numeral tile (1, 2, 3), a bold label and → at the right end: Andriy.Tyurnikov@gmail.com, Telegram @AndriyTyurnikov, The Garage. A closing rule.
 

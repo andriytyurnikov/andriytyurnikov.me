@@ -15,7 +15,7 @@ related_targets: ["src/routes/(home)/(navbar)/+layout.svelte"]
 
 ## Audience, job, action, proof
 
-- The evaluator from the home page's "The work — Garage →" tile, or arriving straight from a shared article link. About 30 seconds.
+- The evaluator from the home page's "My garage →" tile, or arriving straight from a shared article link. About 30 seconds.
 - They should see one place to start (the overview), then every experiment with one line on what it proves, and pick one.
 - Proof is the experiments themselves; the claim lines are drawn from each article's own description, never invented.
 
@@ -25,6 +25,7 @@ related_targets: ["src/routes/(home)/(navbar)/+layout.svelte"]
 - Clamo (external gem link) dropped, as already done on the 3d-depth-scenes branch. The hidden Display Horizon entry is not carried over.
 - The Ergonomic Web overview is the featured departure; its line is the overview's own four pillars.
 - The navbar keeps its ergonomic placement from the research: bottom bar in portrait, right rail on landscape handhelds, top bar on laptop and up. Only its look changes: sign lettering, rules, and the current page as an inverted white cell. Icons may give way to type; the four destinations stay Home, Garage, Friends, About.
+- The Garage is labelled "My garage" (user, 2026-10-10) in the navbar, the page title and every link to it: it is a pile of unfinished work, and the label keeps it from being read as a portfolio.
 - Approved comp: `.impeccable/mocks/decision/garage-next-departure.png` (surface-scope round; locked on the decision page, build path flipped to comp by the user).
 - Anti-goals: emoji, photo backgrounds, the old "Work with the garage door up" epigraph as decoration, eyebrow labels, cards.
 
@@ -40,7 +41,7 @@ OWN-WORLD: DESIGN.md's sign: matte enamel #080808 edge to edge, Sign Paint #f6f6
 
 STORY: An evaluator lands from the home page's → tile, reads "The Ergonomic Web" at legend scale with its four pillars, and below it finds every experiment with one line each. They pick the one closest to their question, or start at the overview.
 
-FIRST VIEWPORT: The navbar strip with Garage inverted. The featured departure: a giant arrow tile at left, "The Ergonomic Web" at legend scale beside it, the four pillars beneath. Then five full-width ruled rows: title, what it proves in a second column, → at the end.
+FIRST VIEWPORT: The navbar strip with My garage inverted. The featured departure: a giant arrow tile at left, "The Ergonomic Web" at legend scale beside it, the four pillars beneath. Then five full-width ruled rows: title, what it proves in a second column, → at the end.
 
 FORM: Platform departure indicator, structure "Next departure" from the surface round (seed 74f450a4), inside the established wayfinding-sign world.
 

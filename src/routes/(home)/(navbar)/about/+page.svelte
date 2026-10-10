@@ -28,7 +28,7 @@
 	const exits = [
 		{ label: 'Andriy.Tyurnikov@gmail.com', href: 'mailto:Andriy.Tyurnikov@gmail.com' },
 		{ label: 'Telegram @AndriyTyurnikov', href: 'https://t.me/AndriyTyurnikov/' },
-		{ label: 'The Garage', href: resolve('garage') }
+		{ label: 'My garage', href: resolve('garage') }
 	];
 
 	// Set widths in em (Inter Tight), as "font-size per unit of room" factors for CSS.

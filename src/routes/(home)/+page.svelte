@@ -43,7 +43,7 @@
 	const fit = (/** @type {number} */ em) => (0.99 / em).toFixed(4);
 	const FIT = {
 		'--fit-reach': fit(4.361), // "Reach me", -0.02em
-		'--fit-work': fit(8.713), // "The work — Garage", -0.02em
+		'--fit-work': fit(4.681), // "My garage", -0.02em
 		'--fit-label': fit(13.347) // "Andriy.Tyurnikov@gmail.com", 650, -0.005em
 	};
 	const fitStyle = Object.entries(FIT)
@@ -107,11 +107,11 @@
 			{@render rows(reach)}
 		</section>
 
-		<section class="direction direction--work" aria-labelledby="the-work">
-			<a class="tile" href={resolve('garage')} aria-label="Open the Garage"
+		<section class="direction direction--work" aria-labelledby="my-garage">
+			<a class="tile" href={resolve('garage')} aria-label="Open my garage"
 				>{@render signArrow(false)}</a
 			>
-			<h2 id="the-work" class="heading heading--work">The work — Garage</h2>
+			<h2 id="my-garage" class="heading heading--work">My garage</h2>
 			{@render rows(work)}
 		</section>
 	</main>

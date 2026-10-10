@@ -47,7 +47,7 @@
 </script>
 
 <div class="garage ui-sign" style={fitStyle}>
-	<h1 class="visually-hidden">Garage</h1>
+	<h1 class="visually-hidden">My garage</h1>
 
 	<a class="departure" href={overview.href}>
 		<span class="tile" aria-hidden="true">

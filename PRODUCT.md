@@ -37,7 +37,7 @@ Device tiers are inferred from screen size: mobile below 507px on both axes, the
 - The site is fully prerendered and served as static files on Vercel, with no runtime server.
 - Every route needs a title and description in `src/lib/seo/metadata.js`. An unlinked route also needs an entry in `prerender.entries` in `vite.config.js`.
 - The home contact card is marked up as an h-card (`p-name`, `u-email`, `u-tel`, `p-locality`), and the profile links use `rel="me"`. This is in the code today. Keep it unless Andriy decides otherwise.
-- Terminology: Garage (published experiments), Playground (unlinked lab), Friends in Craft, Ergonomic Web, responsive rem, device tiers, Glowing Ice (page transitions), RPoV camera, depth zones.
+- Terminology: Garage (published experiments, unfinished; labelled "My garage" on the site so it isn't read as a portfolio, user 2026-10-10), Playground (unlinked lab), Friends in Craft, Ergonomic Web, responsive rem, device tiers, Glowing Ice (page transitions), RPoV camera, depth zones.
 - **Undecided:** whether and when playground work graduates into the Garage. Whether to add case studies, a CV or availability for the evaluating audience.
 
 ## Brand Commitments

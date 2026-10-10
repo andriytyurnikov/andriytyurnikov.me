@@ -361,7 +361,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 **Character:** A neutral, tight sign grotesque at heavy weights (600–700 for lettering, 650 for destinations). It reads as public signage, not as a brand voice. Inter Tight was chosen by measurement against the approved comp's lettering; the detector's overused-font finding on Inter was suppressed as an agent decision, not the user's.
 
 ### Hierarchy
-- **Legend** (700, 4rem max, line-height 1, -0.02em, nowrap): the direction headings ("Reach me", "The work — Garage"). The only display size.
+- **Legend** (700, 4rem max, line-height 1, -0.02em, nowrap): the direction headings ("Reach me", "My garage"). The only display size.
 - **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which the longest label (the email) fits beside its arrow. (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
 - **Name** (700, 1.375rem, -0.01em): the station band's name.
 - **Offer** (600, 1.125rem, line-height 1.3): the band's role and place; it may wrap after the dash, never inside the place name.
@@ -444,7 +444,7 @@ The primary action. A ruled row: label on the left, line arrow on the right (→
 - **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out). On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline.
 
 ### Arrow Tile
-The sign's memorable element: a paint square carrying an enamel arrow pointing the way of its direction: up-right for Reach me (`OUT_ARROW`, since every way to reach him leaves the site), right for The work (`SIGN_ARROW`).
+The sign's memorable element: a paint square carrying an enamel arrow pointing the way of its direction: up-right for Reach me (`OUT_ARROW`, since every way to reach him leaves the site), right for My garage (`SIGN_ARROW`).
 - **Size:** `tile` (9.25rem), giving to `tile-min` under the budget; clamp(3.5rem, 13% of column, 5rem) in the compact sign.
 - **Linking:** where a direction has a single destination index (the Garage), its tile is a link; otherwise it is decorative (`aria-hidden`), as is the Friends ↗ tile (8.75rem, `tile-featured`, giving to 7.25rem under its budget, carrying `OUT_ARROW`).
 - **Hover / Focus:** the tile itself stays white and does not invert. Pointing at the tile, or at any row in its direction, leans the tile's arrow the way it points: 7% for →, 6% each way for ↗. A linked tile's own focus is a 2px (`rule`) paint outline at `inset` (0.375rem) offset.
@@ -486,18 +486,18 @@ About's ways out: an ordered list in `<nav aria-label="Exits">`, full-width rule
 - **Row:** a white numeral tile (2.875rem, `cell`), the label in Exit Label type, `ROW_ARROW` at 1.625rem (stroke 3), 1.25rem apart (1rem on phones); 4rem pitch, giving to 2.75rem under the budget.
 - **Numeral tile:** a paint square, enamel figure in Exit Numeral type (0.6957 × tile, tabular). Tiles give 2.875rem → 2.125rem under the budget; 2.75rem on phones.
 - **Hover / Focus:** the row inverts flush with the rules, exactly as the Destination Row; the tile merges into the panel, and the tile and label step `inset` (0.375rem) right while the arrow steps 0.375rem in from the right. No separate outline.
-- **Arrow:** by the Leaving Rule: the email and Telegram exits end in ↗ (Telegram opens a new tab), the Garage exit in →.
+- **Arrow:** by the Leaving Rule: the email and Telegram exits end in ↗ (Telegram opens a new tab), the "My garage" exit in →.
 
 ### Stack Columns
 About's stack: a rule, the "Stack" label, then the items in CSS columns, read down each column (column-major), each Stack Item over its own short rule on a 2.125rem pitch. Four columns at any width, two below a 30rem board, five only as the budget's last stage. Static; nothing here is a link.
 
 ### Navbar
-The site's wayfinding strip on every page inside the shell: Home, Garage, Friends, About, in Nav Label type on enamel behind a thin rule. No icons.
+The site's wayfinding strip on every page inside the shell: Home, My garage, Friends, About, in Nav Label type on enamel behind a thin rule. No icons. The Garage is labelled "My garage" wherever a visitor reads its name (navbar, home legend, About exit, page title), so its unfinished work isn't taken for a portfolio.
 - **Placement:** bottom bar, right rail or top strip (see Layout).
 - **Current destination:** an inverted paint cell. The destination's own page carries `aria-current="page"`; an article inside a section marks the section `aria-current="true"`. Home is never marked from inside the shell.
 - **Hover:** the cell inverts (0.12s ease-out).
 - **Focus:** the cell inverts and adds an enamel `rule` (0.125rem) ring at −0.25rem offset inside it, so focus stays visible on the current cell and never reads as a second current page.
-- **Cells:** equal columns, 4rem tall in the bottom bar; 3.5rem tall in the rail; 2.25rem tall with 0.75rem inline padding in the strip.
+- **Cells:** equal columns, 4rem tall in the bottom bar; 3.5rem tall in the rail; 2.25rem tall with 0.75rem inline padding in the strip. In the bar and the rail a label keeps 0.375rem clear of its cell's sides; one too long for that ("My garage" on phones up to about 393px wide, and in the rail) breaks onto two centred, balanced lines at line-height 1.1. The strip never wraps.
 
 ### Motion
 - **Arrival (once):** each tile arrow pushes out the way it points: the home → from 9% behind, the ↗ along its diagonal (0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).

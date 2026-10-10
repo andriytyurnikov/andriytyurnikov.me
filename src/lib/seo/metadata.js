@@ -25,7 +25,7 @@ export const METADATA = {
 	'/(home)': {
 		title: 'Andriy Tyurnikov — Full-stack Product Developer in Kyiv, Ukraine',
 		description:
-			'Full-stack product developer in Kyiv, Ukraine. Write by email or Telegram, or open the Garage: research on sizing the web by visual angle.'
+			'Full-stack product developer in Kyiv, Ukraine. Write by email or Telegram, or look around my garage: unfinished research on sizing the web by visual angle.'
 	},
 	'/(home)/(navbar)/about': {
 		title: 'About — Andriy Tyurnikov',
@@ -38,7 +38,7 @@ export const METADATA = {
 			'Developers and designers I work alongside, across radial UIs, AR/VR, Web3 and Ruby on Rails.'
 	},
 	'/(home)/(navbar)/garage': {
-		title: 'Garage — Andriy Tyurnikov',
+		title: 'My garage — Andriy Tyurnikov',
 		description:
 			'Work with the garage door up: experiments in field-of-view mapping, ergonomic typography, mobile-first layouts and page transitions.'
 	},
