@@ -141,7 +141,7 @@ typography:
     fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
     fontSize: "1.625rem"
     fontWeight: 700
-    lineHeight: 1.15
+    lineHeight: 1
     letterSpacing: "normal"
   exit-numeral:
     fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
@@ -384,7 +384,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 - **Interests** (700, `max(1.25rem, min(2rem, 100cqi × fit))`, line-height 1.2, -0.01em, balanced): the line under the exit legend.
 - **Stack Label** (700, 1.625rem): the "Stack" heading over the stack columns.
 - **Stack Item** (650, 1.125rem): one technology per ruled cell.
-- **Exit Label** (700, 1.625rem max, `max(0.9375rem, min(1.625rem, room × fit))`): exit rows; one size for all, fitted to the longest (the email address). Below the floor the address wraps before its "@" (line height 1.15).
+- **Exit Label** (700, 1.625rem max, `min(1.625rem, room × fit)`): exit rows; one size for all, the largest at which each label fits its room (the longest are "My garage" and, beside its copy cell, "Telegram").
 - **Exit Numeral** (700, 2rem, tabular figures): the figure in an exit's numeral tile, 0.6957 × the tile (2rem in 2.875rem) at every budget stage.
 
 Every text line box is trimmed to cap height and alphabetic baseline (`text-box: trim-both cap alphabetic`), so rules and gaps measure from ink, not from leading.
@@ -451,10 +451,11 @@ The primary action. A ruled row: label on the left, line arrow on the right (→
 - **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out), whether its link or its copy cell is pointed at or focused. On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline. Hover inverts only where the device can hover (`@media (hover: hover)`); a touch screen inverts a row while it is pressed (`:active`), so a tapped row is never left inverted on returning from the page it opened.
 
 ### Copy Cell
-The reach rows' second control: a square as tall as the row, flush with its rules, lying over the row's link 1rem before the arrow. It carries a drawn copy glyph (two offset squares in a 24 box, stroke 3.25 at 1.5rem, matching the row arrow's 0.2rem stroke) and copies the medium's address: the bare email address for Email, the profile URL for the others.
+The second control on every row that reaches him (Home's Reach me rows, About's Email and Telegram exits), shared as `src/lib/sign/CopyCell.svelte`: a square as tall as the row, flush with its rules, lying over the row's link 1rem before the arrow. It carries a drawn copy glyph (two offset squares in a 24 box, stroke 3.25 at 1.5rem, matching the row arrow's 0.2rem stroke) and copies the medium's address: the bare email address for Email, the profile URL for the others.
 - **Hover / Focus:** the row inverts as it does for its link, and the cell inverts back: an enamel square with a paint glyph inside the white panel (0.12s ease-out). Hover only where the device can hover; on touch, while pressed. No separate outline.
 - **Copied:** the glyph turns to a drawn check for 1.6s, and a visually hidden status line says what was copied ("Copied the Telegram link"), or that the clipboard refused ("Couldn't copy the …").
 - **Name and order:** "Copy the email address", "Copy the Telegram link" and so on; its own tab stop, right after its row's link.
+- **Host:** the row is a grid whose link and cell share one area. The host sets `--copy-size` (its row's height) and `--copy-end` (its arrow plus the gap before it), keeps the label clear of the cell, and inverts the row while the cell is pointed at or focused.
 - **Motion:** none. The cell holds still; only the row's label and arrow step inside (the Arrows Move Rule).
 
 ### Arrow Tile
@@ -498,9 +499,10 @@ A person on the Friends board: name, then the up-right row arrow, as an external
 ### Exit Row with Numeral Tile
 About's ways out: an ordered list in `<nav aria-label="Exits">`, full-width ruled rows.
 - **Row:** a white numeral tile (2.875rem, `cell`), the label in Exit Label type, `ROW_ARROW` at 1.625rem (stroke 3), 1.25rem apart (1rem on phones); 4rem pitch, giving to 2.75rem under the budget.
+- **Labels:** the medium's name, not the address: Email, Telegram, My garage. Email and Telegram carry a Copy Cell (as tall as the row) one gap before the arrow.
 - **Numeral tile:** a paint square, enamel figure in Exit Numeral type (0.6957 × tile, tabular). Tiles give 2.875rem → 2.125rem under the budget; 2.75rem on phones.
-- **Hover / Focus:** the row inverts flush with the rules, exactly as the Destination Row; the tile merges into the panel, and the tile and label step `inset` (0.375rem) right while the arrow steps 0.375rem in from the right. No separate outline.
-- **Arrow:** by the Leaving Rule: the email and Telegram exits end in ↗ (Telegram opens a new tab), the "My garage" exit in →.
+- **Hover / Focus:** the row inverts flush with the rules, exactly as the Destination Row, whether its link or its copy cell is pointed at or focused; the tile merges into the panel, and the tile and label step `inset` (0.375rem) right while the arrow steps 0.375rem in from the right. No separate outline.
+- **Arrow:** by the Leaving Rule: the Email and Telegram exits end in ↗ (Telegram opens a new tab), the "My garage" exit in →.
 
 ### Stack Columns
 About's stack: a rule, the "Stack" label, then the items in CSS columns, read down each column (column-major), each Stack Item over its own short rule on a 2.125rem pitch. Four columns at any width, two below a 30rem board, five only as the budget's last stage. Static; nothing here is a link.

@@ -2,6 +2,7 @@
 	import { asset, resolve } from '$app/paths';
 	import { OUT_ARROW, SIGN_ARROW } from '#lib/sign/arrows.js';
 	import { linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
+	import CopyCell from '#lib/sign/CopyCell.svelte';
 
 	// Letter heights follow the site's angular model: rem tracks visual angle across device
 	// tiers, and 1° ≈ 2.4rem (see breakpoints.root.rem.css). Headings are set at 4rem, as a
@@ -42,33 +43,6 @@
 			rel: 'me'
 		}
 	];
-
-	// Copy and copied, drawn in the row arrows' 24 box and weight.
-	const COPY_GLYPH = 'M8.5 8.5H20.5V20.5H8.5Z M15.5 3.5H3.5V15.5';
-	const COPIED_GLYPH = 'M3.5 12.5L9.5 18.5L20.5 6.5';
-
-	/** The copied row's href, shown with a check for a moment, and what was said about it. */
-	let copied = $state('');
-	let status = $state('');
-	/** @type {ReturnType<typeof setTimeout> | undefined} */
-	let copiedTimer;
-
-	/** @param {{ href: string, copy: { text: string, what: string } }} item */
-	async function copy(item) {
-		try {
-			await navigator.clipboard.writeText(item.copy.text);
-			copied = item.href;
-			status = `Copied the ${item.copy.what}`;
-		} catch {
-			copied = '';
-			status = `Couldn't copy the ${item.copy.what}`;
-		}
-		clearTimeout(copiedTimer);
-		copiedTimer = setTimeout(() => {
-			copied = '';
-			status = '';
-		}, 1600);
-	}
 
 	const work = [
 		{ label: 'Field of View Map', href: resolve('garage/fov-map') },
@@ -184,25 +158,18 @@
 	<ul class="rows">
 		{#each items as item (item.href)}
 			<li>
-				<a class={['row', item.class]} href={item.href} {...linkAttrs(item.href, item.rel)}>
+				<a
+					class={['row', item.class, item.copy && 'row--copy']}
+					href={item.href}
+					{...linkAttrs(item.href, item.rel)}
+				>
 					<span class="row-label">{item.label}</span>
 					{@render newTab(item.href)}
 					<svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true">
 						<path d={rowArrow(item.href)} />
 					</svg>
 				</a>
-				{#if item.copy}
-					<button
-						class="copy"
-						type="button"
-						aria-label="Copy the {item.copy.what}"
-						onclick={() => copy(item)}
-					>
-						<svg viewBox="0 0 24 24" aria-hidden="true">
-							<path d={copied === item.href ? COPIED_GLYPH : COPY_GLYPH} />
-						</svg>
-					</button>
-				{/if}
+				{#if item.copy}<CopyCell {...item.copy} />{/if}
 			</li>
 		{/each}
 	</ul>
@@ -224,7 +191,6 @@
 			<div class="tile" aria-hidden="true">{@render signArrow(true)}</div>
 			<h2 id="reach-me" class="heading heading--reach">Reach me</h2>
 			{@render rows(reach)}
-			<p class="sr-only" role="status">{status}</p>
 		</section>
 
 		<section class="direction direction--work" aria-labelledby="my-garage" {@attach arrowPlays}>
@@ -402,6 +368,8 @@
 	.rows {
 		--row-height: calc(var(--row) - var(--give-rows) / 5 - var(--rule));
 		--copy-gap: 1rem;
+		--copy-size: var(--row-height);
+		--copy-end: calc(1.625rem + var(--copy-gap));
 
 		margin-top: calc(1.71875rem - var(--give-space) / 4);
 		border-bottom: var(--rule) solid var(--paint);
@@ -414,12 +382,8 @@
 		border-top: var(--rule) solid var(--paint);
 	}
 
-	.row,
-	.copy {
-		grid-area: 1 / 1;
-	}
-
 	.row {
+		grid-area: 1 / 1;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -444,30 +408,9 @@
 		translate: var(--inset, 0rem) 0;
 	}
 
-	/* A label never runs under its row's copy cell. */
-	.row:has(+ .copy) .row-label {
-		margin-right: calc(var(--row-height) + var(--copy-gap));
-	}
-
-	/* The copy cell: a square as tall as the row, flush with its rules. */
-	.copy {
-		justify-self: end;
-		display: grid;
-		place-items: center;
-		width: var(--row-height);
-		height: var(--row-height);
-		margin-right: calc(1.625rem + var(--copy-gap));
-		color: inherit;
-		cursor: pointer;
-	}
-
-	/* The glyph's stroke matches the row arrow's (0.2rem). */
-	.copy svg {
-		width: 1.5rem;
-		height: 1.5rem;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 3.25;
+	/* A label never runs under its row's copy cell (CopyCell, a square as tall as the row). */
+	.row--copy .row-label {
+		margin-right: calc(var(--copy-size) + var(--copy-gap));
 	}
 
 	.row-arrow {
@@ -573,27 +516,20 @@
 	 * arrow (arrowPlays, in the script). Touch screens invert only while pressed, so a
 	 * tapped row isn't left inverted (a sticky hover) on returning from the page it opened.
 	 */
-	.rows li,
-	.copy {
+	.rows li {
 		transition:
 			background-color 0.12s ease-out,
 			color 0.12s ease-out;
 	}
 
-	.rows li:has(:focus-visible, :active) {
+	/* The copy cell is its own component, so its states are matched globally here. */
+	.rows li:has(:global(:focus-visible), :global(:active)) {
 		--inset: 0.375rem;
 		background: var(--paint);
 		color: var(--enamel);
 	}
 
-	.copy:focus-visible,
-	.copy:active {
-		background: var(--enamel);
-		color: var(--paint);
-	}
-
-	.row:focus-visible,
-	.copy:focus-visible {
+	.row:focus-visible {
 		outline: none;
 	}
 
@@ -602,11 +538,6 @@
 			--inset: 0.375rem;
 			background: var(--paint);
 			color: var(--enamel);
-		}
-
-		.copy:hover {
-			background: var(--enamel);
-			color: var(--paint);
 		}
 	}
 

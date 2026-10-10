@@ -1,6 +1,7 @@
 <script>
 	import { resolve } from '$app/paths';
 	import { linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
+	import CopyCell from '#lib/sign/CopyCell.svelte';
 
 	const stack = [
 		'Heroku',
@@ -24,10 +25,19 @@
 		'GraphQL'
 	];
 
-	// The ways out, numbered as a station's exits.
+	// The ways out, numbered as a station's exits. Ways to reach him are named by their medium;
+	// the address itself is one copy away.
 	const exits = [
-		{ label: 'Andriy.Tyurnikov@gmail.com', href: 'mailto:Andriy.Tyurnikov@gmail.com' },
-		{ label: 'Telegram @AndriyTyurnikov', href: 'https://t.me/AndriyTyurnikov/' },
+		{
+			label: 'Email',
+			href: 'mailto:Andriy.Tyurnikov@gmail.com',
+			copy: { text: 'Andriy.Tyurnikov@gmail.com', what: 'email address' }
+		},
+		{
+			label: 'Telegram',
+			href: 'https://t.me/AndriyTyurnikov/',
+			copy: { text: 'https://t.me/AndriyTyurnikov/', what: 'Telegram link' }
+		},
 		{ label: 'My garage', href: resolve('garage') }
 	];
 
@@ -36,7 +46,8 @@
 	const fitStyle = [
 		`--fit-legend: ${fit(16.047)}`, // "Web enthusiast, generalist, tweaker.", 700, -0.02em
 		`--fit-interests: ${fit(23.051)}`, // "Interested in web, ...", 700, -0.01em
-		`--fit-exit: ${fit(13.701)}` // the longest exit, the email address, 700
+		`--fit-exit: ${fit(4.861)}`, // "My garage", the longest exit, 700
+		`--fit-exit-copy: ${fit(4.316)}` // "Telegram", the longest with a copy cell, 700
 	].join('; ');
 </script>
 
@@ -59,17 +70,15 @@
 		<ol>
 			{#each exits as exit, index (exit.href)}
 				<li>
-					<a class="exit" href={exit.href} {...linkAttrs(exit.href)}>
+					<a class={['exit', exit.copy && 'exit--copy']} href={exit.href} {...linkAttrs(exit.href)}>
 						<span class="exit-tile" aria-hidden="true">{index + 1}</span>
-						<!-- A break before "@" lets the address wrap on the narrowest phones. -->
-						<span class="exit-label"
-							>{#each exit.label.split('@') as part, i (i)}{#if i}<wbr />@{/if}{part}{/each}</span
-						>
+						<span class="exit-label">{exit.label}</span>
 						{#if opensTab(exit.href)}<span class="sr-only">(opens in a new tab)</span>{/if}
 						<svg class="exit-arrow" viewBox="0 0 24 24" aria-hidden="true"
 							><path d={rowArrow(exit.href)} /></svg
 						>
 					</a>
+					{#if exit.copy}<CopyCell {...exit.copy} />{/if}
 				</li>
 			{/each}
 		</ol>
@@ -169,20 +178,29 @@
 		font-weight: 650;
 	}
 
-	/* Exits: numbered ruled rows */
+	/* Exits: numbered ruled rows. A way to reach him also carries a copy cell (CopyCell), a
+	   square as tall as the row, just before its arrow. */
 	.exits {
 		--exit-give: calc(var(--give-exits) / 3);
+		--exit-row: calc(var(--exit-tile) - var(--exit-give) + 1rem);
 		--fit-room: calc(100cqi - var(--exit-tile) - 2 * var(--exit-gap) - 1.625rem);
+		--copy-size: var(--exit-row);
+		--copy-end: calc(1.625rem + var(--exit-gap));
 
 		margin-top: calc(1.6875rem - var(--give-space) * 0.2045);
 		border-top: var(--rule) solid var(--paint);
 	}
 
 	.exits li {
+		display: grid;
 		border-bottom: var(--rule) solid var(--paint);
+		transition:
+			background-color 0.12s ease-out,
+			color 0.12s ease-out;
 	}
 
 	.exit {
+		grid-area: 1 / 1;
 		display: grid;
 		grid-template-columns: auto 1fr auto;
 		align-items: center;
@@ -190,9 +208,6 @@
 		padding-block: calc(0.5rem - var(--exit-give) / 5);
 		color: inherit;
 		text-decoration: none;
-		transition:
-			background-color 0.12s ease-out,
-			color 0.12s ease-out;
 	}
 
 	.exit-tile {
@@ -208,14 +223,23 @@
 		color: var(--enamel);
 		font-size: calc(var(--size) * 0.6957);
 		font-variant-numeric: tabular-nums;
+		translate: var(--inset, 0rem) 0;
 	}
 
-	/* One size for all three, set by the longest (the email address), never below 0.9375rem;
-	   narrower than that, the address wraps before its "@". */
+	/* One size for all three: the largest at which each fits its room, beside its arrow, or
+	   beside its copy cell and arrow. */
 	.exit-label {
-		font-size: max(0.9375rem, min(1.625rem, var(--fit-room) * var(--fit-exit)));
-		line-height: 1.15;
-		overflow-wrap: break-word;
+		font-size: min(
+			1.625rem,
+			var(--fit-room) * var(--fit-exit),
+			(var(--fit-room) - var(--copy-size) - var(--exit-gap)) * var(--fit-exit-copy)
+		);
+		translate: var(--inset, 0rem) 0;
+	}
+
+	/* A label never runs under its row's copy cell. */
+	.exit--copy .exit-label {
+		margin-right: calc(var(--copy-size) + var(--exit-gap));
 	}
 
 	.exit-arrow {
@@ -224,27 +248,30 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 3;
+		translate: calc(var(--inset, 0rem) * -1) 0;
 	}
 
-	/* Hover and focus: the sign's one state. The row inverts flush with the rules; the tile
-	   merges into the panel and its numeral, the label and the arrow step inside it. */
-	.exit:hover,
-	.exit:focus-visible {
+	/* Hover and focus: the sign's one state. The row inverts flush with the rules, whether its
+	   link or its copy cell is pointed at or focused; the tile merges into the panel and its
+	   numeral, the label and the arrow step inside it (--inset). Touch screens invert only
+	   while pressed, so a tapped row isn't left inverted on returning. The copy cell is its
+	   own component, so its states are matched globally here. */
+	.exits li:has(:global(:focus-visible), :global(:active)) {
+		--inset: 0.375rem;
 		background: var(--paint);
 		color: var(--enamel);
+	}
+
+	.exit:focus-visible {
 		outline: none;
 	}
 
-	.exit:hover .exit-tile,
-	.exit:focus-visible .exit-tile,
-	.exit:hover .exit-label,
-	.exit:focus-visible .exit-label {
-		translate: 0.375rem 0;
-	}
-
-	.exit:hover .exit-arrow,
-	.exit:focus-visible .exit-arrow {
-		translate: -0.375rem 0;
+	@media (hover: hover) {
+		.exits li:hover {
+			--inset: 0.375rem;
+			background: var(--paint);
+			color: var(--enamel);
+		}
 	}
 
 	/* Under the laptop top bar the budget counts the bar's height too. */

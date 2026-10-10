@@ -24,6 +24,7 @@ related_targets: []
 - Copy (user, 2026-10-10): keep the facts, drop the jokes. "Web enthusiast, generalist, tweaker", the four interests (web, typography, interfaces, systems) and the full stack list, set plainly as a stack. The "Know thyself" epigraph and the "Keywords for HR ;)" framing go. No new claims.
 - Anti-goals: epigraphs, emoji, photo backgrounds, cards, eyebrow labels.
 
+- Exits are labelled by medium (Email, Telegram, My garage); Email and Telegram carry a copy button before the arrow, as on Home (user, 2026-10-11).
 - Approved comp: `.impeccable/mocks/decision/about-exit-board.png` (surface round; the decision page closed unanswered, then the user chose "Exit board" through the question tool, 2026-10-10). Comp-led.
 
 ## Unresolved
@@ -38,7 +39,7 @@ OWN-WORLD: DESIGN.md's sign: matte enamel #080808, Sign Paint #f6f6f6 lettering 
 
 STORY: An evaluator reads the three words and the interests, checks the stack against their own in seconds, and leaves through an exit: email, Telegram, or My garage.
 
-FIRST VIEWPORT: The navbar with About inverted. "Web enthusiast, generalist, tweaker." at legend scale across the width, "Interested in web, typography, interfaces, systems." beneath. A "Stack" label over the nineteen names in four ruled columns. Then three full-width ruled exit rows, each a white numeral tile (1, 2, 3), a bold label and → at the right end: Andriy.Tyurnikov@gmail.com, Telegram @AndriyTyurnikov, The Garage. A closing rule.
+FIRST VIEWPORT: The navbar with About inverted. "Web enthusiast, generalist, tweaker." at legend scale across the width, "Interested in web, typography, interfaces, systems." beneath. A "Stack" label over the nineteen names in four ruled columns. Then three full-width ruled exit rows, each a white numeral tile (1, 2, 3), a bold label and an arrow at the right end: Email and Telegram (each with a copy cell, ending in ↗), then My garage (→). A closing rule.
 
 FORM: Station exit board, position 5 of 6 on the ordered list, from the surface round (seed 5e906ef0), inside the established wayfinding-sign world.
 
