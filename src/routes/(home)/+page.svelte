@@ -1,6 +1,7 @@
 <script>
 	import { asset, resolve } from '$app/paths';
-	import { ROW_ARROW, SIGN_ARROW } from '#lib/sign/arrows.js';
+	import { OUT_ROW_ARROW, SIGN_ARROW } from '#lib/sign/arrows.js';
+	import { leavesSite, linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
 
 	// Letter heights follow the site's angular model: rem tracks visual angle across device
 	// tiers, and 1° ≈ 2.4rem (see breakpoints.root.rem.css). Headings are set at 4rem, as a
@@ -90,19 +91,21 @@
 	</svg>
 {/snippet}
 
-{#snippet rowArrow()}
-	<svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true">
-		<path d={ROW_ARROW} />
-	</svg>
+<!-- Every link says where it goes (the Leaving Rule): → stays on the site, ↗ leaves it. -->
+{#snippet newTab(/** @type {string} */ href)}
+	{#if opensTab(href)}<span class="sr-only">(opens in a new tab)</span>{/if}
 {/snippet}
 
 {#snippet rows(items)}
 	<ul class="rows">
 		{#each items as item (item.href)}
 			<li>
-				<a class={['row', item.class]} href={item.href} rel={item.rel}>
+				<a class={['row', item.class]} href={item.href} {...linkAttrs(item.href, item.rel)}>
 					<span class="row-label">{item.label}</span>
-					{@render rowArrow()}
+					{@render newTab(item.href)}
+					<svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true">
+						<path d={rowArrow(item.href)} />
+					</svg>
 				</a>
 			</li>
 		{/each}
@@ -138,7 +141,16 @@
 	<footer class="foot">
 		<ul class="foot-links">
 			{#each foot as item (item.href)}
-				<li><a class={item.class} href={item.href} rel={item.rel}>{item.label}</a></li>
+				<li>
+					<a class={item.class} href={item.href} {...linkAttrs(item.href, item.rel)}>
+						{item.label}{@render newTab(item.href)}
+						{#if leavesSite(item.href)}
+							<svg class="foot-arrow" viewBox="0 0 24 24" aria-hidden="true">
+								<path d={OUT_ROW_ARROW} />
+							</svg>
+						{/if}
+					</a>
+				</li>
 			{/each}
 		</ul>
 		<p class="note">cap height ≈{capDegrees}° at your viewing distance</p>
@@ -338,6 +350,16 @@
 		stroke-width: 3;
 	}
 
+	/* A foot link that leaves the site carries a small ↗ after its label. */
+	.foot-arrow {
+		flex: none;
+		width: 0.75rem;
+		height: 0.75rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3.5;
+	}
+
 	/* Foot strip */
 	.foot {
 		display: flex;
@@ -357,7 +379,9 @@
 	}
 
 	.foot-links a {
-		display: block;
+		display: flex;
+		align-items: center;
+		gap: 0.3125rem;
 		margin: -0.5rem;
 		padding: 0.5rem;
 		font-size: 0.9375rem;

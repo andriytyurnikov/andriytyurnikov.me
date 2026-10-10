@@ -1,5 +1,6 @@
 <script>
-	import { OUT_ARROW, OUT_ROW_ARROW } from '#lib/sign/arrows.js';
+	import { OUT_ARROW } from '#lib/sign/arrows.js';
+	import { linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
 
 	// Each field is a line; its people are the destinations it reaches. Every link leaves the site.
 	const fields = [
@@ -76,11 +77,11 @@
 					>
 						{#each field.people as person (person.href)}
 							<li>
-								<a class="person" href={person.href} target="_blank" rel="noopener">
+								<a class="person" href={person.href} {...linkAttrs(person.href)}>
 									<span class="person-name">{person.name}</span>
-									<span class="sr-only">(opens in a new tab)</span>
+									{#if opensTab(person.href)}<span class="sr-only">(opens in a new tab)</span>{/if}
 									<svg class="person-arrow" viewBox="0 0 24 24" aria-hidden="true"
-										><path d={OUT_ROW_ARROW} /></svg
+										><path d={rowArrow(person.href)} /></svg
 									>
 								</a>
 							</li>

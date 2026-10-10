@@ -465,7 +465,7 @@ Square everywhere: zero radius on tiles, rows and inverted panels (`rounded.none
 ## Components
 
 ### Destination Row
-The primary action. A ruled row: label on the left, line arrow on the right, both at rest on the rules' edges.
+The primary action. A ruled row: label on the left, line arrow on the right (→ when it stays on the site, ↗ when it leaves, per the Leaving Rule), both at rest on the rules' edges.
 - **Shape:** square, full column width, rule above (and beneath the last row).
 - **Height:** `row` pitch less the rule; `row-sparse` on the sparser direction; gives down to `row-min` under the height budget; `row-compact` in the compact sign.
 - **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out). On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline.
@@ -483,7 +483,7 @@ The direction heading at sign scale; see the Legend Height Rule. Nowrap, sized p
 Name on the left, offer on the right, aligned on their last baselines, a rule beneath (0.875rem below the ink). Wraps to stacked lines on narrow screens.
 
 ### Foot Strip
-Under a rule: secondary links (GitHub, LinkedIn, About, Friends) on the left at `foot` size, the computed cap-height note on the right. Foot links invert to a paint panel on hover and focus exactly as rows do, with a 0.5rem hit pad that does not shift their position.
+Under a rule: secondary links (GitHub, LinkedIn, About, Friends) on the left at `foot` size, the two that leave the site with a 0.75rem ↗ after the label, the computed cap-height note on the right. Foot links invert to a paint panel on hover and focus exactly as rows do, with a 0.5rem hit pad that does not shift their position.
 
 ### Featured Departure
 The Garage's starting point: a paint arrow tile with the featured legend beside it and the pillars line beneath.
@@ -516,7 +516,7 @@ About's ways out: an ordered list in `<nav aria-label="Exits">`, full-width rule
 - **Row:** a white numeral tile (2.875rem, `cell`), the label in Exit Label type, `ROW_ARROW` at 1.625rem (stroke 3), 1.25rem apart (1rem on phones); 4rem pitch, giving to 2.75rem under the budget.
 - **Numeral tile:** a paint square, enamel figure in Exit Numeral type (0.6957 × tile, tabular). Tiles give 2.875rem → 2.125rem under the budget; 2.75rem on phones.
 - **Hover / Focus:** the row inverts flush with the rules, exactly as the Destination Row; the tile merges into the panel, and the tile and label step `inset` (0.375rem) right while the arrow steps 0.375rem in from the right. No separate outline.
-- **Arrow:** every exit is a way out by definition, so exits keep the row arrow, including the Telegram exit that leaves the site in the same tab.
+- **Arrow:** by the Leaving Rule: the email and Telegram exits end in ↗ (Telegram opens a new tab), the Garage exit in →.
 
 ### Stack Columns
 About's stack: a rule, the "Stack" label, then the items in CSS columns, read down each column (column-major), each Stack Item over its own short rule on a 2.125rem pitch. Four columns at any width, two below a 30rem board, five only as the budget's last stage. Static; nothing here is a link.
@@ -541,6 +541,8 @@ The site's wayfinding strip on every page inside the shell: Home, Garage, Friend
 
 **The Arrows Move Rule.** Only arrows and the label (with an exit's numeral tile) stepping inside an inverted row move. Panels, legends and rules never animate.
 
+**The Leaving Rule.** A link's arrow says where it goes. A destination row ends in → when it stays on the site and in ↗ when it leaves (another site, mail, Telegram); an inline or foot link that leaves carries a small ↗ after its label, one that stays carries none. Web pages elsewhere open in a new tab with noopener and say so in visually hidden text; mail and app links open where they belong. One helper decides all of it from the href (`src/lib/sign/links.js`), so no page chooses by hand.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -553,7 +555,7 @@ The site's wayfinding strip on every page inside the shell: Home, Garage, Friend
 - **Do** gate every movement on prefers-reduced-motion.
 - **Do** mark the current navbar destination as an inverted paint cell with `aria-current`, and give focus an enamel ring inside the cell (−0.25rem) on top of the inversion.
 - **Do** keep row claims to one line beside their titles while they fit, giving way in the title column first and dropping the claim under the title below 47.5rem.
-- **Do** mark links that leave the site with the up-right arrows (`OUT_ARROW`, `OUT_ROW_ARROW`), and when one opens a new tab, say so in visually hidden text.
+- **Do** decide every link's arrow and tab from its href with `src/lib/sign/links.js`: → stays, ↗ leaves (`OUT_ARROW`, `OUT_ROW_ARROW`), web pages elsewhere open in a new tab and say so in visually hidden text.
 - **Do** keep 2.75rem (44px) cells for every tappable name and exit on phones.
 
 ### Don't:

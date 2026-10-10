@@ -606,6 +606,11 @@
         "name": "The Arrows Move Rule",
         "body": "Only arrows and the label (with an exit's numeral tile) stepping inside an inverted row move. Panels, legends and rules never animate.",
         "section": "components"
+      },
+      {
+        "name": "The Leaving Rule",
+        "body": "A link's arrow says where it goes. A destination row ends in → when it stays on the site and in ↗ when it leaves (another site, mail, Telegram); an inline or foot link that leaves carries a small ↗ after its label, one that stays carries none. Web pages elsewhere open in a new tab with noopener and say so in visually hidden text; mail and app links open where they belong. One helper decides all of it from the href (`src/lib/sign/links.js`), so no page chooses by hand.",
+        "section": "components"
       }
     ],
     "dos": [
@@ -618,7 +623,7 @@
       "**Do** gate every movement on prefers-reduced-motion.",
       "**Do** mark the current navbar destination as an inverted paint cell with `aria-current`, and give focus an enamel ring inside the cell (−0.25rem) on top of the inversion.",
       "**Do** keep row claims to one line beside their titles while they fit, giving way in the title column first and dropping the claim under the title below 47.5rem.",
-      "**Do** mark links that leave the site with the up-right arrows (`OUT_ARROW`, `OUT_ROW_ARROW`), and when one opens a new tab, say so in visually hidden text.",
+      "**Do** decide every link's arrow and tab from its href with `src/lib/sign/links.js`: → stays, ↗ leaves (`OUT_ARROW`, `OUT_ROW_ARROW`), web pages elsewhere open in a new tab and say so in visually hidden text.",
       "**Do** keep 2.75rem (44px) cells for every tappable name and exit on phones."
     ],
     "donts": [

@@ -1,6 +1,6 @@
 <script>
 	import { resolve } from '$app/paths';
-	import { ROW_ARROW } from '#lib/sign/arrows.js';
+	import { linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
 
 	const stack = [
 		'Heroku',
@@ -59,14 +59,15 @@
 		<ol>
 			{#each exits as exit, index (exit.href)}
 				<li>
-					<a class="exit" href={exit.href}>
+					<a class="exit" href={exit.href} {...linkAttrs(exit.href)}>
 						<span class="exit-tile" aria-hidden="true">{index + 1}</span>
 						<!-- A break before "@" lets the address wrap on the narrowest phones. -->
 						<span class="exit-label"
 							>{#each exit.label.split('@') as part, i (i)}{#if i}<wbr />@{/if}{part}{/each}</span
 						>
+						{#if opensTab(exit.href)}<span class="sr-only">(opens in a new tab)</span>{/if}
 						<svg class="exit-arrow" viewBox="0 0 24 24" aria-hidden="true"
-							><path d={ROW_ARROW} /></svg
+							><path d={rowArrow(exit.href)} /></svg
 						>
 					</a>
 				</li>
