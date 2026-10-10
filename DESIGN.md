@@ -344,7 +344,7 @@ Friends in Craft is an interchange's connections panel: each field of craft is a
 Two colours, both achromatic: enamel and paint. There is no accent.
 
 ### Neutral
-- **Matte Enamel** (`enamel`): the panel. It fills the page edge to edge, including the `html` background behind it, and is the ink colour inside arrow tiles and on inverted rows.
+- **Matte Enamel** (`enamel`): the panel. It fills the page edge to edge, including the `html` background behind it (with `color-scheme: dark`, so the browser's scrollbar is enamel-dark too, and on the home page `theme-color`, so is the browser's own bar), and is the ink colour inside arrow tiles and on inverted rows.
 - **Sign Paint** (`paint`): all lettering, every rule, arrow tile faces, the inverted hover/focus panel, the tile focus outline, and text selection (selection inverts to paint on enamel).
 
 ### Named Rules
@@ -395,7 +395,7 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Height budget.** At full spacing the panel stands 39.4rem (`panel`). On a shorter landscape screen it gives way in a fixed order, each stage starting where the previous one ends: (1) the panel's bottom padding (1.875rem, giving up to 1.5625rem); (2) the tiles, from 9.25rem down to 6.5rem; (3) the spacing between bands (up to 2rem); (4) row pitch, down to 2.5rem (`row-min`); (5) the tiles again, down to 5rem (`tile-min`). With the budget spent the panel stands about 28rem. Every landscape size from 1280×720 to 1920×1080 fits without scrolling.
 
-**Compact sign.** Below 28rem of height (written out per tier in px: 506/560/672/784/896px), and in any portrait orientation, the compact sign takes over. Each tile stands beside its legend: the ↗ tile before "Reach me", the → tile after "The work", on the side it points, tiles sized clamp(3.5rem, 13% of the column, 5rem) with `tile-gap` between, and rows span the full direction width. In portrait the directions stack in a single column 2.75rem apart. The compact sign needs 29.5rem and spends the same budget without the tile stages: compact tiles do not give, and rows give from the 3.25rem pitch only down to 2.75rem (44px on a phone), for thumbs. Phone landscape (844×390) fits, with 47px rows.
+**Compact sign.** Below 28rem of height (written out per tier in px: 506/560/672/784/896px), and in any portrait orientation, the compact sign takes over. Each tile stands beside its legend: the ↗ tile before "Reach me", the → tile after "My garage", on the side it points, tiles sized clamp(3.5rem, 13% of the column, 5rem) with `tile-gap` between, and rows span the full direction width. In portrait the directions stack in a single column 2.75rem apart, and spare height stays below them, never between. The compact sign needs 29.5rem and spends the same budget without the tile stages: compact tiles do not give, and rows give from the 3.25rem pitch only down to 2.75rem (44px on a phone), for thumbs. Phone landscape (844×390) fits, with 47px rows.
 
 **Portrait never gives way.** In portrait the budget is off: the page scrolls as a phone page does, a few px on a phone, by design.
 
@@ -441,7 +441,7 @@ The primary action. A ruled row: label on the left, line arrow on the right (→
 - **Shape:** square, full column width, rule above (and beneath the last row).
 - **Height:** `row` pitch less the rule, the same in both directions; gives down to `row-min` under the height budget; down to `row-compact` at most in the compact sign.
 - **Reach me:** four rows, email, Telegram, GitHub and LinkedIn, all ending in ↗; GitHub and LinkedIn open in a new tab (`rel="me noopener"`).
-- **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out). On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline.
+- **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out). On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline. Hover inverts only where the device can hover (`@media (hover: hover)`); a touch screen inverts a row while it is pressed (`:active`), so a tapped row is never left inverted on returning from the page it opened.
 
 ### Arrow Tile
 The sign's memorable element: a paint square carrying an enamel arrow pointing the way of its direction: up-right for Reach me (`OUT_ARROW`, since every way to reach him leaves the site), right for My garage (`SIGN_ARROW`).

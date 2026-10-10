@@ -79,7 +79,9 @@
 }
 
 @layer base {
+	/* The page behind the sign, and the browser's own surfaces on it (the scrollbar), are enamel too. */
 	html:has(.ui-sign) {
+		color-scheme: dark;
 		background: #080808;
 	}
 }

@@ -56,8 +56,9 @@
 	/**
 	 * Pointing at a link in a direction, or reaching one from the keyboard, sends its tile
 	 * arrow on, only ever forward: it leaves through the tile's far edge (--exit, set in CSS)
-	 * and arrives again from behind (--enter) to rest. Nothing interrupts it. A link reached while it plays (or while the arrival itself still
-	 * runs) queues one more play, however many links that was.
+	 * and arrives again from behind (--enter) to rest. Nothing interrupts it. A link reached
+	 * while it plays (or while the arrival itself still runs) queues one more play, however
+	 * many links that was.
 	 * @param {HTMLElement} direction
 	 */
 	function arrowPlays(direction) {
@@ -115,6 +116,8 @@
 </script>
 
 <svelte:head>
+	<!-- The browser's own bar takes the panel's enamel. -->
+	<meta name="theme-color" content="#080808" />
 	<link
 		rel="preload"
 		href={asset('fonts/inter-tight-latin.woff2')}
@@ -382,12 +385,10 @@
 	/*
 	 * Compact sign, for portrait screens and phones held sideways: each tile stands beside
 	 * its legend, Reach me's before it and the Garage's on the side it points, as on a
-	 * directional sign, and the directions stack in portrait.
-	 */
-	/*
-	 * The compact sign takes over where the panel can't fit even with its budget spent:
-	 * 28rem, written out in each tier's px, since media queries don't read the tier rem.
-	 * Its tiles don't give, and its rows keep a 2.75rem pitch: 44px under a thumb.
+	 * directional sign, and the directions stack in portrait. It takes over where the panel
+	 * can't fit even with its budget spent: 28rem, written out in each tier's px, since
+	 * media queries don't read the tier rem. Its tiles don't give, and its rows keep a
+	 * 2.75rem pitch: 44px under a thumb.
 	 */
 	@media (orientation: portrait),
 		(max-height: 506px),
@@ -402,8 +403,10 @@
 			--tile-give-b: 0rem;
 		}
 
+		/* Spare height stays below the sign, never between its directions. */
 		.directions {
 			grid-template-rows: none;
+			align-content: start;
 			row-gap: 2.75rem;
 		}
 
@@ -474,22 +477,39 @@
 			color 0.12s ease-out;
 	}
 
-	.row:hover,
-	.row:focus-visible {
+	/* Touch screens invert a row only while it is pressed, so a tapped row isn't left
+	   inverted (a sticky hover) on returning from the page it opened. */
+	.row:focus-visible,
+	.row:active {
 		background: var(--paint);
 		color: var(--enamel);
 		outline: none;
 	}
 
 	/* At rest the label and arrow sit on the rule's edges; on the white panel they step inside it. */
-	.row:hover .row-label,
-	.row:focus-visible .row-label {
+	.row:focus-visible .row-label,
+	.row:active .row-label {
 		translate: 0.375rem 0;
 	}
 
-	.row:hover .row-arrow,
-	.row:focus-visible .row-arrow {
+	.row:focus-visible .row-arrow,
+	.row:active .row-arrow {
 		translate: -0.375rem 0;
+	}
+
+	@media (hover: hover) {
+		.row:hover {
+			background: var(--paint);
+			color: var(--enamel);
+		}
+
+		.row:hover .row-label {
+			translate: 0.375rem 0;
+		}
+
+		.row:hover .row-arrow {
+			translate: -0.375rem 0;
+		}
 	}
 
 	a.tile:focus-visible {
