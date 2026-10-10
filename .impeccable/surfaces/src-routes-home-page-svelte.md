@@ -30,6 +30,7 @@ related_targets: []
 - Links follow the Leaving Rule (user, 2026-10-10): rows that leave the site end in ↗, rows that stay in →.
 - Reach me's tile carries the external-link arrow ↗ (user, 2026-10-10), since every way to reach him leaves the site; My garage's tile keeps →.
 - The Garage is labelled "My garage" (user, 2026-10-10): it is a pile of unfinished work, not a portfolio. The legend "The work — Garage" becomes "My garage".
+- Pointing at a link plays its direction's tile arrow through, as on arrival (user, 2026-10-10), not just a lean.
 
 ## Unresolved
 

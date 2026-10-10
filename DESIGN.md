@@ -447,7 +447,7 @@ The primary action. A ruled row: label on the left, line arrow on the right (→
 The sign's memorable element: a paint square carrying an enamel arrow pointing the way of its direction: up-right for Reach me (`OUT_ARROW`, since every way to reach him leaves the site), right for My garage (`SIGN_ARROW`).
 - **Size:** `tile` (9.25rem), giving to `tile-min` under the budget; clamp(3.5rem, 13% of column, 5rem) in the compact sign.
 - **Linking:** where a direction has a single destination index (the Garage), its tile is a link; otherwise it is decorative (`aria-hidden`), as is the Friends ↗ tile (8.75rem, `tile-featured`, giving to 7.25rem under its budget, carrying `OUT_ARROW`).
-- **Hover / Focus:** the tile itself stays white and does not invert. Pointing at the tile, or at any row in its direction, leans the tile's arrow the way it points: 7% for →, 6% each way for ↗. A linked tile's own focus is a 2px (`rule`) paint outline at `inset` (0.375rem) offset.
+- **Hover / Focus:** the tile itself stays white and does not invert. Pointing at any link in its direction (the rows, or the tile when it is a link), or reaching one from the keyboard, plays the tile's arrow through (see Motion), ending leaned the way it points: 7% for →, 6% each way for ↗. A linked tile's own focus is a 2px (`rule`) paint outline at `inset` (0.375rem) offset.
 
 ### Legend
 The direction heading at sign scale; see the Legend Height Rule. Nowrap, sized per column from measured em widths; About's tile-less exit legend is the one that wraps, balanced, below 2.25rem.
@@ -501,9 +501,10 @@ The site's wayfinding strip on every page inside the shell: Home, My garage, Fri
 
 ### Motion
 - **Arrival (once):** each tile arrow pushes out the way it points: the home → from 9% behind, the ↗ along its diagonal (0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Play-through (home):** pointing at any link in a direction, or reaching one from the keyboard, replays its tile arrow's arrival: from wherever the arrow is, it draws back to its arrival point (0.22s, ease-in) and pushes out the way it points past rest to its lean (0.88s, same ease-out), holding the lean until the link is left, then easing back to rest (0.3s). Each link plays it again from the arrow's current position, so running down the rows never makes it jump. Driven from the page script (Web Animations), which reads `--push` and `--lean` from the arrow's CSS.
 - **Lean:** tile arrow translates 7% the way it points (0.3s, same easing). On the Garage the single featured arrow pushes out from 9% behind and leans when the departure is hovered or focused.
 - **Inset step:** row label and arrow translate 0.375rem (0.3s, same easing); on an exit row the numeral tile steps with the label.
-- **Up-right (Reach me, Friends):** a ↗ tile arrow arrives once along its diagonal (from −9% 9%, 0.9s, 0.15s delay, same easing). On the home page pointing at any Reach me row leans it 6% up-right. On Friends pointing at any name leans the tile arrow 6% up-right, and the row's badge arrow and the name's own arrow 8% up-right (0.3s, same easing).
+- **Up-right (Reach me, Friends):** a ↗ tile arrow arrives once along its diagonal (from −9% 9%, 0.9s, 0.15s delay, same easing). On the home page pointing at any Reach me row plays it through, ending 6% up-right. On Friends pointing at any name leans the tile arrow 6% up-right, and the row's badge arrow and the name's own arrow 8% up-right (0.3s, same easing).
 - All movement is gated on `prefers-reduced-motion: no-preference`; the colour inversions stay for everyone.
 
 ### Named Rules

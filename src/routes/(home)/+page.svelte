@@ -49,6 +49,93 @@
 	const fitStyle = Object.entries(FIT)
 		.map(([name, value]) => `${name}: ${value}`)
 		.join('; ');
+
+	const EASE_IN = 'cubic-bezier(0.5, 0, 0.75, 0)';
+	const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'; // --ease-out
+
+	/**
+	 * Pointing at a link in a direction, or reaching one from the keyboard, plays its tile
+	 * arrow through as on arrival: it draws back, pushes out the way it points (--push to
+	 * --lean, set in CSS), and leans there until the link is left. Each link plays it again,
+	 * from wherever the arrow is, so moving down the rows never makes it jump.
+	 * @param {HTMLElement} direction
+	 */
+	function arrowPlays(direction) {
+		const arrow = /** @type {SVGSVGElement} */ (direction.querySelector('.sign-arrow'));
+		const still = matchMedia('(prefers-reduced-motion: reduce)');
+		/** @type {Element | null} */
+		let current = null;
+
+		/**
+		 * Moves the arrow from where it is now through the given keyframes.
+		 * @param {Keyframe[]} frames
+		 * @param {string} easing the first stretch's easing
+		 * @param {number} duration
+		 */
+		const move = (frames, easing, duration) => {
+			const from = getComputedStyle(arrow).translate;
+			for (const animation of arrow.getAnimations()) animation.cancel();
+			return arrow.animate([{ translate: from === 'none' ? '0 0' : from, easing }, ...frames], {
+				duration,
+				fill: 'forwards'
+			});
+		};
+
+		const play = () => {
+			const style = getComputedStyle(arrow);
+			move(
+				[
+					{ translate: style.getPropertyValue('--push'), offset: 0.2, easing: EASE_OUT },
+					{ translate: style.getPropertyValue('--lean') }
+				],
+				EASE_IN,
+				1100
+			);
+		};
+
+		const rest = () => {
+			const back = move([{ translate: '0 0' }], EASE_OUT, 300);
+			back.onfinish = () => back.cancel();
+		};
+
+		const linkOf = (/** @type {EventTarget | null} */ node) =>
+			node instanceof Element && direction.contains(node) ? node.closest('a') : null;
+
+		const enter = (/** @type {Element | null} */ link) => {
+			if (!link || link === current) return;
+			current = link;
+			if (!still.matches) play();
+		};
+
+		const leave = () => {
+			if (!current) return;
+			current = null;
+			if (!still.matches) rest();
+		};
+
+		/** @param {PointerEvent} event */
+		const over = (event) => enter(linkOf(event.target));
+		/** @param {PointerEvent} event */
+		const out = (event) => linkOf(event.relatedTarget) !== current && leave();
+		/** @param {FocusEvent} event */
+		const focus = (event) => {
+			const link = linkOf(event.target);
+			if (link?.matches(':focus-visible')) enter(link);
+		};
+		/** @param {FocusEvent} event */
+		const blur = (event) => linkOf(event.target) === current && leave();
+
+		direction.addEventListener('pointerover', over);
+		direction.addEventListener('pointerout', out);
+		direction.addEventListener('focusin', focus);
+		direction.addEventListener('focusout', blur);
+		return () => {
+			direction.removeEventListener('pointerover', over);
+			direction.removeEventListener('pointerout', out);
+			direction.removeEventListener('focusin', focus);
+			direction.removeEventListener('focusout', blur);
+		};
+	}
 </script>
 
 <svelte:head>
@@ -101,13 +188,13 @@
 	</header>
 
 	<main class="directions">
-		<section class="direction direction--reach" aria-labelledby="reach-me">
+		<section class="direction direction--reach" aria-labelledby="reach-me" {@attach arrowPlays}>
 			<div class="tile" aria-hidden="true">{@render signArrow(true)}</div>
 			<h2 id="reach-me" class="heading heading--reach">Reach me</h2>
 			{@render rows(reach)}
 		</section>
 
-		<section class="direction direction--work" aria-labelledby="my-garage">
+		<section class="direction direction--work" aria-labelledby="my-garage" {@attach arrowPlays}>
 			<a class="tile" href={resolve('garage')} aria-label="Open my garage"
 				>{@render signArrow(false)}</a
 			>
@@ -396,8 +483,8 @@
 
 	/*
 	 * Hover and focus invert to a white panel, flush with the rules: the sign's one
-	 * interactive state. Pointing at a destination also leans its direction's arrow the way
-	 * it points (see the motion block below).
+	 * interactive state. Pointing at a destination also plays its direction's arrow through
+	 * (arrowPlays, in the script).
 	 */
 	.row {
 		transition:
@@ -430,7 +517,8 @@
 
 	/* Movement only for those who haven't asked for less; the inversions above stay. */
 	@media (prefers-reduced-motion: no-preference) {
-		/* Once, on arrival: each arrow pushes out the way it points. */
+		/* Once, on arrival: each arrow pushes out the way it points. Pointing at a link plays
+		   it again from the script, which reads --push and --lean from here. */
 		.sign-arrow {
 			animation: push-out 0.9s 0.15s var(--ease-out) backwards;
 		}
@@ -441,16 +529,9 @@
 			}
 		}
 
-		.sign-arrow,
 		.row-label,
 		.row-arrow {
 			transition: translate 0.3s var(--ease-out);
-		}
-
-		a.tile:hover .sign-arrow,
-		a.tile:focus-visible .sign-arrow,
-		.direction:has(.row:hover, .row:focus-visible) .sign-arrow {
-			translate: var(--lean);
 		}
 	}
 </style>
