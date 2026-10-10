@@ -1,0 +1,1302 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-10-10T18:16:41.381Z",
+  "comp": ".impeccable/mocks/decision/about-exit-board.png",
+  "warnings": [],
+  "uncoveredInkCells": [
+    "C4",
+    "H4",
+    "C5",
+    "H5",
+    "A6",
+    "B6",
+    "C6",
+    "D6",
+    "E6",
+    "F6"
+  ],
+  "compSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "aspect": 1.5,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#080808",
+      "coverage": 0.8741
+    },
+    {
+      "hex": "#f6f6f6",
+      "coverage": 0.0959
+    },
+    {
+      "hex": "#373737",
+      "coverage": 0.0129
+    },
+    {
+      "hex": "#929292",
+      "coverage": 0.0115
+    },
+    {
+      "hex": "#c1c1c1",
+      "coverage": 0.0056
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0353,
+      "strength": 0.204
+    },
+    {
+      "y": 0.0824,
+      "strength": 0.8689
+    },
+    {
+      "y": 0.1412,
+      "strength": 1
+    },
+    {
+      "y": 0.2,
+      "strength": 1
+    },
+    {
+      "y": 0.2353,
+      "strength": 1
+    },
+    {
+      "y": 0.2706,
+      "strength": 0.6556
+    },
+    {
+      "y": 0.3059,
+      "strength": 0.7961
+    },
+    {
+      "y": 0.4118,
+      "strength": 0.6285
+    },
+    {
+      "y": 0.4353,
+      "strength": 0.4222
+    },
+    {
+      "y": 0.4706,
+      "strength": 0.6941
+    },
+    {
+      "y": 0.5176,
+      "strength": 0.6727
+    },
+    {
+      "y": 0.5647,
+      "strength": 0.6419
+    },
+    {
+      "y": 0.6235,
+      "strength": 0.5572
+    },
+    {
+      "y": 0.6471,
+      "strength": 0.8752
+    },
+    {
+      "y": 0.6941,
+      "strength": 0.4022
+    },
+    {
+      "y": 0.7176,
+      "strength": 0.4099
+    },
+    {
+      "y": 0.7529,
+      "strength": 0.7363
+    },
+    {
+      "y": 0.7765,
+      "strength": 0.3837
+    },
+    {
+      "y": 0.8,
+      "strength": 0.3765
+    },
+    {
+      "y": 0.8353,
+      "strength": 0.8172
+    },
+    {
+      "y": 0.9412,
+      "strength": 0.8026
+    }
+  ],
+  "regions": [
+    {
+      "id": "nav-home",
+      "kind": "control",
+      "note": "navbar label 'Home', white",
+      "grid": "A0:A0",
+      "coverBox": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.0234,
+        "y": 0.0234,
+        "w": 0.0768,
+        "h": 0.0586
+      },
+      "px": {
+        "x": 36,
+        "y": 24,
+        "w": 118,
+        "h": 60
+      },
+      "aspect": 1.9667,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.7862
+        },
+        {
+          "hex": "#eff0ef",
+          "coverage": 0.14
+        },
+        {
+          "hex": "#4e4f4e",
+          "coverage": 0.065
+        },
+        {
+          "hex": "#7c7c7c",
+          "coverage": 0.005
+        },
+        {
+          "hex": "#c3bdc3",
+          "coverage": 0.0037
+        }
+      ],
+      "detail": {
+        "energy": 23.1035
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "nav-garage",
+      "kind": "control",
+      "note": "navbar label 'Garage', white",
+      "grid": "B0:B0",
+      "coverBox": {
+        "x": 0.1,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.1003,
+        "y": 0.0234,
+        "w": 0.1003,
+        "h": 0.0586
+      },
+      "px": {
+        "x": 154,
+        "y": 24,
+        "w": 154,
+        "h": 60
+      },
+      "aspect": 2.5667,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.7676
+        },
+        {
+          "hex": "#f3f3f3",
+          "coverage": 0.1514
+        },
+        {
+          "hex": "#4a4a49",
+          "coverage": 0.0704
+        },
+        {
+          "hex": "#737578",
+          "coverage": 0.0058
+        },
+        {
+          "hex": "#b8b8b8",
+          "coverage": 0.0048
+        }
+      ],
+      "detail": {
+        "energy": 31.9835
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "nav-friends",
+      "kind": "control",
+      "note": "navbar label 'Friends', white",
+      "grid": "C0:C0",
+      "coverBox": {
+        "x": 0.2,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.1999,
+        "y": 0.0117,
+        "w": 0.1003,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 307,
+        "y": 12,
+        "w": 154,
+        "h": 72
+      },
+      "aspect": 2.1389,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.7161
+        },
+        {
+          "hex": "#f7f7f6",
+          "coverage": 0.1925
+        },
+        {
+          "hex": "#404040",
+          "coverage": 0.0626
+        },
+        {
+          "hex": "#828182",
+          "coverage": 0.0249
+        },
+        {
+          "hex": "#c8c5cb",
+          "coverage": 0.004
+        }
+      ],
+      "detail": {
+        "energy": 27.2049
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "nav-about",
+      "kind": "control",
+      "note": "navbar label 'About', current page: inverted white cell with black type",
+      "grid": "D0:D0",
+      "coverBox": {
+        "x": 0.3,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.3001,
+        "y": 0.0117,
+        "w": 0.1003,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 461,
+        "y": 12,
+        "w": 154,
+        "h": 72
+      },
+      "aspect": 2.1389,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.46
+        },
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.4592
+        },
+        {
+          "hex": "#414142",
+          "coverage": 0.0533
+        },
+        {
+          "hex": "#848585",
+          "coverage": 0.0169
+        },
+        {
+          "hex": "#c3c3c2",
+          "coverage": 0.0105
+        }
+      ],
+      "detail": {
+        "energy": 23.537
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "nav-rule",
+      "kind": "chrome",
+      "note": "thin full-width white rule under the navbar strip",
+      "grid": "A0:J0",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.0674,
+        "w": 0.9414,
+        "h": 0.0078
+      },
+      "px": {
+        "x": 45,
+        "y": 69,
+        "w": 1446,
+        "h": 8
+      },
+      "aspect": 180.75,
+      "palette": [
+        {
+          "hex": "#f5f5f5",
+          "coverage": 0.3624
+        },
+        {
+          "hex": "#3e3e3e",
+          "coverage": 0.3237
+        },
+        {
+          "hex": "#080808",
+          "coverage": 0.3043
+        },
+        {
+          "hex": "#475646",
+          "coverage": 0.009
+        },
+        {
+          "hex": "#282838",
+          "coverage": 0.0007
+        }
+      ],
+      "detail": {
+        "energy": 87.4191
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "legend",
+      "kind": "text",
+      "note": "legend 'Web enthusiast, generalist, tweaker.', very large bold white grotesque, full width",
+      "grid": "A1:J1",
+      "snap": false,
+      "box": {
+        "x": 0.026,
+        "y": 0.1152,
+        "w": 0.9479,
+        "h": 0.0938
+      },
+      "px": {
+        "x": 40,
+        "y": 118,
+        "w": 1456,
+        "h": 96
+      },
+      "aspect": 15.1667,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.6105
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.3492
+        },
+        {
+          "hex": "#c4c4c4",
+          "coverage": 0.017
+        },
+        {
+          "hex": "#6e6e6e",
+          "coverage": 0.0167
+        },
+        {
+          "hex": "#3e3e3e",
+          "coverage": 0.0066
+        }
+      ],
+      "detail": {
+        "energy": 154.4568
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 22,
+          "capHeightPx": 72.8,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6596,
+          "advTall": 1.0306,
+          "advX": 0.6458,
+          "gap": 0.0412,
+          "xRatio": 0.7055,
+          "stemW": 0.2172,
+          "contrast": 1.262,
+          "serif": 0.9951,
+          "densTall": 0.5859,
+          "densX": 0.6874,
+          "weight": 0.5859
+        },
+        "widthClass": "normal",
+        "weightClass": "bold",
+        "chosen": {
+          "family": "Atkinson Hyperlegible Next",
+          "weight": 700,
+          "fontSizePx": 102,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 28,
+            "capHeightPx": 72.8,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.6597,
+            "advTall": 0.3986,
+            "advX": 0.6872,
+            "gap": 0.0962,
+            "xRatio": 0.6974,
+            "stemW": 0.2041,
+            "contrast": 1.2621,
+            "serif": 1,
+            "densTall": 0.6173,
+            "densX": 0.6369,
+            "weight": 0.6173
+          },
+          "stamp": "7631440b7250"
+        }
+      }
+    },
+    {
+      "id": "interests",
+      "kind": "text",
+      "note": "line 'Interested in web, typography, interfaces, systems.', bold white",
+      "grid": "A2:H2",
+      "snap": false,
+      "box": {
+        "x": 0.026,
+        "y": 0.2207,
+        "w": 0.7031,
+        "h": 0.0547
+      },
+      "px": {
+        "x": 40,
+        "y": 226,
+        "w": 1080,
+        "h": 56
+      },
+      "aspect": 19.2857,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.6799
+        },
+        {
+          "hex": "#f6f6f6",
+          "coverage": 0.2703
+        },
+        {
+          "hex": "#3a3a3a",
+          "coverage": 0.0205
+        },
+        {
+          "hex": "#707070",
+          "coverage": 0.0198
+        },
+        {
+          "hex": "#c0c0c0",
+          "coverage": 0.0095
+        }
+      ],
+      "detail": {
+        "energy": 147.7199
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 36,
+          "capHeightPx": 35.3,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6649,
+          "advTall": 0.4527,
+          "advX": 0.679,
+          "gap": 0.0566,
+          "xRatio": 0.746,
+          "stemW": 0.2172,
+          "contrast": 1.2295,
+          "serif": 0.7412,
+          "densTall": 0.6158,
+          "densX": 0.6654,
+          "weight": 0.6158
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "stack-rule",
+      "kind": "chrome",
+      "note": "full-width white rule opening the stack",
+      "grid": "A3:J3",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.3047,
+        "w": 0.9414,
+        "h": 0.0078
+      },
+      "px": {
+        "x": 45,
+        "y": 312,
+        "w": 1446,
+        "h": 8
+      },
+      "aspect": 180.75,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.65
+        },
+        {
+          "hex": "#f6f6f6",
+          "coverage": 0.3278
+        },
+        {
+          "hex": "#363636",
+          "coverage": 0.0152
+        },
+        {
+          "hex": "#c8c8c8",
+          "coverage": 0.0055
+        },
+        {
+          "hex": "#384838",
+          "coverage": 0.0014
+        }
+      ],
+      "detail": {
+        "energy": 80.6198
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "stack-label",
+      "kind": "text",
+      "note": "label 'Stack', bold white",
+      "grid": "A3:A3",
+      "snap": false,
+      "box": {
+        "x": 0.026,
+        "y": 0.3203,
+        "w": 0.0742,
+        "h": 0.0449
+      },
+      "px": {
+        "x": 40,
+        "y": 328,
+        "w": 114,
+        "h": 46
+      },
+      "aspect": 2.4783,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.6982
+        },
+        {
+          "hex": "#f4f5f5",
+          "coverage": 0.2355
+        },
+        {
+          "hex": "#bcbdbd",
+          "coverage": 0.0282
+        },
+        {
+          "hex": "#606060",
+          "coverage": 0.0282
+        },
+        {
+          "hex": "#8d9390",
+          "coverage": 0.01
+        }
+      ],
+      "detail": {
+        "energy": 28.4551
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 5,
+          "capHeightPx": 28.9,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6926,
+          "advTall": 0.6926,
+          "advX": 0.6753,
+          "gap": 0.0519,
+          "xRatio": 0.7393,
+          "stemW": 0.2283,
+          "contrast": 1.1851,
+          "serif": null,
+          "densTall": 0.5869,
+          "densX": 0.6381,
+          "weight": 0.5869
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "stack-col-1",
+      "kind": "text",
+      "note": "stack column of white names, each over a short white rule: Heroku, AWS, Docker, Rails, Node.js",
+      "grid": "A3:J6",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.373,
+        "w": 0.2116,
+        "h": 0.2461
+      },
+      "px": {
+        "x": 45,
+        "y": 382,
+        "w": 325,
+        "h": 252
+      },
+      "aspect": 1.2897,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.8773
+        },
+        {
+          "hex": "#f3f3f3",
+          "coverage": 0.0714
+        },
+        {
+          "hex": "#9e9f9f",
+          "coverage": 0.0251
+        },
+        {
+          "hex": "#676767",
+          "coverage": 0.0161
+        },
+        {
+          "hex": "#404040",
+          "coverage": 0.01
+        }
+      ],
+      "detail": {
+        "energy": 40.6875
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 5,
+          "glyphs": 8,
+          "capHeightPx": 3.3,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 84.9769,
+          "advTall": 94.3268,
+          "advX": null,
+          "gap": 0.5055,
+          "xRatio": null,
+          "stemW": 0.1685,
+          "contrast": null,
+          "serif": 0.9941,
+          "densTall": 0.7696,
+          "densX": null,
+          "weight": 0.7696
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "stack-col-2",
+      "kind": "text",
+      "note": "stack column of white names, each over a short white rule: SvelteKit, Svelte, React, Bootstrap, Tailwind",
+      "grid": "A3:J6",
+      "snap": false,
+      "box": {
+        "x": 0.2715,
+        "y": 0.373,
+        "w": 0.2142,
+        "h": 0.2461
+      },
+      "px": {
+        "x": 417,
+        "y": 382,
+        "w": 329,
+        "h": 252
+      },
+      "aspect": 1.3056,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.8567
+        },
+        {
+          "hex": "#f6f6f6",
+          "coverage": 0.0692
+        },
+        {
+          "hex": "#4f4f4f",
+          "coverage": 0.033
+        },
+        {
+          "hex": "#c2c3c3",
+          "coverage": 0.032
+        },
+        {
+          "hex": "#878787",
+          "coverage": 0.0092
+        }
+      ],
+      "detail": {
+        "energy": 45.0588
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 5,
+          "glyphs": 33,
+          "capHeightPx": 20.6,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6782,
+          "advTall": 0.4642,
+          "advX": 0.6938,
+          "gap": 0.0725,
+          "xRatio": 0.7333,
+          "stemW": 0.2134,
+          "contrast": 1.1864,
+          "serif": 1.3647,
+          "densTall": 0.6076,
+          "densX": 0.6417,
+          "weight": 0.6076
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "stack-col-3",
+      "kind": "text",
+      "note": "stack column of white names, each over a short white rule: Ruby, JavaScript, TypeScript, MySQL, PostgreSQL",
+      "grid": "A3:J6",
+      "snap": false,
+      "box": {
+        "x": 0.513,
+        "y": 0.373,
+        "w": 0.2155,
+        "h": 0.2461
+      },
+      "px": {
+        "x": 788,
+        "y": 382,
+        "w": 331,
+        "h": 252
+      },
+      "aspect": 1.3135,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.8563
+        },
+        {
+          "hex": "#f3f3f3",
+          "coverage": 0.0879
+        },
+        {
+          "hex": "#4a4b4a",
+          "coverage": 0.0247
+        },
+        {
+          "hex": "#989999",
+          "coverage": 0.0215
+        },
+        {
+          "hex": "#707070",
+          "coverage": 0.0096
+        }
+      ],
+      "detail": {
+        "energy": 49.7861
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 5,
+          "glyphs": 35,
+          "capHeightPx": 20.6,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6775,
+          "advTall": 0.7073,
+          "advX": 0.6775,
+          "gap": 0.0727,
+          "xRatio": 0.7344,
+          "stemW": 0.214,
+          "contrast": 1.1321,
+          "serif": 1.0215,
+          "densTall": 0.5881,
+          "densX": 0.6487,
+          "weight": 0.5881
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "stack-col-4",
+      "kind": "text",
+      "note": "stack column of white names, each over a short white rule: Redis, ElasticSearch, REST API, GraphQL",
+      "grid": "A3:J6",
+      "snap": false,
+      "box": {
+        "x": 0.7578,
+        "y": 0.373,
+        "w": 0.2129,
+        "h": 0.1953
+      },
+      "px": {
+        "x": 1164,
+        "y": 382,
+        "w": 327,
+        "h": 200
+      },
+      "aspect": 1.635,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.8369
+        },
+        {
+          "hex": "#f2f2f2",
+          "coverage": 0.0785
+        },
+        {
+          "hex": "#5a5a5a",
+          "coverage": 0.0355
+        },
+        {
+          "hex": "#b5b6b6",
+          "coverage": 0.0296
+        },
+        {
+          "hex": "#303130",
+          "coverage": 0.0194
+        }
+      ],
+      "detail": {
+        "energy": 49.9155
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 4,
+          "glyphs": 30,
+          "capHeightPx": 20.5,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6918,
+          "advTall": 0.6907,
+          "advX": 0.6929,
+          "gap": 0.0851,
+          "xRatio": 0.7327,
+          "stemW": 0.2132,
+          "contrast": 1.1701,
+          "serif": 0.9987,
+          "densTall": 0.6047,
+          "densX": 0.6585,
+          "weight": 0.6047
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "exits-rule",
+      "kind": "chrome",
+      "note": "full-width white rule opening the exits",
+      "grid": "A6:J6",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.6504,
+        "w": 0.9414,
+        "h": 0.0088
+      },
+      "px": {
+        "x": 45,
+        "y": 666,
+        "w": 1446,
+        "h": 9
+      },
+      "aspect": 160.6667,
+      "palette": [
+        {
+          "hex": "#0e0e0e",
+          "coverage": 0.5188
+        },
+        {
+          "hex": "#f0f0f0",
+          "coverage": 0.2463
+        },
+        {
+          "hex": "#b0b1b1",
+          "coverage": 0.109
+        },
+        {
+          "hex": "#6c6d6d",
+          "coverage": 0.0856
+        },
+        {
+          "hex": "#3c3e3e",
+          "coverage": 0.0403
+        }
+      ],
+      "detail": {
+        "energy": 82.7877
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "exit-email",
+      "kind": "control",
+      "note": "exit row: small white square tile with black numeral 1, bold white label 'Andriy.Tyurnikov@gmail.com', white arrow at the right end",
+      "grid": "A6:J9",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.6602,
+        "w": 0.9414,
+        "h": 0.0811
+      },
+      "px": {
+        "x": 45,
+        "y": 676,
+        "w": 1446,
+        "h": 83
+      },
+      "aspect": 17.4217,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.8874
+        },
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.0878
+        },
+        {
+          "hex": "#808080",
+          "coverage": 0.0095
+        },
+        {
+          "hex": "#c0c0c0",
+          "coverage": 0.0088
+        },
+        {
+          "hex": "#474747",
+          "coverage": 0.0065
+        }
+      ],
+      "detail": {
+        "energy": 35.7955
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 25,
+          "capHeightPx": 30.9,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6477,
+          "advTall": 0.2267,
+          "advX": 0.6477,
+          "gap": 0.1133,
+          "xRatio": 0.6588,
+          "stemW": 0.2078,
+          "contrast": 1.1249,
+          "serif": 1.0162,
+          "densTall": 0.8843,
+          "densX": 0.6576,
+          "weight": 0.8843
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "rule-exit-email",
+      "kind": "chrome",
+      "note": "full-width white rule closing the exit row",
+      "grid": "A7:J9",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.7422,
+        "w": 0.9414,
+        "h": 0.0078
+      },
+      "px": {
+        "x": 45,
+        "y": 760,
+        "w": 1446,
+        "h": 8
+      },
+      "aspect": 180.75,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.6674
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.3326
+        }
+      ],
+      "detail": {
+        "energy": 92.851
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "exit-telegram",
+      "kind": "control",
+      "note": "exit row: small white square tile with black numeral 2, bold white label 'Telegram @AndriyTyurnikov', white arrow at the right end",
+      "grid": "A6:J9",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.75,
+        "w": 0.9414,
+        "h": 0.085
+      },
+      "px": {
+        "x": 45,
+        "y": 768,
+        "w": 1446,
+        "h": 87
+      },
+      "aspect": 16.6207,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.8963
+        },
+        {
+          "hex": "#f6f6f6",
+          "coverage": 0.0849
+        },
+        {
+          "hex": "#494949",
+          "coverage": 0.0078
+        },
+        {
+          "hex": "#7f7f7f",
+          "coverage": 0.0075
+        },
+        {
+          "hex": "#b9b9b9",
+          "coverage": 0.0034
+        }
+      ],
+      "detail": {
+        "energy": 36.6182
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "rule-exit-telegram",
+      "kind": "chrome",
+      "note": "full-width white rule closing the exit row",
+      "grid": "A7:J9",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.8359,
+        "w": 0.9414,
+        "h": 0.0078
+      },
+      "px": {
+        "x": 45,
+        "y": 856,
+        "w": 1446,
+        "h": 8
+      },
+      "aspect": 180.75,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.6674
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.3326
+        }
+      ],
+      "detail": {
+        "energy": 89.1385
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "exit-garage",
+      "kind": "control",
+      "note": "exit row: small white square tile with black numeral 3, bold white label 'The Garage', white arrow at the right end",
+      "grid": "A6:J9",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.8438,
+        "w": 0.9414,
+        "h": 0.085
+      },
+      "px": {
+        "x": 45,
+        "y": 864,
+        "w": 1446,
+        "h": 87
+      },
+      "aspect": 16.6207,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.936
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.0534
+        },
+        {
+          "hex": "#c2c2c2",
+          "coverage": 0.0049
+        },
+        {
+          "hex": "#7f7f7f",
+          "coverage": 0.0038
+        },
+        {
+          "hex": "#474747",
+          "coverage": 0.002
+        }
+      ],
+      "detail": {
+        "energy": 22.6107
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 29.3,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.7175,
+          "advTall": 0.7175,
+          "advX": 0.7175,
+          "gap": 0.1025,
+          "xRatio": 0.7086,
+          "stemW": 0.2282,
+          "contrast": 1.1553,
+          "serif": 1.0071,
+          "densTall": 0.5863,
+          "densX": 0.6741,
+          "weight": 0.5863
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "rule-exit-garage",
+      "kind": "chrome",
+      "note": "full-width white rule closing the exit row and the board",
+      "grid": "A7:J9",
+      "snap": false,
+      "box": {
+        "x": 0.0293,
+        "y": 0.9297,
+        "w": 0.9414,
+        "h": 0.0078
+      },
+      "px": {
+        "x": 45,
+        "y": 952,
+        "w": 1446,
+        "h": 8
+      },
+      "aspect": 180.75,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.6674
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.3326
+        }
+      ],
+      "detail": {
+        "energy": 69.8371
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    }
+  ]
+}

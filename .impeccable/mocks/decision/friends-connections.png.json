@@ -1,0 +1,12 @@
+{
+  "prompt": "Website page design, desktop browser viewport, flat front-on UI screenshot of a web page, not a photograph and not a poster. Same visual system as the reference image: one matte near-black enamel panel edge to edge, white sign lettering in one bold neo-grotesque, white square tiles carrying solid black sign arrows, thin white rules. Nothing else: no colour, no shadow, no gradient, no photographs, no icons other than arrows. Take only palette, type and component character from the reference; do not copy its content (no \"The Ergonomic Web\", no Garage rows). The page is \"Friends in Craft\", a developer's list of friends grouped by field, drawn as an interchange connections panel. Regions top to bottom: (1) Navigation strip across the top: four white labels \"Home\", \"Garage\", \"Friends\", \"About\" along the left, \"Friends\" active: inverted to a white cell with black type; a thin white rule beneath. (2) A giant white square tile with a solid black up-right diagonal sign arrow on the left, and to its right the very large bold white heading \"Friends in Craft\". (3) Four full-width ruled rows, thin white rules between them; each row starts with an inverted badge, a white rectangular cell with the field name in bold black, followed by the people's names in bold white, each with a small white up-right arrow: \"Radial and Zoom UIs\" then \"Juan Martin\"; \"Mobile & AR/VR\" then \"Alexander Lonsky\"; \"Web³ and DeFi\" then \"Magos Cryptos\"; \"Ruby on Rails\" then \"Eugene Naumov\", \"Vladyslav Davydenko\", \"Markell Pohosov\". A thin white rule closes the board; empty enamel below.",
+  "createdAt": "2026-10-10T17:50:28.671Z",
+  "tool": "impeccable generate-image",
+  "model": "gpt-image-2.5-flare",
+  "background": "opaque",
+  "outputFormat": "png",
+  "refs": [
+    "/private/tmp/claude-501/-Users-andriytyurnikov-Code-andriytyurnikov-andriytyurnikov-me/68812e33-d41f-4ba6-bc0c-3233f64e2d6e/scratchpad/sign-ref.png"
+  ],
+  "approved": true
+}

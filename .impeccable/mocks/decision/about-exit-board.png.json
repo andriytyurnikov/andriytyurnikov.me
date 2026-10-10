@@ -1,0 +1,12 @@
+{
+  "prompt": "Website page design, desktop browser viewport, flat front-on UI screenshot of a web page, not a photograph and not a poster. Same visual system as the reference image: one matte near-black enamel panel edge to edge, white sign lettering in one bold neo-grotesque, white square tiles carrying solid black sign arrows, thin white rules. Nothing else: no colour, no shadow, no gradient, no photographs, no icons other than arrows. Take only palette, type and component character from the reference; do not copy its content (no \"The Ergonomic Web\", no Garage rows). The page is the About page of a full-stack product developer, drawn as a station exit board: the facts first, then the ways out. Regions top to bottom: (1) Navigation strip across the top: four white labels \"Home\", \"Garage\", \"Friends\", \"About\" along the left, \"About\" active: inverted to a white cell with black type; a thin white rule beneath. (2) A very large bold white legend \"Web enthusiast, generalist, tweaker.\" across the width, with a smaller bold white line beneath it: \"Interested in web, typography, interfaces, systems.\" (3) A block headed by a small bold white label \"Stack\": nineteen names in regular white, set in four even columns of short lines with thin white rules between the lines: \"Heroku\", \"AWS\", \"Docker\", \"Rails\", \"Node.js\", \"SvelteKit\", \"Svelte\", \"React\", \"Bootstrap\", \"Tailwind\", \"Ruby\", \"JavaScript\", \"TypeScript\", \"MySQL\", \"PostgreSQL\", \"Redis\", \"ElasticSearch\", \"REST API\", \"GraphQL\". (4) Exits, the closing move: three full-width ruled rows, each starting with a small white square tile holding a bold black numeral 1, 2 or 3, then a bold white label, and a white arrow at the right end: \"Andriy.Tyurnikov@gmail.com\", \"Telegram @AndriyTyurnikov\", \"The Garage\". A thin white rule closes the board.",
+  "createdAt": "2026-10-10T17:50:24.192Z",
+  "tool": "impeccable generate-image",
+  "model": "gpt-image-2.5-flare",
+  "background": "opaque",
+  "outputFormat": "png",
+  "refs": [
+    "/private/tmp/claude-501/-Users-andriytyurnikov-Code-andriytyurnikov-andriytyurnikov-me/68812e33-d41f-4ba6-bc0c-3233f64e2d6e/scratchpad/sign-ref.png"
+  ],
+  "approved": true
+}

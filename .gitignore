@@ -43,3 +43,7 @@ vite.config.ts.timestamp-*
 .impeccable/mocks/decision/*
 !.impeccable/mocks/decision/garage-next-departure.png
 !.impeccable/mocks/decision/garage-next-departure.png.json
+!.impeccable/mocks/decision/about-exit-board.png
+!.impeccable/mocks/decision/about-exit-board.png.json
+!.impeccable/mocks/decision/friends-connections.png
+!.impeccable/mocks/decision/friends-connections.png.json

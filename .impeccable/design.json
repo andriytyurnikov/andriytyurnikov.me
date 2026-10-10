@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-10T23:30:00Z",
+  "generatedAt": "2026-10-10T23:59:00Z",
   "title": "Design System: Andriy Tyurnikov",
   "extensions": {
-    "adoption": "/ and /garage implement this system; the navbar shell (src/routes/(home)/(navbar)/+layout.svelte) frames About, Friends and every Garage article in it. Garage article bodies, /about and /friends content keep the incumbent look (Tailwind, IBM Plex, sky/yellow; the shell's <main> keeps its incumbent classes) until each is redone. The world is opted into by .ui-sign (src/styles/home.css, @layer components): --enamel, --paint, --rule, --ease-out, color-scheme dark, Inter Tight, selection; html:has(.ui-sign) paints the ground enamel. Layout tokens (--edge, --gutter, --row, --tile-gap, --step, --tile) live on each surface's root, not :root.",
+    "adoption": "/, /garage, /friends and /about implement this system, the last three inside the navbar shell (src/routes/(home)/(navbar)/+layout.svelte), which also frames every Garage article. Garage article bodies keep the incumbent look (Tailwind, IBM Plex, sky/yellow; the shell's <main> keeps its incumbent classes) until each is redone. The world is opted into by .ui-sign (src/styles/home.css, @layer components): --enamel, --paint, --rule, --ease-out, color-scheme dark, Inter Tight, selection; html:has(.ui-sign) paints the ground enamel. Layout tokens (--edge, --gutter, --row, --tile-gap, --step, --tile) live on each surface's root, not :root.",
     "colorMeta": {
       "enamel": {
         "role": "neutral",
@@ -65,7 +65,7 @@
       },
       "featured": {
         "displayName": "Featured",
-        "purpose": "The Garage's single featured departure. min(5rem, room x fit), nowrap; the one exception to the Legend Height Rule."
+        "purpose": "The Garage's single featured departure. min(5rem, room x fit), nowrap; the first exception to the Legend Height Rule."
       },
       "pillars": {
         "displayName": "Pillars",
@@ -98,6 +98,50 @@
       "nav-label-strip": {
         "displayName": "Nav Label (strip)",
         "purpose": "Navbar destinations in the top strip, landscape 1200px and up."
+      },
+      "legend-connections": {
+        "displayName": "Connections Legend",
+        "purpose": "\"Friends in Craft\" beside its up-right tile. min(5.5rem, room x fit), nowrap; comp-measured; the second exception to the Legend Height Rule."
+      },
+      "legend-exit": {
+        "displayName": "Exit Legend",
+        "purpose": "About's opening line. max(2.25rem, min(4rem, 100cqi x fit)), balance; fills the board (~3.72rem at 1536px) and wraps on phones rather than shrink below 2.25rem."
+      },
+      "interests": {
+        "displayName": "Interests",
+        "purpose": "Line under the exit legend. max(1.25rem, min(2rem, 100cqi x fit)), balance."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Field label inside an inverted field badge on Friends; nowrap."
+      },
+      "badge-phone": {
+        "displayName": "Badge (phone)",
+        "purpose": "Field badge label in portrait or <=506px either axis."
+      },
+      "connection-name": {
+        "displayName": "Connection Name",
+        "purpose": "People on the Friends board (Destination size and weight). Crowded rows condense to share one line, never below 1.125rem."
+      },
+      "connection-name-phone": {
+        "displayName": "Connection Name (phone)",
+        "purpose": "Names in portrait or <=506px either axis; no condensing."
+      },
+      "stack-label": {
+        "displayName": "Stack Label",
+        "purpose": "The \"Stack\" heading over the stack columns on About."
+      },
+      "stack-item": {
+        "displayName": "Stack Item",
+        "purpose": "One technology per ruled cell in the stack columns."
+      },
+      "exit-label": {
+        "displayName": "Exit Label",
+        "purpose": "Exit rows. max(0.9375rem, min(1.625rem, room x fit)), one size for all, fitted to the longest label (the email); below the floor the address wraps before its \"@\" (line height 1.15)."
+      },
+      "exit-numeral": {
+        "displayName": "Exit Numeral",
+        "purpose": "Figure in an exit's numeral tile: 0.6957 x tile (2rem in 2.875rem) at every budget stage; tabular-nums."
       }
     },
     "fonts": [
@@ -130,7 +174,7 @@
       {
         "name": "invert",
         "value": "background-color 0.12s ease-out, color 0.12s ease-out",
-        "purpose": "Hover/focus inversion of rows, departure rows, foot links and navbar cells. Not motion-gated."
+        "purpose": "Hover/focus inversion of rows, departure rows, exit rows, name cells, foot links and navbar cells. Not motion-gated."
       },
       {
         "name": "push-out",
@@ -145,7 +189,17 @@
       {
         "name": "inset-step",
         "value": "translate: 0.375rem, 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Row label (or departure-row title) and arrow step inside the inverted panel. Gated."
+        "purpose": "Row label (or departure-row title, or exit tile and label) and arrow step inside the inverted panel. Gated."
+      },
+      {
+        "name": "push-out-diagonal",
+        "value": "0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards; from translate(-9%, 9%)",
+        "purpose": "Once, on arrival: the Friends up-right tile arrow arrives along its diagonal. Gated."
+      },
+      {
+        "name": "lean-out",
+        "value": "translate: 6% -6% (tile), 8% -8% (badge and name arrows); 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Pointing at a Friends name leans the tile arrow, its row's badge arrow and the name's own arrow up-right. Gated."
       }
     ],
     "breakpoints": [
@@ -205,6 +259,26 @@
       {
         "name": "navbar-strip",
         "value": "orientation: landscape and min-width 1200px: top strip 3.125rem"
+      },
+      {
+        "name": "friends-wrap",
+        "value": "container width < 56rem: --wrap 3.125rem; < 44.5rem: 6.25rem (lines the crowded row wraps to, counted by the budget)"
+      },
+      {
+        "name": "friends-stacked",
+        "value": "container width < 37rem (Friends board): each badge stands above its names"
+      },
+      {
+        "name": "friends-crowded",
+        "value": "names container < 36rem: crowded row fits its first half to the first line; < 24.5rem: one name per line at full size"
+      },
+      {
+        "name": "about-stack-two",
+        "value": "container width < 30rem (About board): stack in two columns"
+      },
+      {
+        "name": "friends-about-compact",
+        "value": "orientation: portrait, or max-width 506px, or max-height 506px: budget off, edge 1.25rem, 2.75rem (44px) cells"
       }
     ],
     "heightBudget": {
@@ -295,6 +369,80 @@
       "current": "inverted paint cell; aria-current=page on the destination page, aria-current=true on a section's articles",
       "hover": "cell inverts",
       "focus": "cell inverts plus enamel 0.125rem outline at -0.25rem offset"
+    },
+    "arrows": [
+      {
+        "name": "SIGN_ARROW",
+        "box": "100x100",
+        "draw": "filled",
+        "meaning": "Direction on an arrow tile; points right, mirrored with scale: -1 1 to point left."
+      },
+      {
+        "name": "ROW_ARROW",
+        "box": "24x24",
+        "draw": "stroke 3",
+        "meaning": "Ends a destination, departure or exit row."
+      },
+      {
+        "name": "OUT_ARROW",
+        "box": "100x100 (badges crop to viewBox 12 12 76 76)",
+        "draw": "stroke 13, butt caps, mitred corner",
+        "meaning": "Up-right: the link leaves the site. Friends tile and field badges."
+      },
+      {
+        "name": "OUT_ROW_ARROW",
+        "box": "24x24",
+        "draw": "stroke 3.5, mitred corner, 1.125rem",
+        "meaning": "Up-right at row scale: ends each external name on Friends."
+      }
+    ],
+    "friendsHeightBudget": {
+      "need": "bar + 29rem + --wrap (3.125rem per extra wrapped line; bar 3.125rem in landscape >=1200px, else 0)",
+      "order": [
+        {
+          "give": "tile",
+          "from": "8.75rem",
+          "to": "7.25rem"
+        },
+        {
+          "give": "space above the tile",
+          "amount": "0.75rem"
+        },
+        {
+          "give": "row padding",
+          "from": "4rem pitch",
+          "to": "3.5rem pitch"
+        }
+      ],
+      "beyond": "page scrolls",
+      "compact": "off in portrait or <=506px either axis"
+    },
+    "aboutHeightBudget": {
+      "need": "bar + 37.75rem",
+      "order": [
+        {
+          "give": "spacing between bands",
+          "amount": "2.75rem"
+        },
+        {
+          "give": "stack pitch",
+          "from": "2.125rem",
+          "to": "1.825rem"
+        },
+        {
+          "give": "exits pitch and tiles",
+          "from": "4rem / 2.875rem",
+          "to": "2.75rem / 2.125rem",
+          "note": "figures scale with the tile; recorded as drift against the Budget Order Rule"
+        },
+        {
+          "give": "stack columns",
+          "from": "4",
+          "to": "5"
+        }
+      ],
+      "beyond": "page scrolls",
+      "compact": "off in portrait or <=506px either axis"
     }
   },
   "components": [
@@ -369,14 +517,46 @@
       "description": "Bottom-bar placement: equal columns, 4rem tall, rule on top, 1rem/600 labels; the current destination is an inverted paint cell; focus inverts and adds an enamel ring inside the cell.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Site\"><ul class=\"ds-nav-list\"><li><a class=\"ds-nav-item\" href=\"#\">Home</a></li><li><a class=\"ds-nav-item\" href=\"#\" aria-current=\"page\">Garage</a></li><li><a class=\"ds-nav-item\" href=\"#\">Friends</a></li><li><a class=\"ds-nav-item\" href=\"#\">About</a></li></ul></nav>",
       "css": ".ds-nav { background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; } .ds-nav-list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 4rem; margin: 0 1.25rem; padding: 0; list-style: none; border-top: 0.125rem solid #f6f6f6; } .ds-nav-item { display: grid; place-items: center; height: 100%; font-size: 1rem; font-weight: 600; line-height: 1; color: inherit; text-decoration: none; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-nav-item[aria-current], .ds-nav-item:hover, .ds-nav-item:focus-visible { background: #f6f6f6; color: #080808; outline: none; } .ds-nav-item:focus-visible { outline: 0.125rem solid #080808; outline-offset: -0.25rem; }"
+    },
+    {
+      "name": "Field Badge / Connections Row",
+      "kind": "custom",
+      "refersTo": "connections-row",
+      "description": "Friends row: an inverted field badge (2.875rem, 1.25em OUT_ARROW, 1.5rem/700 label) beside the names it reaches; 4rem pitch, ruled.",
+      "html": "<ul class=\"ds-cr-board\"><li class=\"ds-cr-row\"><h2 class=\"ds-cr-badge\"><svg class=\"ds-cr-arrow\" viewBox=\"12 12 76 76\" aria-hidden=\"true\"><path d=\"M18 82L76 24M32 24H76V68\"/></svg><span>Mobile &amp; AR/VR</span></h2><ul class=\"ds-cr-people\"><li><a class=\"ds-nc\" href=\"#\">Alexander Lonsky<svg class=\"ds-nc-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 21L20 4M7 4H20V17\"/></svg></a></li></ul></li></ul>",
+      "css": ".ds-cr-board { list-style: none; margin: 0; padding: 1.875rem; background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; display: grid; grid-template-columns: max-content 1fr; column-gap: 1.625rem; } .ds-cr-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; padding-block: 0.5rem; border-top: 0.125rem solid #f6f6f6; border-bottom: 0.125rem solid #f6f6f6; } .ds-cr-badge { display: flex; align-items: center; gap: 1.25rem; height: 2.875rem; margin: 0; padding-inline: 0.625rem 0.875rem; background: #f6f6f6; color: #080808; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; } .ds-cr-arrow, .ds-nc-arrow { flex: none; fill: none; stroke: currentColor; stroke-linejoin: miter; } .ds-cr-arrow { width: 1.25em; height: 1.25em; stroke-width: 13; } .ds-cr-people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; row-gap: 0.25rem; } .ds-nc { display: flex; align-items: center; gap: 0.875rem; height: 2.875rem; margin-inline: -0.625rem; padding-inline: 0.625rem; color: #f6f6f6; font-size: 1.5rem; font-weight: 650; text-decoration: none; white-space: nowrap; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-nc-arrow { width: 1.125rem; height: 1.125rem; stroke-width: 3.5; } .ds-nc:hover, .ds-nc:focus-visible { background: #f6f6f6; color: #080808; outline: none; } .ds-nc:focus-visible { outline: 0.125rem solid #080808; outline-offset: -0.25rem; } @media (prefers-reduced-motion: no-preference) { .ds-cr-arrow, .ds-nc-arrow { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cr-row:has(.ds-nc:hover, .ds-nc:focus-visible) .ds-cr-arrow, .ds-nc:hover .ds-nc-arrow, .ds-nc:focus-visible .ds-nc-arrow { translate: 8% -8%; } }"
+    },
+    {
+      "name": "Name Cell",
+      "kind": "chip",
+      "refersTo": "name-cell",
+      "description": "A person on Friends: 1.5rem/650 name and 1.125rem OUT_ROW_ARROW in a badge-height cell, pad outside the letters; inverts on hover and focus, focus adds an enamel ring inside; opens in a new tab.",
+      "html": "<div class=\"ds-nc-stage\"><a class=\"ds-nc2\" href=\"#\" target=\"_blank\" rel=\"noopener\">Juan Martin<span class=\"ds-sr\">(opens in a new tab)</span><svg class=\"ds-nc2-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 21L20 4M7 4H20V17\"/></svg></a></div>",
+      "css": ".ds-nc-stage { padding: 1.875rem; background: #080808; } .ds-nc2 { display: inline-flex; align-items: center; gap: 0.875rem; height: 2.875rem; padding-inline: 0.625rem; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; font-size: 1.5rem; font-weight: 650; text-decoration: none; white-space: nowrap; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-nc2-arrow { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linejoin: miter; } .ds-nc2:hover, .ds-nc2:focus-visible { background: #f6f6f6; color: #080808; outline: none; } .ds-nc2:focus-visible { outline: 0.125rem solid #080808; outline-offset: -0.25rem; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (prefers-reduced-motion: no-preference) { .ds-nc2-arrow { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nc2:hover .ds-nc2-arrow, .ds-nc2:focus-visible .ds-nc2-arrow { translate: 8% -8%; } }"
+    },
+    {
+      "name": "Exit Row with Numeral Tile",
+      "kind": "nav",
+      "refersTo": "exit-row",
+      "description": "About's exits: numbered ruled rows on a 4rem pitch; white 2.875rem numeral tile, fitted 1.625rem/700 label, ROW_ARROW. Inverts on hover and focus; the tile merges into the panel and tile, label and arrow step 0.375rem inside.",
+      "html": "<nav class=\"ds-ex\" aria-label=\"Exits\"><ol><li><a class=\"ds-ex-row\" href=\"#\"><span class=\"ds-ex-tile\" aria-hidden=\"true\">1</span><span class=\"ds-ex-label\">Andriy.Tyurnikov@gmail.com</span><svg class=\"ds-ex-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M1 12H21.5M12.5 3L21.5 12L12.5 21\"/></svg></a></li><li><a class=\"ds-ex-row\" href=\"#\"><span class=\"ds-ex-tile\" aria-hidden=\"true\">2</span><span class=\"ds-ex-label\">The Garage</span><svg class=\"ds-ex-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M1 12H21.5M12.5 3L21.5 12L12.5 21\"/></svg></a></li></ol></nav>",
+      "css": ".ds-ex { padding: 1.875rem; background: #080808; } .ds-ex ol { list-style: none; margin: 0; padding: 0; border-top: 0.125rem solid #f6f6f6; } .ds-ex li { border-bottom: 0.125rem solid #f6f6f6; } .ds-ex-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 1.25rem; padding-block: 0.5rem; color: #f6f6f6; text-decoration: none; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; font-weight: 700; line-height: 1; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-ex-tile { display: grid; place-items: center; width: 2.875rem; aspect-ratio: 1; background: #f6f6f6; color: #080808; font-size: 2rem; font-variant-numeric: tabular-nums; } .ds-ex-label { font-size: 1.625rem; white-space: nowrap; } .ds-ex-arrow { width: 1.625rem; height: 1.625rem; fill: none; stroke: currentColor; stroke-width: 3; } .ds-ex-row:hover, .ds-ex-row:focus-visible { background: #f6f6f6; color: #080808; outline: none; } .ds-ex-row:hover .ds-ex-tile, .ds-ex-row:focus-visible .ds-ex-tile, .ds-ex-row:hover .ds-ex-label, .ds-ex-row:focus-visible .ds-ex-label { translate: 0.375rem 0; } .ds-ex-row:hover .ds-ex-arrow, .ds-ex-row:focus-visible .ds-ex-arrow { translate: -0.375rem 0; } @media (prefers-reduced-motion: no-preference) { .ds-ex-tile, .ds-ex-label, .ds-ex-arrow { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } }"
+    },
+    {
+      "name": "Stack Columns",
+      "kind": "custom",
+      "refersTo": "stack-item",
+      "description": "About's stack: a rule, the 1.625rem \"Stack\" label, then 1.125rem/650 items in column-major CSS columns, each over a short rule on a 2.125rem pitch; four columns, two below a 30rem board.",
+      "html": "<section class=\"ds-st\"><h2 class=\"ds-st-label\">Stack</h2><ul class=\"ds-st-list\"><li>Heroku</li><li>AWS</li><li>Docker</li><li>Rails</li><li>Node.js</li><li>SvelteKit</li><li>Svelte</li><li>React</li><li>Bootstrap</li><li>Tailwind</li><li>Ruby</li><li>JavaScript</li></ul></section>",
+      "css": ".ds-st { padding: 1.875rem; background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; line-height: 1; container-type: inline-size; } .ds-st-label { margin: 0; padding-top: 0.8125rem; border-top: 0.125rem solid #f6f6f6; font-size: 1.625rem; font-weight: 700; text-box: trim-both cap alphabetic; } .ds-st-list { list-style: none; margin: 0.375rem 0 0; padding: 0; columns: calc((100cqi - 6rem) / 4 - 0.5rem); column-gap: 2rem; } .ds-st-list li { break-inside: avoid; padding: 0.6875rem 0 0.5rem; border-bottom: 0.125rem solid #f6f6f6; font-size: 1.125rem; font-weight: 650; text-box: trim-both cap alphabetic; } @container (width < 30rem) { .ds-st-list { columns: calc((100cqi - 2rem) / 2 - 0.5rem); } }"
     }
   ],
   "narrative": {
     "northStar": "The Wayfinding Sign",
-    "overview": "The site is a directional sign read at a distance. One matte near-black enamel panel runs edge to edge. White sign lettering in one grotesque, white square arrow tiles carrying black arrows, and thin white rules do all the work. Nothing else is on the panel. Letter heights are set the way sign standards set them, by reading distance: every size is in rem, and rem is the site's angular unit (the root font-size is set per device tier at 16/20/24/28/32px for mobile/tablet/laptop/desktop/4K, and 1° ≈ 2.4rem). A legend therefore subtends roughly the same visual angle on a phone at 30cm and a 4K monitor at 70cm.\n\nThe density is low and the hierarchy blunt: a slim station band, then directions at sign scale, then a foot strip. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.\n\nThe same sign carries on past the front door. The Garage is a platform departure board: one featured departure at sign scale, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.\n\nThe sign also documents itself. A small corner note reads the legend's cap height in degrees from the size actually rendered, labelled approximate. The research the site argues for is visible in its own measurements.",
+    "overview": "**Creative North Star: \"The Wayfinding Sign\"**\n\nThe site is a directional sign read at a distance. One matte near-black enamel panel runs edge to edge. White sign lettering in one grotesque, white square arrow tiles carrying black arrows, and thin white rules do all the work. Nothing else is on the panel. Letter heights are set the way sign standards set them, by reading distance: every size is in rem, and rem is the site's angular unit (the root font-size is set per device tier at 16/20/24/28/32px for mobile/tablet/laptop/desktop/4K, and 1° ≈ 2.4rem). A legend therefore subtends roughly the same visual angle on a phone at 30cm and a 4K monitor at 70cm.\n\nThe density is low and the hierarchy blunt: a slim station band, then directions at sign scale, then a foot strip. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.\n\nThe same sign carries on past the front door. The Garage is a platform departure board: one featured departure at sign scale, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.\n\nFriends in Craft is an interchange's connections panel: each field of craft is a line, shown as an inverted badge, and the people in it are the destinations it reaches, every one of them off the site. About is a station's exit board: who he is at sign scale, what interests him, the whole stack in ruled columns, then numbered exits to work together.\n\nThe sign also documents itself. A small corner note reads the legend's cap height in degrees from the size actually rendered, labelled approximate. The research the site argues for is visible in its own measurements.",
     "keyCharacteristics": [
       "One enamel panel, one paint colour, one grotesque.",
-      "Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most, the Garage's single featured departure at 5rem.",
+      "Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most, the Garage's single featured departure at 5rem and the Friends connections legend at 5.5rem.",
       "Square white arrow tiles with heavy drawn arrows; thin white rules between every band and row.",
       "One interactive state: inversion to the white panel.",
       "Arrows are the only things that move."
@@ -394,7 +574,7 @@
       },
       {
         "name": "The Legend Height Rule",
-        "body": "Legends are 4rem at most, and the two legends on one panel differ by at most one size step (×1.08). A legend steps down only when its words would overrun its column, computed from measured em widths of the set text in Inter Tight (fit factor = 0.99 / measured em width). The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. **Exception: the featured departure.** A board's single featured departure, standing alone beside its tile with no second legend to match, reaches 5rem, fitted by the same measured-em method.",
+        "body": "Legends are 4rem at most, and the two legends on one panel differ by at most one size step (×1.08). A legend steps down only when its words would overrun its column, computed from measured em widths of the set text in Inter Tight (fit factor = 0.99 / measured em width). The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. **Exception: the featured departure.** A board's single featured departure, standing alone beside its tile with no second legend to match, reaches 5rem, fitted by the same measured-em method. **Exception: the connections legend.** \"Friends in Craft\", likewise alone beside its tile, reaches 5.5rem (measured from the approved comp), fitted by the same method. A lone legend without a tile (About's exit legend) stays at 4rem at most, fills its board, and wraps, balanced, rather than stepping below 2.25rem.",
         "section": "typography"
       },
       {
@@ -409,7 +589,7 @@
       },
       {
         "name": "The Budget Order Rule",
-        "body": "When height runs short, give back space in the recorded order and only down to the recorded floors. Below the floors, change layout (compact sign); never shrink lettering to fit height.",
+        "body": "When height runs short, give back space in the recorded order and only down to the recorded floors. Below the floors, change layout (compact sign); never shrink lettering to fit height. A figure inside a tile is part of the tile and keeps its proportion to it.",
         "section": "layout"
       },
       {
@@ -424,20 +604,22 @@
       },
       {
         "name": "The Arrows Move Rule",
-        "body": "Only arrows and the label stepping inside an inverted row move. Panels, legends and rules never animate.",
+        "body": "Only arrows and the label (with an exit's numeral tile) stepping inside an inverted row move. Panels, legends and rules never animate.",
         "section": "components"
       }
     ],
     "dos": [
       "**Do** set every size in rem and reason about it in degrees (1° ≈ 2.4rem); state measured figures as approximate (≈).",
-      "**Do** keep legends at 4rem or less, with the two legends on one panel within one step (×1.08) of each other, stepping down only when the words would overrun the column; only a board's single featured departure reaches 5rem.",
+      "**Do** keep legends at 4rem or less, with the two legends on one panel within one step (×1.08) of each other, stepping down only when the words would overrun the column; only a board's single featured departure (5rem) and the Friends connections legend (5.5rem) go above.",
       "**Do** present destinations as ruled rows ending in a drawn line arrow, with rules at 0.125rem.",
       "**Do** invert to the paint panel, flush with the rules, for hover and focus; step the label and arrow 0.375rem inside.",
       "**Do** give back height in the recorded budget order and switch to the compact sign below 31rem; keep 2.75rem (44px) compact row pitch on phones even if landscape scrolls.",
       "**Do** keep the Arial-metric fallback at size-adjust 94.5% wherever Inter Tight sets nowrap text.",
       "**Do** gate every movement on prefers-reduced-motion.",
       "**Do** mark the current navbar destination as an inverted paint cell with `aria-current`, and give focus an enamel ring inside the cell (−0.25rem) on top of the inversion.",
-      "**Do** keep row claims to one line beside their titles while they fit, giving way in the title column first and dropping the claim under the title below 47.5rem."
+      "**Do** keep row claims to one line beside their titles while they fit, giving way in the title column first and dropping the claim under the title below 47.5rem.",
+      "**Do** mark links that leave the site with the up-right arrows (`OUT_ARROW`, `OUT_ROW_ARROW`), and when one opens a new tab, say so in visually hidden text.",
+      "**Do** keep 2.75rem (44px) cells for every tappable name and exit on phones."
     ],
     "donts": [
       "**Don't** introduce a third colour, a tint, a gradient or translucency on the panel.",

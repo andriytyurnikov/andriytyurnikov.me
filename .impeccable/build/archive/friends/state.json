@@ -1,0 +1,297 @@
+{
+  "tool": "build-phase",
+  "version": 2,
+  "startedAt": "2026-10-10T18:03:43.341Z",
+  "comp": ".impeccable/mocks/decision/friends-connections.png",
+  "direction": null,
+  "breakpoint": "1536x1024",
+  "artifact": null,
+  "phase": "responsive",
+  "phases": {
+    "comps": {
+      "status": "skipped",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [
+        {
+          "at": "2026-10-10T18:03:43.341Z",
+          "text": "started with an approved comp; the comp round happened before this state (surface round or manual)"
+        }
+      ],
+      "gate": null,
+      "forced": null
+    },
+    "spec": {
+      "status": "closed",
+      "openedAt": "2026-10-10T18:03:43.341Z",
+      "closedAt": "2026-10-10T18:06:31.032Z",
+      "attempts": 3,
+      "notes": [
+        {
+          "at": "2026-10-10T18:06:25.233Z",
+          "text": "Type: font-match ranked Inter Tight:700 first for the title (distance 0.495), which is DESIGN.md's One Grotesque face; the build keeps it."
+        }
+      ],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "20 regions, 0 plates, 5 text regions measured",
+        "at": "2026-10-10T18:06:31.032Z"
+      },
+      "forced": null
+    },
+    "plates": {
+      "status": "closed",
+      "openedAt": "2026-10-10T18:06:31.032Z",
+      "closedAt": "2026-10-10T18:06:31.215Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no plates owed",
+        "at": "2026-10-10T18:06:31.215Z"
+      },
+      "forced": null
+    },
+    "hero": {
+      "status": "closed",
+      "openedAt": "2026-10-10T18:06:31.215Z",
+      "closedAt": "2026-10-10T18:10:54.665Z",
+      "attempts": 2,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "hero 95% (match)",
+        "score": 0.9528,
+        "verdict": "match",
+        "report": ".impeccable/review/friends/diff/hero/report.json",
+        "sideBySide": "/Users/andriytyurnikov/Code/andriytyurnikov/andriytyurnikov.me/.impeccable/review/friends/diff/hero/side-by-side.png",
+        "worst": [
+          "badge-mobile drift 70%",
+          "badge-radial drift 71%",
+          "people-mobile drift 71%"
+        ],
+        "worstIds": [
+          "badge-mobile",
+          "badge-radial",
+          "people-mobile"
+        ],
+        "worstCrops": [
+          {
+            "id": "badge-mobile",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.6989,
+              "structure": 0.6189,
+              "color": 0.9667,
+              "colorIntersection": 0.9229,
+              "paletteMatch": 0.9903,
+              "detail": 0.675,
+              "detailRaw": 0.6802,
+              "detailAdded": 0.0104,
+              "bands": 0.465
+            },
+            "file": ".impeccable/review/friends/diff/hero/regions/badge-mobile.png"
+          },
+          {
+            "id": "badge-radial",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.706,
+              "structure": 0.592,
+              "color": 0.9646,
+              "colorIntersection": 0.9163,
+              "paletteMatch": 0.9907,
+              "detail": 0.7034,
+              "detailRaw": 0.7034,
+              "detailAdded": 0,
+              "bands": 0.6333
+            },
+            "file": ".impeccable/review/friends/diff/hero/regions/badge-radial.png"
+          },
+          {
+            "id": "people-mobile",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.7069,
+              "structure": 0.5277,
+              "color": 0.9618,
+              "colorIntersection": 0.9346,
+              "paletteMatch": 0.9764,
+              "detail": 0.6639,
+              "detailRaw": 0.7212,
+              "detailAdded": 0.1146,
+              "bands": 0.66
+            },
+            "file": ".impeccable/review/friends/diff/hero/regions/people-mobile.png"
+          }
+        ],
+        "regionVerdicts": {
+          "nav-home": "match",
+          "nav-garage": "match",
+          "nav-friends": "match",
+          "nav-about": "match",
+          "nav-rule": "match",
+          "tile": "match",
+          "title": "match",
+          "head-rule": "match",
+          "badge-radial": "drift",
+          "people-radial": "drift",
+          "rule-radial": "match",
+          "badge-mobile": "drift",
+          "people-mobile": "drift",
+          "rule-mobile": "match",
+          "badge-web3": "drift",
+          "people-web3": "drift",
+          "rule-web3": "match",
+          "badge-rails": "drift",
+          "people-rails": "match",
+          "rule-rails": "match"
+        },
+        "at": "2026-10-10T18:10:54.665Z"
+      },
+      "forced": null,
+      "readingsSeen": {
+        "control people-radial: its rule sits 35px into the box in the comp and 41px in the build (+6px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "control people-mobile: its rule sits 35px into the box in the comp and 41px in the build (+6px), so the strip is taller than the comp's; match the height, not only the position": 1
+      },
+      "history": [
+        {
+          "at": "2026-10-10T18:09:17.984Z",
+          "score": 0.8678,
+          "worstIds": [
+            "badge-rails",
+            "rule-rails",
+            "people-radial"
+          ],
+          "regionVerdicts": {
+            "nav-home": "match",
+            "nav-garage": "match",
+            "nav-friends": "match",
+            "nav-about": "match",
+            "nav-rule": "match",
+            "tile": "match",
+            "title": "match",
+            "head-rule": "match",
+            "badge-radial": "drift",
+            "people-radial": "contradicted",
+            "rule-radial": "match",
+            "badge-mobile": "drift",
+            "people-mobile": "contradicted",
+            "rule-mobile": "match",
+            "badge-web3": "drift",
+            "people-web3": "drift",
+            "rule-web3": "drift",
+            "badge-rails": "missing",
+            "people-rails": "drift",
+            "rule-rails": "contradicted"
+          },
+          "artifactHash": null
+        },
+        {
+          "at": "2026-10-10T18:10:54.665Z",
+          "score": 0.9528,
+          "worstIds": [
+            "badge-mobile",
+            "badge-radial",
+            "people-mobile"
+          ],
+          "regionVerdicts": {
+            "nav-home": "match",
+            "nav-garage": "match",
+            "nav-friends": "match",
+            "nav-about": "match",
+            "nav-rule": "match",
+            "tile": "match",
+            "title": "match",
+            "head-rule": "match",
+            "badge-radial": "drift",
+            "people-radial": "drift",
+            "rule-radial": "match",
+            "badge-mobile": "drift",
+            "people-mobile": "drift",
+            "rule-mobile": "match",
+            "badge-web3": "drift",
+            "people-web3": "drift",
+            "rule-web3": "match",
+            "badge-rails": "drift",
+            "people-rails": "match",
+            "rule-rails": "match"
+          },
+          "artifactHash": null
+        }
+      ]
+    },
+    "sections": {
+      "status": "closed",
+      "openedAt": "2026-10-10T18:10:54.665Z",
+      "closedAt": "2026-10-10T18:11:50.345Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no mechanical gate",
+        "at": "2026-10-10T18:11:50.345Z"
+      },
+      "forced": null
+    },
+    "motion": {
+      "status": "closed",
+      "openedAt": "2026-10-10T18:11:50.345Z",
+      "closedAt": "2026-10-10T18:11:50.367Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no mechanical gate",
+        "at": "2026-10-10T18:11:50.367Z"
+      },
+      "forced": null
+    },
+    "responsive": {
+      "status": "open",
+      "openedAt": "2026-10-10T18:11:50.367Z",
+      "closedAt": null,
+      "attempts": 1,
+      "notes": [
+        {
+          "at": "2026-10-10T18:22:56.030Z",
+          "text": "Finish review: round 1 fix (Rails wrap at 1440 from a self-imposed 1.25rem floor; ragged phone badges; archive paths; responsive record). Round 2: all four resolved; one regression (single-row arrow gap) restored to the comp's 0.875rem after the verdict, measured not re-reviewed. Responsive gate: nav-about, nav-rule and people-rails at 1440 are artifacts of the gate's x1.067 scaling (people-rails is one line at 1440); the gate stays open pending the user's own words."
+        }
+      ],
+      "gate": {
+        "ok": false,
+        "reasons": [
+          "at desktop width, region nav-about is missing",
+          "at desktop width, region nav-rule is missing",
+          "at desktop width, region people-rails is missing"
+        ],
+        "summary": "desktop 69% (drift)",
+        "score": 0.6878,
+        "sideBySide": "/Users/andriytyurnikov/Code/andriytyurnikov/andriytyurnikov.me/.impeccable/review/friends/diff/desktop/side-by-side.png",
+        "at": "2026-10-10T18:14:35.573Z"
+      },
+      "forced": null
+    },
+    "review": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    }
+  },
+  "finish": {
+    "disposition": "fix",
+    "at": "2026-10-10T18:22:56.053Z",
+    "phaseAtFinish": "responsive"
+  },
+  "plates": {}
+}
