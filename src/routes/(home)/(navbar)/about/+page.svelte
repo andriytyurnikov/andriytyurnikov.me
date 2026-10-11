@@ -45,18 +45,9 @@
 	 * screen readers still hear the exit's name, and the copy from the cell's status line.
 	 * @type {Record<string, boolean>} */
 	let copied = $state({});
-
-	// Set widths in em (Inter Tight), as "font-size per unit of room" factors for CSS.
-	const fit = (/** @type {number} */ em) => (0.99 / em).toFixed(4);
-	const fitStyle = [
-		`--fit-legend: ${fit(16.047)}`, // "Web enthusiast, generalist, tweaker.", 700, -0.02em
-		`--fit-interests: ${fit(23.051)}`, // "Interested in web, ...", 700, -0.01em
-		`--fit-exit: ${fit(4.861)}`, // "My garage", the longest exit, 700
-		`--fit-exit-copy: ${fit(4.316)}` // "Telegram", the longest with a copy cell, 700
-	].join('; ');
 </script>
 
-<div class="about ui-sign" style={fitStyle}>
+<div class="about ui-sign">
 	<h1 class="sr-only">About</h1>
 
 	<p class="legend">Web enthusiast, generalist, tweaker.</p>
@@ -76,7 +67,9 @@
 			{#each exits as exit, index (exit.href)}
 				<li>
 					<a class={['exit', exit.copy && 'exit--copy']} href={exit.href} {...linkAttrs(exit.href)}>
-						<span class="exit-tile" aria-hidden="true">{index + 1}</span>
+						<span class="exit-tile" aria-hidden="true"
+							><span class="exit-figure">{index + 1}</span></span
+						>
 						<span class="exit-label"
 							>{#if copied[exit.href]}<span aria-hidden="true">Copied</span><span class="sr-only"
 									>{exit.label}</span
@@ -134,14 +127,20 @@
 	.interests,
 	.stack-label,
 	.stack-item,
-	.exit-tile,
+	.exit-figure,
 	.exit-label {
 		text-box: trim-both cap alphabetic;
 	}
 
-	/* The legend fills the board's width up to 4rem; below 2.25rem it wraps instead. */
+	/*
+	 * Type is set in fixed rem, never scaled to the width (DESIGN.md, the No Fluid Type
+	 * Rule). The legend and the interests take the largest fixed size at which their line
+	 * fits the board (the container, read in the tier rem), and below their smallest size
+	 * they wrap, balanced. Thresholds are the measured line × the size, with a hair to
+	 * spare: the legend 16.047em, the interests 23.051em.
+	 */
 	.legend {
-		font-size: max(2.25rem, min(4rem, 100cqi * var(--fit-legend)));
+		font-size: 2.25rem;
 		letter-spacing: -0.02em;
 		line-height: 1.05;
 		text-wrap: balance;
@@ -149,10 +148,52 @@
 
 	.interests {
 		margin-top: calc(1.6875rem - var(--give-space) * 0.2045);
-		font-size: max(1.25rem, min(2rem, 100cqi * var(--fit-interests)));
+		font-size: 1.25rem;
 		letter-spacing: -0.01em;
 		line-height: 1.2;
 		text-wrap: balance;
+	}
+
+	@container (min-width: 34.95rem) {
+		.interests {
+			font-size: 1.5rem;
+		}
+	}
+
+	@container (min-width: 40.55rem) {
+		.legend {
+			font-size: 2.5rem;
+		}
+	}
+
+	@container (min-width: 40.8rem) {
+		.interests {
+			font-size: 1.75rem;
+		}
+	}
+
+	@container (min-width: 46.6rem) {
+		.interests {
+			font-size: 2rem;
+		}
+	}
+
+	@container (min-width: 48.65rem) {
+		.legend {
+			font-size: 3rem;
+		}
+	}
+
+	@container (min-width: 56.75rem) {
+		.legend {
+			font-size: 3.5rem;
+		}
+	}
+
+	@container (min-width: 64.85rem) {
+		.legend {
+			font-size: 4rem;
+		}
 	}
 
 	/* Stack: the nineteen names in ruled columns, read down each column */
@@ -192,7 +233,6 @@
 	.exits {
 		--exit-give: calc(var(--give-exits) / 3);
 		--exit-row: calc(var(--exit-tile) - var(--exit-give) + 1rem);
-		--fit-room: calc(100cqi - var(--exit-tile) - 2 * var(--exit-gap) - 1.625rem);
 		--copy-size: var(--exit-row);
 		--copy-end: calc(1.625rem + var(--exit-gap));
 
@@ -222,28 +262,68 @@
 	.exit-tile {
 		display: grid;
 		place-items: center;
-		/* The figure keeps the comp's proportion to its tile (2rem in 2.875rem) at every
-		   budget stage. */
 		--size: calc(var(--exit-tile) - var(--exit-give) * 3 / 5);
 
 		width: var(--size);
 		aspect-ratio: 1;
 		background: var(--paint);
 		color: var(--enamel);
-		font-size: calc(var(--size) * 0.6957);
 		font-variant-numeric: tabular-nums;
+		container-type: inline-size;
 		translate: var(--inset, 0rem) 0;
 	}
 
-	/* One size for all three: the largest at which each fits its room, beside its arrow, or
-	   beside its copy cell and arrow. */
+	/* The figure is set in fixed rem like all lettering, stepping with its tile as the
+	   budget shrinks it: 2rem in a tile of 2.7rem or more (the comp's 2rem in 2.875rem),
+	   1.75rem from 2.4rem, else 1.5rem. */
+	.exit-figure {
+		font-size: 1.5rem;
+	}
+
+	@container (min-width: 2.4rem) {
+		.exit-figure {
+			font-size: 1.75rem;
+		}
+	}
+
+	@container (min-width: 2.7rem) {
+		.exit-figure {
+			font-size: 2rem;
+		}
+	}
+
+	/*
+	 * One fixed size for all three exits, 1.625rem, stepping down by eighths only on a board
+	 * too narrow for the tightest, "Telegram" (4.316em) beside its tile, copy cell and arrow:
+	 * 4.36 × the size + 12.125rem here, + 11.125rem in the phone layout below.
+	 */
 	.exit-label {
-		font-size: min(
-			1.625rem,
-			var(--fit-room) * var(--fit-exit),
-			(var(--fit-room) - var(--copy-size) - var(--exit-gap)) * var(--fit-exit-copy)
-		);
+		font-size: 1.625rem;
 		translate: var(--inset, 0rem) 0;
+	}
+
+	@container (max-width: 19.25rem) {
+		.exit-label {
+			font-size: 1.5rem;
+		}
+	}
+
+	@container (max-width: 18.7rem) {
+		.exit-label {
+			font-size: 1.375rem;
+		}
+	}
+
+	@container (max-width: 18.15rem) {
+		.exit-label {
+			font-size: 1.25rem;
+		}
+	}
+
+	@container (max-width: 17.6rem) {
+		.exit-label {
+			font-size: 1.125rem;
+		}
 	}
 
 	/* A label never runs under its row's copy cell. */
@@ -307,6 +387,37 @@
 			--exit-tile: 2.75rem;
 			--exit-gap: 1rem;
 			padding-top: 1.5rem;
+		}
+
+		/* The phone layout's smaller tile and gaps leave each step 1rem more room. */
+		@container (max-width: 19.25rem) {
+			.exit-label {
+				font-size: 1.625rem;
+			}
+		}
+
+		@container (max-width: 18.25rem) {
+			.exit-label {
+				font-size: 1.5rem;
+			}
+		}
+
+		@container (max-width: 17.7rem) {
+			.exit-label {
+				font-size: 1.375rem;
+			}
+		}
+
+		@container (max-width: 17.15rem) {
+			.exit-label {
+				font-size: 1.25rem;
+			}
+		}
+
+		@container (max-width: 16.6rem) {
+			.exit-label {
+				font-size: 1.125rem;
+			}
 		}
 	}
 </style>
