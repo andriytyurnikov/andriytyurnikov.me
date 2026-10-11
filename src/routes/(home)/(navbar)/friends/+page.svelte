@@ -31,34 +31,18 @@
 		}
 	];
 
-	// Set widths in em (Inter Tight), as "font-size per unit of room" factors for CSS. Each
-	// name's `em` is its width at 650. A row of several names fits them to one line, or
-	// failing that its first half to the first of two lines.
-	const fit = (/** @type {number} */ em) => (0.99 / em).toFixed(4);
-	const fitStyle = [
-		`--fit-title: ${fit(6.692)}`, // "Friends in Craft", 700, -0.02em
-		`--badge-text: ${Math.max(...fields.map((field) => field.em))}em` // widest badge label, 700
-	].join('; ');
-	const width = (/** @type {{ em: number }[]} */ people) =>
-		people.reduce((sum, person) => sum + person.em, 0);
-	const lineStyle = (/** @type {{ em: number }[]} */ people) => {
-		const half = Math.ceil(people.length / 2);
-		return [
-			`--names: ${people.length}`,
-			`--fit-line: ${fit(width(people))}`,
-			`--half: ${half}`,
-			`--fit-half: ${fit(width(people.slice(0, half)))}`
-		].join('; ');
-	};
+	// Set widths in em (Inter Tight): each field's label at 700, each name at 650. The
+	// widest badge label sizes the badge column; the crowded row's names set its steps (CSS).
+	const badgeText = `--badge-text: ${Math.max(...fields.map((field) => field.em))}em`;
 </script>
 
-<div class="friends ui-sign" style={fitStyle}>
+<div class="friends ui-sign" style={badgeText}>
 	<div class="frame">
 		<header class="head">
 			<span class="tile" aria-hidden="true">
 				<svg class="tile-arrow" viewBox="0 0 100 100"><path d={OUT_ARROW} /></svg>
 			</span>
-			<h1 class="title">Friends in Craft</h1>
+			<h1 class="title"><span class="title-text">Friends in Craft</span></h1>
 		</header>
 
 		<ul class="board">
@@ -70,11 +54,7 @@
 						>
 						<span class="badge-label">{field.label}</span>
 					</h2>
-					<ul
-						class="people"
-						class:crowded={field.people.length > 1}
-						style={lineStyle(field.people)}
-					>
+					<ul class="people" class:crowded={field.people.length > 1}>
 						{#each field.people as person (person.href)}
 							<li>
 								<a class="person" href={person.href} {...linkAttrs(person.href)}>
@@ -104,7 +84,6 @@
 		--badge: 2.875rem;
 		--badge-size: 1.5rem;
 		--name-full: 1.5rem;
-		--name-min: 1.125rem;
 		--bar: 0rem;
 
 		container-type: inline-size;
@@ -136,7 +115,7 @@
 		padding-top: calc(2rem - var(--give-space));
 	}
 
-	.title,
+	.title-text,
 	.badge-label,
 	.person-name {
 		text-box: trim-both cap alphabetic;
@@ -148,7 +127,6 @@
 		grid-template-columns: var(--tile) 1fr;
 		column-gap: var(--tile-gap);
 		align-items: start;
-		--room: calc(100cqi - var(--tile) - var(--tile-gap));
 	}
 
 	.tile {
@@ -178,11 +156,70 @@
 		height: 100%;
 	}
 
+	/*
+	 * Type is set in fixed rem, never scaled to the width (the No Fluid Type Rule). The
+	 * legend takes the largest fixed size at which "Friends in Craft" (6.692em) fits its
+	 * room beside the tile: the title is the container, read in the tier rem, and each
+	 * threshold is 6.692 × the size, with a hair to spare.
+	 */
 	.title {
 		padding-top: 1.375rem;
-		font-size: min(5.5rem, var(--room) * var(--fit-title));
+		container-type: inline-size;
+	}
+
+	.title-text {
+		display: block;
+		font-size: 1.75rem;
 		letter-spacing: -0.02em;
 		white-space: nowrap;
+	}
+
+	@container (min-width: 13.6rem) {
+		.title-text {
+			font-size: 2rem;
+		}
+	}
+
+	@container (min-width: 16.95rem) {
+		.title-text {
+			font-size: 2.5rem;
+		}
+	}
+
+	@container (min-width: 20.35rem) {
+		.title-text {
+			font-size: 3rem;
+		}
+	}
+
+	@container (min-width: 23.7rem) {
+		.title-text {
+			font-size: 3.5rem;
+		}
+	}
+
+	@container (min-width: 27.1rem) {
+		.title-text {
+			font-size: 4rem;
+		}
+	}
+
+	@container (min-width: 30.5rem) {
+		.title-text {
+			font-size: 4.5rem;
+		}
+	}
+
+	@container (min-width: 33.85rem) {
+		.title-text {
+			font-size: 5rem;
+		}
+	}
+
+	@container (min-width: 37.25rem) {
+		.title-text {
+			font-size: 5.5rem;
+		}
 	}
 
 	/* The board: one ruled row per field, the badges sharing one column */
@@ -271,32 +308,63 @@
 	}
 
 	/*
-	 * A crowded row condenses its names to share one line, as a sign-maker would to fit the
-	 * panel, but never below --name-min. Each name carries 1.75rem of gap and arrow, and
-	 * 1.25rem stands between names. Ruby on Rails needs 36rem for one line at 1.125rem;
-	 * below that it fits its first half to the first of two lines, and below 24.5rem (two
-	 * names at 1.125rem) each name takes a line at full size.
+	 * A crowded row condenses its names by whole eighths of a rem to share one line, as a
+	 * sign-maker would to fit the panel, never below 1.125rem and never by scaling with the
+	 * width. Each name carries 1.75rem of gap and arrow, and 1.25rem stands between names.
+	 * The steps are Ruby on Rails's, the one crowded row (its names: 7.456, 9.759 and
+	 * 7.496em at 650): one line at a size needs 24.711em × the size + 7.75rem, so 1.5rem
+	 * from 45.2rem, down to 1.125rem from 35.85rem. Below that its first two names (17.215em
+	 * + 4.75rem) share the first of two lines, 1.5rem from 30.85rem down to 1.125rem from
+	 * 24.35rem; below that each name takes a line at full size. Recompute these if the row's
+	 * names change.
 	 */
 	.crowded .person {
 		gap: 0.625rem;
-		font-size: clamp(
-			var(--name-min),
-			(100cqi - var(--names) * 1.75rem - (var(--names) - 1) * 1.25rem) * var(--fit-line),
-			var(--name-full)
-		);
 	}
 
-	@container (width < 36rem) {
+	@container (width < 45.2rem) {
 		.crowded .person {
-			font-size: clamp(
-				var(--name-min),
-				(100cqi - var(--half) * 1.75rem - (var(--half) - 1) * 1.25rem) * var(--fit-half),
-				var(--name-full)
-			);
+			font-size: 1.375rem;
 		}
 	}
 
-	@container (width < 24.5rem) {
+	@container (width < 42.1rem) {
+		.crowded .person {
+			font-size: 1.25rem;
+		}
+	}
+
+	@container (width < 39rem) {
+		.crowded .person {
+			font-size: 1.125rem;
+		}
+	}
+
+	@container (width < 35.85rem) {
+		.crowded .person {
+			font-size: 1.5rem;
+		}
+	}
+
+	@container (width < 30.85rem) {
+		.crowded .person {
+			font-size: 1.375rem;
+		}
+	}
+
+	@container (width < 28.7rem) {
+		.crowded .person {
+			font-size: 1.25rem;
+		}
+	}
+
+	@container (width < 26.5rem) {
+		.crowded .person {
+			font-size: 1.125rem;
+		}
+	}
+
+	@container (width < 24.35rem) {
 		.crowded .person {
 			font-size: var(--name-full);
 		}
@@ -365,7 +433,11 @@
 			--badge: 2.75rem;
 			--badge-size: 1.25rem;
 			--name-full: 1.375rem;
-			--name-min: 1.375rem;
+		}
+
+		/* A phone's names never condense: each keeps 1.375rem and wraps to its own line. */
+		.crowded .person {
+			font-size: var(--name-full);
 		}
 
 		.frame {
