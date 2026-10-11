@@ -53,7 +53,11 @@
       },
       "offer": {
         "displayName": "Offer",
-        "purpose": "Station band role and place; wraps after the dash, never inside the place."
+        "purpose": "Station band role and place: the name's size, lighter, on the name's line; drops under the name, then splits at its dash, never leaving it hanging."
+      },
+      "facts": {
+        "displayName": "Facts",
+        "purpose": "The stack under the offer (Rails · Node.js · SvelteKit · PostgreSQL), between spaced middle dots; left out on a phone held sideways."
       },
       "featured": {
         "displayName": "Featured",
@@ -230,7 +234,7 @@
       },
       {
         "name": "compact-sign",
-        "value": "orientation: portrait, or height below 28rem per tier: max-height 506px; 507-1199px wide and max-height 560px; 1200-1536px and 672px; 1537-2048px and 784px; 2049px+ and 896px"
+        "value": "orientation: portrait, or height below 29.5rem per tier: max-height 506px; 507-1199px wide and max-height 590px; 1200-1536px and 708px; 1537-2048px and 826px; 2049px+ and 944px"
       },
       {
         "name": "phone-edge",
@@ -278,8 +282,8 @@
       }
     ],
     "heightBudget": {
-      "panel": "39.4rem",
-      "floor": "28rem",
+      "panel": "41rem",
+      "floor": "29.5rem",
       "order": [
         {
           "give": "panel bottom padding",
@@ -304,7 +308,7 @@
           "to": "5rem"
         }
       ],
-      "belowFloor": "compact sign: tile beside its legend on the side it points; directions stack in portrait, spare height below them; compact tiles clamp(3.5rem, 13% of column, 5rem) and do not give; needs 29.5rem; rows give from 3.25rem only down to 2.75rem (44px), so phone landscape 844x390 fits with 47px rows",
+      "belowFloor": "compact sign: tile beside its legend on the side it points; directions stack in portrait, spare height below them; compact tiles clamp(3.5rem, 13% of column, 5rem) and do not give; needs 31.1rem; rows give from 3.25rem only down to 2.75rem (44px), so a phone held sideways fits: there the band drops the facts line and fits the offer to one line, the sign needs 29.5rem, and 844x390 fits with 47px rows, 667x375 with 44px",
       "portrait": "never gives way; scrolls (a few px on a phone, by design)",
       "fits": "every landscape size from 1280x720 to 1920x1080 without scrolling"
     },
@@ -488,9 +492,9 @@
       "name": "Station Band",
       "kind": "nav",
       "refersTo": "station-band",
-      "description": "Name left, offer right, aligned on last baselines, rule beneath.",
-      "html": "<header class=\"ds-band\"><span class=\"ds-band-name\">Andriy Tyurnikov</span><span class=\"ds-band-offer\">Full-stack product developer&nbsp;— Kyiv, Ukraine</span></header>",
-      "css": ".ds-band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: last baseline; gap: 0.5rem 2rem; padding: 1.25rem 1.875rem 0.875rem; background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; border-bottom: 0.125rem solid #f6f6f6; } .ds-band-name { font-size: 1.375rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; } .ds-band-offer { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }"
+      "description": "Two left-aligned runs over a rule: name and offer at one size on one baseline (700 and 500), then the stack as facts. A run wraps between parts; separators sit in clipped leading zones, so none starts a line.",
+      "html": "<header class=\"ds-band\"><div class=\"ds-band-offer\"><span class=\"ds-band-name\">Andriy Tyurnikov</span><span class=\"ds-run\"><span class=\"ds-parts\"><span class=\"ds-part\">Full-stack product developer</span><span class=\"ds-part ds-dash\">Kyiv, Ukraine</span></span></span></div><span class=\"ds-run ds-facts\"><span class=\"ds-parts\"><span class=\"ds-part ds-dot\">Rails</span><span class=\"ds-part ds-dot\">Node.js</span><span class=\"ds-part ds-dot\">SvelteKit</span><span class=\"ds-part ds-dot\">PostgreSQL</span></span></span></header>",
+      "css": ".ds-band { display: grid; row-gap: 0.75rem; padding: 1.25rem 1.875rem 0.875rem; background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; line-height: 1; border-bottom: 0.125rem solid #f6f6f6; } .ds-band-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.5em; font-size: 1.375rem; font-weight: 500; } .ds-band-name { font-weight: 700; letter-spacing: -0.01em; } .ds-run { display: block; overflow-x: clip; --zone: 1.45em; } .ds-parts { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 0.5rem; margin-left: calc(var(--zone) * -1); } .ds-part { padding-left: var(--zone); } .ds-dash::before, .ds-dot::before { display: inline-block; width: var(--zone); margin-left: calc(var(--zone) * -1); text-align: center; } .ds-dash::before { content: '—'; } .ds-dot::before { content: '·'; } .ds-facts { --zone: 0.75em; font-size: 1.125rem; font-weight: 500; }"
     },
     {
       "name": "Featured Departure",
@@ -611,7 +615,7 @@
       "**Do** keep legends at 4rem or less, with the two legends on one panel within one step (×1.08) of each other, stepping down only when the words would overrun the column; only a board's single featured departure (5rem) and the Friends connections legend (5.5rem) go above.",
       "**Do** present destinations as ruled rows ending in a drawn line arrow, with rules at 0.125rem.",
       "**Do** invert to the paint panel, flush with the rules, for hover and focus; step the label and arrow 0.375rem inside.",
-      "**Do** give back height in the recorded budget order and switch to the compact sign below 28rem; never let compact rows go below a 2.75rem (44px) pitch on phones, even if landscape must scroll.",
+      "**Do** give back height in the recorded budget order and switch to the compact sign below 29.5rem; never let compact rows go below a 2.75rem (44px) pitch on phones, even if landscape must scroll.",
       "**Do** keep the Arial-metric fallback at size-adjust 94.5% wherever Inter Tight sets nowrap text.",
       "**Do** gate every movement on prefers-reduced-motion.",
       "**Do** mark the current navbar destination as an inverted paint cell with `aria-current`, and give focus an enamel ring inside the cell (−0.25rem) on top of the inversion.",

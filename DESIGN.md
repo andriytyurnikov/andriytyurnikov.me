@@ -19,9 +19,15 @@ typography:
     letterSpacing: "-0.01em"
   offer:
     fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "normal"
+  facts:
+    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
     fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1.3
+    fontWeight: 500
+    lineHeight: 1
     letterSpacing: "normal"
   destination:
     fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
@@ -163,7 +169,7 @@ spacing:
   row: "3.25rem"
   tile-min: "5rem"
   tile: "9.25rem"
-  panel: "39.4rem"
+  panel: "41rem"
   measure: "80rem"
   tile-featured: "8.75rem"
   tile-featured-min: "7.25rem"
@@ -371,7 +377,8 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 - **Legend** (700, 4rem max, line-height 1, -0.02em, nowrap): the direction headings ("Reach me", "My garage"). The only display size.
 - **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which every label fits its room, the Garage row's beside its arrow and a reach row's beside its copy cell and arrow (the longest are "Work in progress" and "Telegram"). (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
 - **Name** (700, 1.375rem, -0.01em): the station band's name.
-- **Offer** (600, 1.125rem, line-height 1.3): the band's role and place; it may wrap after the dash, never inside the place name.
+- **Offer** (500, 1.375rem): the band's role and place, at the name's size and lighter, on the name's line. Short of room it drops under the name, then splits at its dash, which is then dropped, never left hanging (user, 2026-10-11, from the critique: the offer had been the smallest text on the page).
+- **Facts** (500, 1.125rem): the stack under the offer, "Rails · Node.js · SvelteKit · PostgreSQL", the names About uses, between spaced middle dots.
 - **Featured** (700, 5rem max, line-height 1, -0.02em, nowrap): the Garage's featured departure ("The Ergonomic Web"), `min(5rem, room × fit)` where room is the board width less the tile and its gap. The one size above the legend; see the Legend Height Rule.
 - **Pillars** (700, 1.5rem max, line-height 1.3, -0.01em, `text-wrap: balance`): the line under the featured departure, `max(1rem, min(1.5rem, room × fit))`; one line while it fits, wrapping rather than shrinking below 1rem.
 - **Row Title** (700, 1.625rem, -0.005em): departure-row titles on the Garage board; 1.375rem in the compact board.
@@ -400,9 +407,9 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Directions.** On the panel, two equal columns separated by `gutter`, sharing tile, legend and row tracks through subgrid so both sides' rows start level. Each column: tile, then legend 1rem below, then rows. Both directions share the `row` pitch, so the Garage's one row sits level with Reach me's first, and the Garage column stops beneath it.
 
-**Height budget.** At full spacing the panel stands 39.4rem (`panel`). On a shorter landscape screen it gives way in a fixed order, each stage starting where the previous one ends: (1) the panel's bottom padding (1.875rem, giving up to 1.5625rem); (2) the tiles, from 9.25rem down to 6.5rem; (3) the spacing between bands (up to 2rem); (4) row pitch, down to 2.5rem (`row-min`); (5) the tiles again, down to 5rem (`tile-min`). With the budget spent the panel stands about 28rem. Every landscape size from 1280×720 to 1920×1080 fits without scrolling.
+**Height budget.** At full spacing the panel stands 41rem (`panel`). On a shorter landscape screen it gives way in a fixed order, each stage starting where the previous one ends: (1) the panel's bottom padding (1.875rem, giving up to 1.5625rem); (2) the tiles, from 9.25rem down to 6.5rem; (3) the spacing between bands (up to 2rem); (4) row pitch, down to 2.5rem (`row-min`); (5) the tiles again, down to 5rem (`tile-min`). With the budget spent the panel stands about 29.5rem. Every landscape size from 1280×720 to 1920×1080 fits without scrolling.
 
-**Compact sign.** Below 28rem of height (written out per tier in px: 506/560/672/784/896px), and in any portrait orientation, the compact sign takes over. Each tile stands beside its legend: the ↗ tile before "Reach me", the → tile after "My garage", on the side it points, tiles sized clamp(3.5rem, 13% of the column, 5rem) with `tile-gap` between, and rows span the full direction width. In portrait the directions stack in a single column 2.75rem apart, and spare height stays below them, never between. The compact sign needs 29.5rem and spends the same budget without the tile stages: compact tiles do not give, and rows give from the 3.25rem pitch only down to 2.75rem (44px on a phone), for thumbs. Phone landscape (844×390) fits, with 47px rows.
+**Compact sign.** Below 29.5rem of height (written out per tier in px: 506/590/708/826/944px), and in any portrait orientation, the compact sign takes over. Each tile stands beside its legend: the ↗ tile before "Reach me", the → tile after "My garage", on the side it points, tiles sized clamp(3.5rem, 13% of the column, 5rem) with `tile-gap` between, and rows span the full direction width. In portrait the directions stack in a single column 2.75rem apart, and spare height stays below them, never between. The compact sign needs 31.1rem and spends the same budget without the tile stages: compact tiles do not give, and rows give from the 3.25rem pitch only down to 2.75rem (44px on a phone), for thumbs. A phone held sideways (landscape, 506px tall or less) has no height left for the facts line, so the band leaves it out there and sets the offer no larger than fits one line (`min(1.375rem, band × fit)`); it then needs 29.5rem, and 844×390 fits with 47px rows, 667×375 with 44px. Turned upright, the phone shows the facts.
 
 **Portrait never gives way.** In portrait the budget is off: the page scrolls as a phone page does, a few px on a phone, by design.
 
@@ -470,7 +477,7 @@ The sign's memorable element: a paint square carrying an enamel arrow pointing t
 The direction heading at sign scale; see the Legend Height Rule. Nowrap, sized per column from measured em widths; About's tile-less exit legend is the one that wraps, balanced, below 2.25rem.
 
 ### Station Band
-Name on the left, offer on the right, aligned on their last baselines, a rule beneath (0.875rem below the ink). Wraps to stacked lines on narrow screens.
+Two runs, left-aligned, a rule beneath (0.875rem below the ink). First the name (Name) and the offer (Offer) on one baseline, 0.5em apart; then, 0.75rem below, the facts (Facts). A run wraps between its parts, 0.5rem apart: the offer first drops under the name whole, then splits at its dash. Each part keeps a leading zone for its separator (1.45em holding the em dash, 0.75em holding the middle dot); the parts are pulled one zone left and the run clips that strip (`overflow-x: clip`), so a part that starts a line never shows its separator. Separators are generated content with empty alt text (`content: '—' / ''`); the facts are a list named "Stack". The h-card classes stay on the name, role and place.
 
 ### Featured Departure
 The Garage's starting point: a paint arrow tile with the featured legend beside it and the pillars line beneath.
@@ -539,7 +546,7 @@ The site's wayfinding strip on every page inside the shell: Home, My garage, Fri
 - **Do** keep legends at 4rem or less, with the two legends on one panel within one step (×1.08) of each other, stepping down only when the words would overrun the column; only a board's single featured departure (5rem) and the Friends connections legend (5.5rem) go above.
 - **Do** present destinations as ruled rows ending in a drawn line arrow, with rules at 0.125rem.
 - **Do** invert to the paint panel, flush with the rules, for hover and focus; step the label and arrow 0.375rem inside.
-- **Do** give back height in the recorded budget order and switch to the compact sign below 28rem; never let compact rows go below a 2.75rem (44px) pitch on phones, even if landscape must scroll.
+- **Do** give back height in the recorded budget order and switch to the compact sign below 29.5rem; never let compact rows go below a 2.75rem (44px) pitch on phones, even if landscape must scroll.
 - **Do** keep the Arial-metric fallback at size-adjust 94.5% wherever Inter Tight sets nowrap text.
 - **Do** gate every movement on prefers-reduced-motion.
 - **Do** mark the current navbar destination as an inverted paint cell with `aria-current`, and give focus an enamel ring inside the cell (−0.25rem) on top of the inversion.

@@ -10,6 +10,9 @@
 	// overrun the column.
 	const HEADING_MAX_REM = 4;
 
+	// The stack as facts, the names About uses (PRODUCT.md: the work sought is full-stack).
+	const STACK = ['Rails', 'Node.js', 'SvelteKit', 'PostgreSQL'];
+
 	// Each way to reach him is named by its medium; the address itself is one copy away.
 	const reach = [
 		{
@@ -66,7 +69,8 @@
 		'--fit-reach': fit(4.361), // "Reach me", -0.02em
 		'--fit-work': fit(4.681), // "My garage", -0.02em
 		'--fit-garage-label': fit(7.612), // "Work in progress", 650, -0.005em
-		'--fit-reach-label': fit(4.224) // "Telegram", 650, -0.005em
+		'--fit-reach-label': fit(4.224), // "Telegram", 650, -0.005em
+		'--fit-offer': fit(27.838) // name, gap and offer on one line, the dash's zone included
 	};
 	const fitStyle = Object.entries(FIT)
 		.map(([name, value]) => `${name}: ${value}`)
@@ -198,14 +202,26 @@
 {/snippet}
 
 <div class="sign ui-sign h-card" style="--heading-max: {HEADING_MAX_REM}rem; {fitStyle}">
+	<!-- Who, what and where in one line at the name's size, then the stack as facts. Short of
+	     room the offer drops under the name, then splits at its dash; a run's part that starts
+	     a line drops its separator. -->
 	<header class="band">
-		<h1 class="name p-name">Andriy Tyurnikov</h1>
-		<p class="offer">
-			<span class="p-job-title">Full-stack product developer</span>&nbsp;—
-			<span class="place"
-				><span class="p-locality">Kyiv</span>, <span class="p-country-name">Ukraine</span></span
-			>
-		</p>
+		<div class="offer">
+			<h1 class="name p-name">Andriy Tyurnikov</h1>
+			<div class="run run--offer">
+				<p class="parts">
+					<span class="part p-job-title">Full-stack product developer</span>
+					<span class="part part--dash"
+						><span class="p-locality">Kyiv</span>, <span class="p-country-name">Ukraine</span></span
+					>
+				</p>
+			</div>
+		</div>
+		<div class="run run--facts">
+			<ul class="parts" aria-label="Stack">
+				{#each STACK as item (item)}<li class="part part--dot">{item}</li>{/each}
+			</ul>
+		</div>
 	</header>
 
 	<main class="directions">
@@ -238,13 +254,13 @@
 		--step: 1.08;
 
 		/*
-		 * Height budget. At full spacing the panel stands 39.4rem. On a shorter screen the
+		 * Height budget. At full spacing the panel stands 41rem. On a shorter screen the
 		 * shortfall is taken back in order: the panel's bottom margin; the tiles, down to
 		 * 6.5rem; the spacing between bands; row pitch, down to 2.5rem; and last the tiles
-		 * again, down to 5rem. With all of it spent the panel stands 28rem, and below that the
-		 * compact sign takes over. Each stage starts where the one before it ends.
+		 * again, down to 5rem. With all of it spent the panel stands 29.5rem, and below that
+		 * the compact sign takes over. Each stage starts where the one before it ends.
 		 */
-		--need: 39.4rem;
+		--need: 41rem;
 		--tile-give-a: 2.75rem;
 		--rows-give: 3.75rem;
 		--tile-give-b: 1.5rem;
@@ -273,38 +289,84 @@
 
 	/* Trim every line box to cap height and baseline, so rules and gaps measure from ink. */
 	.name,
-	.offer,
+	.part,
 	.heading,
 	.row-label {
 		text-box: trim-both cap alphabetic;
 	}
 
-	/* Station band */
+	/* Station band: the offer run, then the facts run, a rule beneath. */
 	.band {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: last baseline;
-		gap: 0.5rem var(--gutter);
+		display: grid;
+		row-gap: 0.75rem;
+		container-type: inline-size;
 		padding-bottom: 0.875rem;
 		border-bottom: var(--rule) solid var(--paint);
 	}
 
-	.name {
+	/*
+	 * A run of parts that wraps between parts. Every part keeps a leading zone (--zone) for
+	 * its separator; the parts are pulled one zone to the left and the run clips that strip,
+	 * so a part that starts a line, first or wrapped, never shows its separator.
+	 */
+	.run {
+		overflow-x: clip;
+	}
+
+	.parts {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		row-gap: 0.5rem;
+		margin-left: calc(var(--zone) * -1);
+	}
+
+	.parts > * {
+		padding-left: var(--zone);
+	}
+
+	.part--dash::before,
+	.part--dot::before {
+		display: inline-block;
+		width: var(--zone);
+		margin-left: calc(var(--zone) * -1);
+		text-align: center;
+	}
+
+	.part--dash::before {
+		content: '—' / '';
+	}
+
+	.part--dot::before {
+		content: '·' / '';
+	}
+
+	/* The name, then the offer at its size and lighter: role and place, kept together until
+	   the offer alone is too wide for a line. Its zone holds a spaced em dash. */
+	.offer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem 0.5em;
 		font-size: 1.375rem;
+		font-weight: 500;
+	}
+
+	.name {
 		font-weight: 700;
 		letter-spacing: -0.01em;
 	}
 
-	.offer {
-		font-size: 1.125rem;
-		font-weight: 600;
-		line-height: 1.3;
+	.run--offer {
+		--zone: 1.45em;
+		min-width: 0;
 	}
 
-	/* On a narrow band the offer breaks after the dash, never inside the place. */
-	.place {
-		white-space: nowrap;
+	/* The facts, a step down, between spaced middle dots. */
+	.run--facts {
+		--zone: 0.75em;
+		font-size: 1.125rem;
+		font-weight: 500;
 	}
 
 	/* Two directions. On the panel they share tile, heading and row tracks, so rows start level. */
@@ -447,18 +509,18 @@
 	 * Compact sign, for portrait screens and phones held sideways: each tile stands beside
 	 * its legend, Reach me's before it and the Garage's on the side it points, as on a
 	 * directional sign, and the directions stack in portrait. It takes over where the panel
-	 * can't fit even with its budget spent: 28rem, written out in each tier's px, since
+	 * can't fit even with its budget spent: 29.5rem, written out in each tier's px, since
 	 * media queries don't read the tier rem. Its tiles don't give, and its rows keep a
 	 * 2.75rem pitch: 44px under a thumb.
 	 */
 	@media (orientation: portrait),
 		(max-height: 506px),
-		(min-width: 507px) and (max-width: 1199px) and (max-height: 560px),
-		(min-width: 1200px) and (max-width: 1536px) and (max-height: 672px),
-		(min-width: 1537px) and (max-width: 2048px) and (max-height: 784px),
-		(min-width: 2049px) and (max-height: 896px) {
+		(min-width: 507px) and (max-width: 1199px) and (max-height: 590px),
+		(min-width: 1200px) and (max-width: 1536px) and (max-height: 708px),
+		(min-width: 1537px) and (max-width: 2048px) and (max-height: 826px),
+		(min-width: 2049px) and (max-height: 944px) {
 		.sign {
-			--need: 29.5rem;
+			--need: 31.1rem;
 			--tile-give-a: 0rem;
 			--rows-give: 2.5rem;
 			--tile-give-b: 0rem;
@@ -524,6 +586,23 @@
 	@media (max-width: 506px), (max-height: 506px) {
 		.sign {
 			--edge: 1.25rem;
+		}
+	}
+
+	/* A phone held sideways has no height left for the facts once its rows are at 44px,
+	   so the band keeps only the offer there, on one line, set no larger than fits;
+	   turned upright, the phone shows the facts and lets the offer wrap. */
+	@media (orientation: landscape) and (max-height: 506px) {
+		.sign {
+			--need: 29.5rem;
+		}
+
+		.offer {
+			font-size: min(1.375rem, 100cqi * var(--fit-offer));
+		}
+
+		.run--facts {
+			display: none;
 		}
 	}
 

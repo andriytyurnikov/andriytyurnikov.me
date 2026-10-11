@@ -30,6 +30,7 @@ related_targets: []
 - Reach me rows are labelled by medium only (Email, Telegram, GitHub, LinkedIn, Twitter/X), each with a copy button before its arrow (user, 2026-10-11): Email copies the bare address, the others their URL.
 - Copy feedback (user, 2026-10-11): on success the row's label reads "Copied" for 1.6s, with the check in the cell; screen readers hear the status line. The hover tip sits to the left of the copy cell, inside the row (user, 2026-10-11).
 - Reach me's ↗ tile links to Email (user, 2026-10-11), a pointer-only twin of the Email row as the Garage tile is of its row.
+- Station band (user, 2026-10-11, from the critique): the offer moves beside the name at the name's size (it had been the smallest text on the page), with the stack beneath as facts, "Rails · Node.js · SvelteKit · PostgreSQL" (About's names). A phone held sideways leaves the facts out to keep fitting.
 - Links follow the Leaving Rule (user, 2026-10-10): rows that leave the site end in ↗, rows that stay in →.
 - Reach me's tile carries the external-link arrow ↗ (user, 2026-10-10), since every way to reach him leaves the site; My garage's tile keeps →.
 - The Garage is labelled "My garage" (user, 2026-10-10): it is a pile of unfinished work, not a portfolio. The legend "The work — Garage" becomes "My garage".
@@ -48,7 +49,7 @@ OWN-WORLD: A matte near-black enamel panel, edge to edge. White sign lettering i
 
 STORY: A founder reads "Andriy Tyurnikov · Full-stack product developer — Kyiv, Ukraine" in one glance and sees two equal ways forward. They write or follow a profile, or they open the Garage.
 
-FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (↗ on the left, → on the right), then a large heading (Reach me / My garage), then ruled full-width rows: Email, Telegram, GitHub, LinkedIn and Twitter/X on the left, each with a copy cell and ending in ↗, and on the right one row, "Work in progress", ending in →, level with Email. No foot strip. The rows are the primary actions, at equal weight.
+FIRST VIEWPORT: A slim station band: the name with the offer beside it at the same size, the stack as facts beneath, a rule under both. Below it, two equal columns at sign scale. Each column has a giant arrow tile (↗ on the left, → on the right), then a large heading (Reach me / My garage), then ruled full-width rows: Email, Telegram, GitHub, LinkedIn and Twitter/X on the left, each with a copy cell and ending in ↗, and on the right one row, "Work in progress", ending in →, level with Email. No foot strip. The rows are the primary actions, at equal weight.
 
 FORM: Wayfinding Sign (Kinneir & Calvert / Unimark transit wayfinding). Position 1 on the ordered grounded list, taken as Impeccable's pick card. Seed key aa7e4fb9.
 
