@@ -375,7 +375,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 
 ### Hierarchy
 - **Legend** (700, 4rem max, line-height 1, -0.02em, nowrap): the direction headings ("Reach me", "My garage"). The only display size.
-- **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which every label fits its room, the Garage row's beside its arrow and a reach row's beside its copy cell and arrow (the longest are "Work in progress" and "Telegram"). (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
+- **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which every label fits its room, the Garage row's beside its arrow and a reach row's beside its copy cell and arrow (the longest are "Research, in progress" and "Telegram"). (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
 - **Name** (700, 1.375rem, -0.01em): the station band's name.
 - **Offer** (500, 1.375rem): the band's role and place, at the name's size and lighter, on the name's line. Short of room it drops under the name, then splits at its dash, which is then dropped, never left hanging (user, 2026-10-11, from the critique: the offer had been the smallest text on the page).
 - **Facts** (500, 1.125rem): the stack under the offer, "Rails · Node.js · SvelteKit · PostgreSQL", the names About uses, between spaced middle dots.
@@ -455,7 +455,7 @@ The primary action. A ruled row: label on the left, line arrow on the right (→
 - **Shape:** square, full column width, rule above (and beneath the last row).
 - **Height:** `row` pitch less the rule, the same in both directions; gives down to `row-min` under the height budget; down to `row-compact` at most in the compact sign.
 - **Reach me:** five rows named by their medium only (Email, Telegram, GitHub, LinkedIn, Twitter/X), all ending in ↗; all but Email open in a new tab (`rel="me noopener"`). Each carries a Copy Cell just before its arrow, so the address itself is one copy away.
-- **My garage:** one row, "Work in progress" (→), to the Garage index. The Garage's contents are listed only at the Garage itself, never on the home page (user, 2026-10-11): a sign names the concourse, not its gates.
+- **My garage:** one row, "Research, in progress" (→), to the Garage index. The Garage's contents are listed only at the Garage itself, never on the home page (user, 2026-10-11): a sign names the concourse, not its gates.
 - **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out), whether its link or its copy cell is pointed at or focused. On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline. Hover inverts only where the device can hover (`@media (hover: hover)`); a touch screen inverts a row while it is pressed (`:active`), so a tapped row is never left inverted on returning from the page it opened.
 
 ### Copy Cell
