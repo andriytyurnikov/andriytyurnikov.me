@@ -5,10 +5,9 @@
 	import CopyCell from '#lib/sign/CopyCell.svelte';
 
 	// Letter heights follow the site's angular model: rem tracks visual angle across device
-	// tiers, and 1° ≈ 2.4rem (see breakpoints.root.rem.css). Headings are set at 4rem, as a
-	// sign standard fixes its legend height, and step down only when their words would
-	// overrun the column.
-	const HEADING_MAX_REM = 4;
+	// tiers, and 1° ≈ 2.4rem (see breakpoints.root.rem.css). Every size is a fixed rem value,
+	// never fluid: legends are set at 4rem, as a sign standard fixes its legend height, and
+	// step down by whole steps only where their words would overrun their room.
 
 	// The stack as facts, the names About uses (PRODUCT.md: the work sought is full-stack).
 	const STACK = ['Rails', 'Node.js', 'SvelteKit', 'PostgreSQL'];
@@ -61,20 +60,6 @@
 	// The Garage is one destination here, as a sign names a concourse, not its gates: what
 	// is inside is listed at the Garage itself.
 	const garage = [{ label: 'Research, in progress', href: resolve('garage') }];
-
-	// Set widths in em (Inter Tight), turned into "font-size per unit of room" factors so
-	// CSS can size each line to the width it has.
-	const fit = (/** @type {number} */ em) => (0.99 / em).toFixed(4);
-	const FIT = {
-		'--fit-reach': fit(4.361), // "Reach me", -0.02em
-		'--fit-work': fit(4.681), // "My garage", -0.02em
-		'--fit-garage-label': fit(9.715), // "Research, in progress", 650, -0.005em
-		'--fit-reach-label': fit(4.224), // "Telegram", 650, -0.005em
-		'--fit-offer': fit(27.838) // name, gap and offer on one line, the dash's zone included
-	};
-	const fitStyle = Object.entries(FIT)
-		.map(([name, value]) => `${name}: ${value}`)
-		.join('; ');
 
 	const EASE_IN = 'cubic-bezier(0.5, 0, 0.75, 0)';
 	const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'; // --ease-out
@@ -201,7 +186,7 @@
 	</ul>
 {/snippet}
 
-<div class="sign ui-sign h-card" style="--heading-max: {HEADING_MAX_REM}rem; {fitStyle}">
+<div class="sign ui-sign h-card">
 	<!-- Who, what and where in one line at the name's size, then the stack as facts. Short of
 	     room the offer drops under the name, then splits at its dash; a run's part that starts
 	     a line drops its separator. -->
@@ -227,13 +212,13 @@
 	<main class="directions">
 		<section class="direction direction--reach" aria-labelledby="reach-me" {@attach arrowPlays}>
 			{@render tile(reach[0].href, true)}
-			<h2 id="reach-me" class="heading heading--reach">Reach me</h2>
+			<h2 id="reach-me" class="heading"><span class="legend">Reach me</span></h2>
 			{@render rows(reach)}
 		</section>
 
 		<section class="direction direction--work" aria-labelledby="my-garage" {@attach arrowPlays}>
 			{@render tile(garage[0].href, false)}
-			<h2 id="my-garage" class="heading heading--work">My garage</h2>
+			<h2 id="my-garage" class="heading"><span class="legend">My garage</span></h2>
 			{@render rows(garage)}
 		</section>
 	</main>
@@ -251,7 +236,7 @@
 		--gutter: 2rem;
 		--row: 3.25rem;
 		--tile-gap: 1rem;
-		--step: 1.08;
+		--heading-max: 4rem;
 
 		/*
 		 * Height budget. At full spacing the panel stands 41rem. On a shorter screen the
@@ -299,7 +284,6 @@
 	.band {
 		display: grid;
 		row-gap: 0.75rem;
-		container-type: inline-size;
 		padding-bottom: 0.875rem;
 		border-bottom: var(--rule) solid var(--paint);
 	}
@@ -386,8 +370,6 @@
 		align-items: start;
 		min-width: 0;
 		--column: calc((100cqi - var(--gutter)) / 2);
-		--heading-room: var(--column);
-		--work-size: min(var(--heading-max), var(--heading-room) * var(--fit-work));
 	}
 
 	/* The tile clips its arrow, so a replayed arrow can leave through one edge and return
@@ -424,26 +406,49 @@
 		stroke-linejoin: miter;
 	}
 
-	/* The heading track keeps a 4rem legend's cap height, so rows hold their line whatever size the legends step to. */
+	/* The heading track keeps a 4rem legend's cap height, so rows hold their line whatever
+	   size the legends step to. Each heading is a container: its legend reads its room. */
 	.heading {
 		min-height: calc(var(--heading-max) * 0.7275);
 		margin-top: 1rem;
 		font-weight: 700;
 		letter-spacing: -0.02em;
 		white-space: nowrap;
+		container-type: inline-size;
 	}
 
-	/* Two legends on one panel differ by at most one size step. */
-	.heading--work {
-		font-size: var(--work-size);
+	/*
+	 * Legends never scale with the width: they take the largest of five fixed sizes whose
+	 * words fit the room, 4rem down to 2rem by half-rems. Both legends share it, so the
+	 * steps are set by the wider, "My garage" (4.681em at -0.02em): 4.681 × the size, with
+	 * a hair to spare. Container queries read the tier rem, as media queries can't.
+	 */
+	.legend {
+		font-size: 2rem;
 	}
 
-	.heading--reach {
-		font-size: min(
-			var(--heading-max),
-			var(--heading-room) * var(--fit-reach),
-			var(--work-size) * var(--step)
-		);
+	@container (min-width: 11.85rem) {
+		.legend {
+			font-size: 2.5rem;
+		}
+	}
+
+	@container (min-width: 14.2rem) {
+		.legend {
+			font-size: 3rem;
+		}
+	}
+
+	@container (min-width: 16.55rem) {
+		.legend {
+			font-size: 3.5rem;
+		}
+	}
+
+	@container (min-width: 18.9rem) {
+		.legend {
+			font-size: 4rem;
+		}
 	}
 
 	/* Destination rows */
@@ -455,6 +460,7 @@
 
 		margin-top: calc(1.71875rem - var(--give-space) / 4);
 		border-bottom: var(--rule) solid var(--paint);
+		container-type: inline-size;
 	}
 
 	/* Each stop is one panel: its link fills it, and a copy cell, where there is one, lies
@@ -471,17 +477,29 @@
 		justify-content: space-between;
 		gap: 1rem;
 		height: var(--row-height);
-		/* Row labels share one size, the largest at which every label fits its room: the
-		   Garage row's beside its arrow, a reach row's beside its copy cell and arrow. */
-		font-size: min(
-			1.5rem,
-			(var(--column) - 2.625rem) * var(--fit-garage-label),
-			(var(--column) - 2.625rem - var(--row-height) - var(--copy-gap)) * var(--fit-reach-label)
-		);
+		font-size: 1.5rem;
 		font-weight: 650;
 		letter-spacing: -0.005em;
 		text-decoration: none;
 		color: inherit;
+	}
+
+	/*
+	 * Row labels share one fixed size, stepping down only where a column is too narrow for
+	 * the longest, "Research, in progress" (9.715em), beside its arrow and the gap before it
+	 * (2.625rem): 1.5rem from a 17.45rem column, 1.25rem from 14.9rem, else 1.125rem. A
+	 * reach row's label beside its copy cell always has more room than that.
+	 */
+	@container (max-width: 17.45rem) {
+		.row {
+			font-size: 1.25rem;
+		}
+	}
+
+	@container (max-width: 14.9rem) {
+		.row {
+			font-size: 1.125rem;
+		}
 	}
 
 	.row-label {
@@ -541,7 +559,6 @@
 			align-items: center;
 			align-content: start;
 			--tile: clamp(3.5rem, var(--column) * 0.13, 5rem);
-			--heading-room: calc(var(--column) - var(--tile) - var(--tile-gap));
 		}
 
 		.direction--work {
@@ -590,15 +607,10 @@
 	}
 
 	/* A phone held sideways has no height left for the facts once its rows are at 44px,
-	   so the band keeps only the offer there, on one line, set no larger than fits;
-	   turned upright, the phone shows the facts and lets the offer wrap. */
+	   so the band keeps only the offer there; turned upright, the phone shows them. */
 	@media (orientation: landscape) and (max-height: 506px) {
 		.sign {
 			--need: 29.5rem;
-		}
-
-		.offer {
-			font-size: min(1.375rem, 100cqi * var(--fit-offer));
 		}
 
 		.run--facts {
