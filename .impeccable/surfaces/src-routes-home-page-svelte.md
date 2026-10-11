@@ -28,7 +28,7 @@ related_targets: []
 - Memorable moment: two giant arrow tiles, ↗ and →, over ruled destination rows.
 - Foot strip removed (user, 2026-10-10): GitHub and LinkedIn are promoted to Reach me rows; About, Friends and the cap-height note leave the home page (About and Friends stay reachable from the navbar on every other page).
 - Reach me rows are labelled by medium only (Email, Telegram, GitHub, LinkedIn, Twitter/X), each with a copy button before its arrow (user, 2026-10-11): Email copies the bare address, the others their URL.
-- Copy feedback (user, 2026-10-11): on success the row's label reads "Copied" for 1.6s, with the check in the cell; screen readers hear the status line. The hover tip sits to the left of the copy cell, inside the row (user, 2026-10-11).
+- Copy feedback (user, 2026-10-12): on success the copy cell's plate says "Copied" for 1.6s, with the check in the cell; on phones the plate covers the cell and the arrow, a check where the arrow was. The row's label is never replaced or covered (an earlier "Copied" label swap was rejected). Screen readers hear the status line. The hover tip sits to the left of the copy cell, inside the row (user, 2026-10-11).
 - Reach me's ↗ tile links to Email (user, 2026-10-11), a pointer-only twin of the Email row as the Garage tile is of its row.
 - The Garage row reads "Research, in progress" (user, 2026-10-11, from the critique): it names the kind of work and stays honest that it is unfinished; it was "Work in progress".
 - A refused copy shows the address over the row's label, selected, to copy by hand, until the visitor moves on (user, 2026-10-11, from the critique).

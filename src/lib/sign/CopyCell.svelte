@@ -7,14 +7,14 @@
 	 * copied. The host row is a grid whose link and cell share one area; the host sets the
 	 * cell's size (--copy-size) and its distance from the row's end (--copy-end), and inverts
 	 * the row while the cell is pointed at or focused. The cell then inverts back to enamel,
-	 * and a plate joined to its left says what it copies. After a copy the host binds
-	 * `copied` to show "Copied" in its row's label for as long as the check shows. Where the
-	 * browser refuses the clipboard, the address itself takes the label's place, selected,
-	 * to be copied by hand, until the visitor moves on.
+	 * and a plate joined to its left says what it copies. After a copy the plate says
+	 * "Copied" for as long as the check shows, on every screen (on a phone it takes the row's
+	 * end instead, the cell and the arrow); the row's label is never touched. Where the browser refuses the clipboard, the address itself takes the label's
+	 * place, selected, to be copied by hand, until the visitor moves on.
 	 */
 
-	/** @type {{ text: string, what: string, copied?: boolean }} */
-	let { text, what, copied = $bindable() } = $props();
+	/** @type {{ text: string, what: string }} */
+	let { text, what } = $props();
 
 	// Copy and copied, drawn in the row arrows' 24 box.
 	const COPY_GLYPH = 'M8.5 8.5H20.5V20.5H8.5Z M15.5 3.5H3.5V15.5';
@@ -24,6 +24,7 @@
 	// address: "Copy link", "Copy address".
 	const tip = $derived(`Copy ${what.split(' ').at(-1)}`);
 
+	let copied = $state(false);
 	let status = $state('');
 	let refused = $state(false);
 	/** @type {HTMLButtonElement | undefined} */
@@ -76,11 +77,21 @@
 	onDestroy(() => clearTimeout(timer));
 </script>
 
-<button class="copy" type="button" aria-label="Copy the {what}" onclick={copy} bind:this={button}>
+<button
+	class={['copy', copied && 'copy--copied']}
+	type="button"
+	aria-label="Copy the {what}"
+	onclick={copy}
+	bind:this={button}
+>
 	<svg viewBox="0 0 24 24" aria-hidden="true">
 		<path d={copied ? COPIED_GLYPH : COPY_GLYPH} />
 	</svg>
-	{#if !copied && !refused}<span class="tip" aria-hidden="true">{tip}</span>{/if}
+	{#if !refused}<span class="tip" aria-hidden="true"
+			>{copied ? 'Copied' : tip}{#if copied}<svg class="tip-check" viewBox="0 0 24 24"
+					><path d={COPIED_GLYPH} /></svg
+				>{/if}</span
+		>{/if}
 </button>
 {#if refused}
 	<input
@@ -141,7 +152,9 @@
 	/* The tip: an enamel plate as tall as the cell, joined to its left inside the inverted
 	   row, so the cell reads as one enamel band with its action named. It shows while the
 	   cell is pointed at (where the device can hover) or focused from the keyboard. After a
-	   copy it steps aside: the row's label says "Copied". */
+	   copy it says "Copied" for 1.6s wherever the visitor is, touch too, and the cell turns
+	   enamel with it, so plate and cell read as one band. It fades in, and goes at once, so
+	   "Copied" never fades out as "Copy link". */
 	.tip {
 		position: absolute;
 		inset-block: 0;
@@ -158,18 +171,32 @@
 		white-space: nowrap;
 		pointer-events: none;
 		opacity: 0;
-		transition: opacity 0.12s ease-out;
 	}
 
 	.copy:focus-visible .tip {
 		opacity: 1;
+		transition: opacity 0.12s ease-out;
 	}
 
 	@media (hover: hover) {
 		.copy:hover .tip {
 			opacity: 1;
-			transition-delay: 0.15s;
+			transition: opacity 0.12s ease-out 0.15s;
 		}
+	}
+
+	.copy--copied {
+		background: var(--enamel);
+		color: var(--paint);
+	}
+
+	.copy.copy--copied .tip {
+		opacity: 1;
+		transition: none;
+	}
+
+	.tip-check {
+		display: none;
 	}
 
 	/* A refused copy: the address on an enamel plate over the row's label, from the row's
@@ -188,10 +215,27 @@
 		outline: none;
 	}
 
-	/* A phone-wide row has no room for it beside a label (and a phone doesn't hover). */
+	/* A phone-wide row has no room for a plate beside every label (and a phone doesn't
+	   hover). There "Copied" takes the row's end instead: the plate covers the cell and the
+	   arrow, the word over the cell, a check where the arrow was. The label stays clear. */
 	@media (max-width: 506px) {
-		.tip {
+		.copy:not(.copy--copied) .tip {
 			display: none;
+		}
+
+		.copy--copied .tip {
+			right: calc(var(--copy-end) * -1);
+			left: 0;
+			justify-content: space-between;
+			padding-inline: 0.5rem 0.0625rem;
+		}
+
+		.copy--copied > svg {
+			visibility: hidden;
+		}
+
+		.tip-check {
+			display: block;
 		}
 	}
 </style>

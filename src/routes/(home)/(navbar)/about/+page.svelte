@@ -40,11 +40,6 @@
 		},
 		{ label: 'My garage', href: resolve('garage') }
 	];
-
-	/** Exits whose address was just copied: their label reads "Copied" while the check shows;
-	 * screen readers still hear the exit's name, and the copy from the cell's status line.
-	 * @type {Record<string, boolean>} */
-	let copied = $state({});
 </script>
 
 <div class="about ui-sign">
@@ -70,17 +65,13 @@
 						<span class="exit-tile" aria-hidden="true"
 							><span class="exit-figure">{index + 1}</span></span
 						>
-						<span class="exit-label"
-							>{#if copied[exit.href]}<span aria-hidden="true">Copied</span><span class="sr-only"
-									>{exit.label}</span
-								>{:else}{exit.label}{/if}</span
-						>
+						<span class="exit-label">{exit.label}</span>
 						{#if opensTab(exit.href)}<span class="sr-only">(opens in a new tab)</span>{/if}
 						<svg class="exit-arrow" viewBox="0 0 24 24" aria-hidden="true"
 							><path d={rowArrow(exit.href)} /></svg
 						>
 					</a>
-					{#if exit.copy}<CopyCell {...exit.copy} bind:copied={copied[exit.href]} />{/if}
+					{#if exit.copy}<CopyCell {...exit.copy} />{/if}
 				</li>
 			{/each}
 		</ol>

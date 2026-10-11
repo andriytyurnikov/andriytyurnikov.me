@@ -53,10 +53,6 @@
 		}
 	];
 
-	/** Rows whose address was just copied: their label reads "Copied" while the check shows.
-	 * @type {Record<string, boolean>} */
-	let copied = $state({});
-
 	// The Garage is one destination here, as a sign names a concourse, not its gates: what
 	// is inside is listed at the Garage itself.
 	const garage = [{ label: 'Research, in progress', href: resolve('garage') }];
@@ -158,13 +154,6 @@
 	{#if opensTab(href)}<span class="sr-only">(opens in a new tab)</span>{/if}
 {/snippet}
 
-<!-- Just after a copy a row reads "Copied"; the link keeps its name for screen readers, which
-     hear the copy from the cell's status line. -->
-{#snippet label(/** @type {string} */ name, /** @type {boolean | undefined} */ done)}
-	{#if done}<span aria-hidden="true">Copied</span><span class="sr-only">{name}</span
-		>{:else}{name}{/if}
-{/snippet}
-
 {#snippet rows(items)}
 	<ul class="rows">
 		{#each items as item (item.href)}
@@ -174,13 +163,13 @@
 					href={item.href}
 					{...linkAttrs(item.href, item.rel)}
 				>
-					<span class="row-label">{@render label(item.label, copied[item.href])}</span>
+					<span class="row-label">{item.label}</span>
 					{@render newTab(item.href)}
 					<svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true">
 						<path d={rowArrow(item.href)} />
 					</svg>
 				</a>
-				{#if item.copy}<CopyCell {...item.copy} bind:copied={copied[item.href]} />{/if}
+				{#if item.copy}<CopyCell {...item.copy} />{/if}
 			</li>
 		{/each}
 	</ul>
