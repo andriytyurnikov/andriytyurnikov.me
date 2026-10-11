@@ -31,6 +31,7 @@ related_targets: []
 - Copy feedback (user, 2026-10-11): on success the row's label reads "Copied" for 1.6s, with the check in the cell; screen readers hear the status line. The hover tip sits to the left of the copy cell, inside the row (user, 2026-10-11).
 - Reach me's ↗ tile links to Email (user, 2026-10-11), a pointer-only twin of the Email row as the Garage tile is of its row.
 - The Garage row reads "Research, in progress" (user, 2026-10-11, from the critique): it names the kind of work and stays honest that it is unfinished; it was "Work in progress".
+- A refused copy shows the address over the row's label, selected, to copy by hand, until the visitor moves on (user, 2026-10-11, from the critique).
 - Station band (user, 2026-10-11, from the critique): the offer moves beside the name at the name's size (it had been the smallest text on the page), with the stack beneath as facts, "Rails · Node.js · SvelteKit · PostgreSQL" (About's names). A phone held sideways leaves the facts out to keep fitting.
 - Links follow the Leaving Rule (user, 2026-10-10): rows that leave the site end in ↗, rows that stay in →.
 - Reach me's tile carries the external-link arrow ↗ (user, 2026-10-10), since every way to reach him leaves the site; My garage's tile keeps →.

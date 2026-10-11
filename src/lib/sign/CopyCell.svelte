@@ -8,7 +8,9 @@
 	 * cell's size (--copy-size) and its distance from the row's end (--copy-end), and inverts
 	 * the row while the cell is pointed at or focused. The cell then inverts back to enamel,
 	 * and a plate joined to its left says what it copies. After a copy the host binds
-	 * `copied` to show "Copied" in its row's label for as long as the check shows.
+	 * `copied` to show "Copied" in its row's label for as long as the check shows. Where the
+	 * browser refuses the clipboard, the address itself takes the label's place, selected,
+	 * to be copied by hand, until the visitor moves on.
 	 */
 
 	/** @type {{ text: string, what: string, copied?: boolean }} */
@@ -23,34 +25,75 @@
 	const tip = $derived(`Copy ${what.split(' ').at(-1)}`);
 
 	let status = $state('');
+	let refused = $state(false);
+	/** @type {HTMLButtonElement | undefined} */
+	let button;
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	let timer;
 
 	async function copy() {
+		clearTimeout(timer);
 		try {
 			await navigator.clipboard.writeText(text);
+			refused = false;
 			copied = true;
 			status = `Copied the ${what}`;
+			timer = setTimeout(() => {
+				copied = false;
+				status = '';
+			}, 1600);
 		} catch {
 			copied = false;
-			status = `Couldn't copy the ${what}`;
+			refused = true;
+			status = `Couldn't copy the ${what}. It's selected in its row, to copy by hand.`;
 		}
-		clearTimeout(timer);
-		timer = setTimeout(() => {
-			copied = false;
-			status = '';
-		}, 1600);
+	}
+
+	/** The address arrives focused and selected, its start in view. @param {HTMLInputElement} input */
+	function selectOnArrival(input) {
+		input.focus();
+		selectAll(input);
+	}
+
+	/** @param {HTMLInputElement} input */
+	function selectAll(input) {
+		input.setSelectionRange(0, input.value.length, 'backward');
+		input.scrollLeft = 0;
+	}
+
+	/** Escape puts the address away and returns to the cell. @param {KeyboardEvent} event */
+	function escape(event) {
+		if (event.key !== 'Escape') return;
+		dismiss();
+		button?.focus();
+	}
+
+	function dismiss() {
+		refused = false;
+		status = '';
 	}
 
 	onDestroy(() => clearTimeout(timer));
 </script>
 
-<button class="copy" type="button" aria-label="Copy the {what}" onclick={copy}>
+<button class="copy" type="button" aria-label="Copy the {what}" onclick={copy} bind:this={button}>
 	<svg viewBox="0 0 24 24" aria-hidden="true">
 		<path d={copied ? COPIED_GLYPH : COPY_GLYPH} />
 	</svg>
-	{#if !copied}<span class="tip" aria-hidden="true">{tip}</span>{/if}
+	{#if !copied && !refused}<span class="tip" aria-hidden="true">{tip}</span>{/if}
 </button>
+{#if refused}
+	<input
+		class="address"
+		{@attach selectOnArrival}
+		value={text}
+		readonly
+		aria-label="The {what}"
+		onfocus={(event) => selectAll(event.currentTarget)}
+		onblur={dismiss}
+		onkeydown={escape}
+	/>
+{/if}
 <span class="sr-only" role="status">{status}</span>
 
 <style>
@@ -127,6 +170,22 @@
 			opacity: 1;
 			transition-delay: 0.15s;
 		}
+	}
+
+	/* A refused copy: the address on an enamel plate over the row's label, from the row's
+	   start to the cell, selected and ready to copy by hand. A long address scrolls inside. */
+	.address {
+		grid-area: 1 / 1;
+		z-index: 1;
+		min-width: 0;
+		margin-right: calc(var(--copy-size) + var(--copy-end));
+		padding-inline: 0.75rem;
+		border: 0;
+		background: var(--enamel);
+		color: var(--paint);
+		font-size: 1rem;
+		font-weight: 600;
+		outline: none;
 	}
 
 	/* A phone-wide row has no room for it beside a label (and a phone doesn't hover). */
