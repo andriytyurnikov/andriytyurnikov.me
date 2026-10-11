@@ -53,7 +53,7 @@
 
 	// The Garage is one destination here, as a sign names a concourse, not its gates: what
 	// is inside is listed at the Garage itself.
-	const garage = [{ label: 'Unfinished research', href: resolve('garage') }];
+	const garage = [{ label: 'Work in progress', href: resolve('garage') }];
 
 	// Set widths in em (Inter Tight), turned into "font-size per unit of room" factors so
 	// CSS can size each line to the width it has.
@@ -61,7 +61,7 @@
 	const FIT = {
 		'--fit-reach': fit(4.361), // "Reach me", -0.02em
 		'--fit-work': fit(4.681), // "My garage", -0.02em
-		'--fit-garage-label': fit(9.04), // "Unfinished research", 650, -0.005em
+		'--fit-garage-label': fit(7.612), // "Work in progress", 650, -0.005em
 		'--fit-reach-label': fit(4.224) // "Telegram", 650, -0.005em
 	};
 	const fitStyle = Object.entries(FIT)
