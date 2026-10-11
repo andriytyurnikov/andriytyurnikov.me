@@ -28,7 +28,7 @@ related_targets: []
 - Memorable moment: two giant arrow tiles, ↗ and →, over ruled destination rows.
 - Foot strip removed (user, 2026-10-10): GitHub and LinkedIn are promoted to Reach me rows; About, Friends and the cap-height note leave the home page (About and Friends stay reachable from the navbar on every other page).
 - Reach me rows are labelled by medium only (Email, Telegram, GitHub, LinkedIn, Twitter/X), each with a copy button before its arrow (user, 2026-10-11): Email copies the bare address, the others their URL.
-- Copy feedback (user, 2026-10-11): on success the row's label reads "Copied" for 1.6s, with the check in the cell and the tip; screen readers hear the status line.
+- Copy feedback (user, 2026-10-11): on success the row's label reads "Copied" for 1.6s, with the check in the cell; screen readers hear the status line. The hover tip sits to the left of the copy cell, inside the row (user, 2026-10-11).
 - Links follow the Leaving Rule (user, 2026-10-10): rows that leave the site end in ↗, rows that stay in →.
 - Reach me's tile carries the external-link arrow ↗ (user, 2026-10-10), since every way to reach him leaves the site; My garage's tile keeps →.
 - The Garage is labelled "My garage" (user, 2026-10-10): it is a pile of unfinished work, not a portfolio. The legend "The work — Garage" becomes "My garage".

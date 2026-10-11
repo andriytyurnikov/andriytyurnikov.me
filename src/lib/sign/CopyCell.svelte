@@ -7,8 +7,8 @@
 	 * copied. The host row is a grid whose link and cell share one area; the host sets the
 	 * cell's size (--copy-size) and its distance from the row's end (--copy-end), and inverts
 	 * the row while the cell is pointed at or focused. The cell then inverts back to enamel,
-	 * and a small plate above it says what it copies. After a copy the host binds `copied`
-	 * to show "Copied" in its row's label for as long as the check shows.
+	 * and a plate joined to its left says what it copies. After a copy the host binds
+	 * `copied` to show "Copied" in its row's label for as long as the check shows.
 	 */
 
 	/** @type {{ text: string, what: string, copied?: boolean }} */
@@ -17,6 +17,10 @@
 	// Copy and copied, drawn in the row arrows' 24 box.
 	const COPY_GLYPH = 'M8.5 8.5H20.5V20.5H8.5Z M15.5 3.5H3.5V15.5';
 	const COPIED_GLYPH = 'M3.5 12.5L9.5 18.5L20.5 6.5';
+
+	// The tip sits in the row beside the medium's name, so it names only the kind of
+	// address: "Copy link", "Copy address".
+	const tip = $derived(`Copy ${what.split(' ').at(-1)}`);
 
 	let status = $state('');
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -45,7 +49,7 @@
 	<svg viewBox="0 0 24 24" aria-hidden="true">
 		<path d={copied ? COPIED_GLYPH : COPY_GLYPH} />
 	</svg>
-	<span class="tip" aria-hidden="true">{copied ? 'Copied' : `Copy ${what}`}</span>
+	{#if !copied}<span class="tip" aria-hidden="true">{tip}</span>{/if}
 </button>
 <span class="sr-only" role="status">{status}</span>
 
@@ -91,17 +95,18 @@
 		}
 	}
 
-	/* The tip: an enamel plate ruled in paint, standing just above the cell's row with its
-	   right edge on the cell's, so it never runs past the row. It shows while the cell is
-	   pointed at (where the device can hover) or focused from the keyboard, and reads
-	   "Copied" after a copy, as the row's label does. */
+	/* The tip: an enamel plate as tall as the cell, joined to its left inside the inverted
+	   row, so the cell reads as one enamel band with its action named. It shows while the
+	   cell is pointed at (where the device can hover) or focused from the keyboard. After a
+	   copy it steps aside: the row's label says "Copied". */
 	.tip {
 		position: absolute;
-		right: 0;
-		bottom: calc(100% + var(--rule) + 0.375rem);
+		inset-block: 0;
+		right: 100%;
 		z-index: 1;
-		padding: 0.5rem 0.625rem;
-		border: var(--rule) solid var(--paint);
+		display: flex;
+		align-items: center;
+		padding-inline: 0.75rem 0.25rem;
 		background: var(--enamel);
 		color: var(--paint);
 		font-size: 1rem;
@@ -121,6 +126,13 @@
 		.copy:hover .tip {
 			opacity: 1;
 			transition-delay: 0.15s;
+		}
+	}
+
+	/* A phone-wide row has no room for it beside a label (and a phone doesn't hover). */
+	@media (max-width: 506px) {
+		.tip {
+			display: none;
 		}
 	}
 </style>
