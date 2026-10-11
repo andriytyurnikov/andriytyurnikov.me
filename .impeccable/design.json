@@ -41,7 +41,7 @@
     "typographyMeta": {
       "legend": {
         "displayName": "Legend",
-        "purpose": "Direction headings at sign scale. 4rem max, nowrap; the two legends on one panel differ by at most one step (x1.08); each steps down only when its words would overrun the column, from measured em widths."
+        "purpose": "Direction headings at sign scale. 4rem max, nowrap; the two legends on one panel share one size, stepping by half-rems (4 to 2rem) only when the wider would overrun its room (container queries, measured em widths). Never fluid."
       },
       "destination": {
         "displayName": "Destination",
@@ -61,11 +61,11 @@
       },
       "featured": {
         "displayName": "Featured",
-        "purpose": "The Garage's single featured departure. min(5rem, room x fit), nowrap; the first exception to the Legend Height Rule."
+        "purpose": "The Garage's single featured departure. Fixed steps from 5rem to 1.25rem, the largest that fits beside the tile; nowrap; the first exception to the Legend Height Rule."
       },
       "pillars": {
         "displayName": "Pillars",
-        "purpose": "Line under the featured departure. max(1rem, min(1.5rem, room x fit)), balance; wraps rather than shrinks below 1rem."
+        "purpose": "Line under the featured departure. 1.5, 1.25 or 1.125rem, the largest whose line fits; wraps at 1rem (balanced) below that."
       },
       "row-title": {
         "displayName": "Row Title",
@@ -97,15 +97,15 @@
       },
       "legend-connections": {
         "displayName": "Connections Legend",
-        "purpose": "\"Friends in Craft\" beside its up-right tile. min(5.5rem, room x fit), nowrap; comp-measured; the second exception to the Legend Height Rule."
+        "purpose": "\"Friends in Craft\" beside its up-right tile. Fixed steps from 5.5rem to 1.75rem, the largest that fits; nowrap; comp-measured; the second exception to the Legend Height Rule."
       },
       "legend-exit": {
         "displayName": "Exit Legend",
-        "purpose": "About's opening line. max(2.25rem, min(4rem, 100cqi x fit)), balance; fills the board (~3.72rem at 1536px) and wraps on phones rather than shrink below 2.25rem."
+        "purpose": "About's opening line. 4, 3.5, 3, 2.5 or 2.25rem, the largest whose line fits the board; balance; wraps on phones rather than go below 2.25rem."
       },
       "interests": {
         "displayName": "Interests",
-        "purpose": "Line under the exit legend. max(1.25rem, min(2rem, 100cqi x fit)), balance."
+        "purpose": "Line under the exit legend. 2, 1.75, 1.5 or 1.25rem, the largest that fits; balance; wraps at 1.25rem."
       },
       "badge": {
         "displayName": "Badge",
@@ -117,7 +117,7 @@
       },
       "connection-name": {
         "displayName": "Connection Name",
-        "purpose": "People on the Friends board (Destination size and weight). Crowded rows condense to share one line, never below 1.125rem."
+        "purpose": "People on the Friends board (Destination size and weight). Crowded rows condense by whole eighths to share one line, never below 1.125rem."
       },
       "connection-name-phone": {
         "displayName": "Connection Name (phone)",
@@ -133,7 +133,7 @@
       },
       "exit-label": {
         "displayName": "Exit Label",
-        "purpose": "Exit rows. min(1.625rem, room x fit), one size for all: the largest at which each label fits its room (\"My garage\"; \"Telegram\" beside its copy cell)."
+        "purpose": "Exit rows. 1.625rem, one size for all, stepping by eighths only on a board too narrow for \"Telegram\" beside its copy cell (below about 19rem)."
       },
       "exit-numeral": {
         "displayName": "Exit Numeral",
@@ -308,7 +308,7 @@
           "to": "5rem"
         }
       ],
-      "belowFloor": "compact sign: tile beside its legend on the side it points; directions stack in portrait, spare height below them; compact tiles clamp(3.5rem, 13% of column, 5rem) and do not give; needs 31.1rem; rows give from 3.25rem only down to 2.75rem (44px), so a phone held sideways fits: there the band drops the facts line and fits the offer to one line, the sign needs 29.5rem, and 844x390 fits with 47px rows, 667x375 with 44px",
+      "belowFloor": "compact sign: tile beside its legend on the side it points; directions stack in portrait, spare height below them; compact tiles clamp(3.5rem, 13% of column, 5rem) and do not give; needs 31.1rem; rows give from 3.25rem only down to 2.75rem (44px), so a phone held sideways fits: there the band drops the facts line, the sign needs 29.5rem, and 844x390 fits with 47px rows, 667x375 with 44px",
       "portrait": "never gives way; scrolls (a few px on a phone, by design)",
       "fits": "every landscape size from 1280x720 to 1920x1080 without scrolling"
     },
@@ -575,8 +575,12 @@
         "section": "colors"
       },
       {
+        "name": "The No Fluid Type Rule",
+        "body": "No type size follows the width or the height (user, 2026-10-11): no vw or container-unit sizes, no min(max, room x fit) fit factors, no clamp() with a width term. Every size is a fixed rem value; where words would overrun, it steps to the next fixed value at a container query on the text's own room, written in rem (container queries resolve rem against the tier root). Thresholds are the measured em width of the set text x the size, with a hair to spare."
+      },
+      {
         "name": "The Legend Height Rule",
-        "body": "Legends are 4rem at most, and the two legends on one panel differ by at most one size step (×1.08). A legend steps down only when its words would overrun its column, computed from measured em widths of the set text in Inter Tight (fit factor = 0.99 / measured em width). The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. **Exception: the featured departure.** A board's single featured departure, standing alone beside its tile with no second legend to match, reaches 5rem, fitted by the same measured-em method. **Exception: the connections legend.** \"Friends in Craft\", likewise alone beside its tile, reaches 5.5rem (measured from the approved comp), fitted by the same method. A lone legend without a tile (About's exit legend) stays at 4rem at most, fills its board, and wraps, balanced, rather than stepping below 2.25rem.",
+        "body": "Legends are 4rem at most, and the two legends on one panel always share one size, stepping by half-rems (4, 3.5, 3, 2.5, 2rem) only when the wider of them would overrun its room. The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. Exception: the featured departure, alone beside its tile, reaches 5rem; the connections legend \"Friends in Craft\" reaches 5.5rem; both step by the same method. A lone legend without a tile (About's exit legend) stays at 4rem at most, takes the largest step that fits its board, and wraps, balanced, rather than stepping below 2.25rem.",
         "section": "typography"
       },
       {
@@ -612,7 +616,7 @@
     ],
     "dos": [
       "**Do** set every size in rem and reason about it in degrees (1° ≈ 2.4rem).",
-      "**Do** keep legends at 4rem or less, with the two legends on one panel within one step (×1.08) of each other, stepping down only when the words would overrun the column; only a board's single featured departure (5rem) and the Friends connections legend (5.5rem) go above.",
+      "**Do** keep legends at 4rem or less, with the two legends on one panel at one shared size, stepping down by half-rems only when the words would overrun the column; only a board's single featured departure (5rem) and the Friends connections legend (5.5rem) go above.",
       "**Do** present destinations as ruled rows ending in a drawn line arrow, with rules at 0.125rem.",
       "**Do** invert to the paint panel, flush with the rules, for hover and focus; step the label and arrow 0.375rem inside.",
       "**Do** give back height in the recorded budget order and switch to the compact sign below 29.5rem; never let compact rows go below a 2.75rem (44px) pitch on phones, even if landscape must scroll.",
@@ -631,7 +635,8 @@
       "**Don't** type arrows as text glyphs or use an icon font; draw them in SVG.",
       "**Don't** shrink lettering to make a short landscape screen fit; spend the height budget, then go compact.",
       "**Don't** invert the arrow tile on hover; its arrow leans, the tile stays white.",
-      "**Don't** use any real transit authority's identity, marks or licensed typeface, or brand marks of any kind."
+      "**Don't** use any real transit authority's identity, marks or licensed typeface, or brand marks of any kind.",
+      "**Don't** size type fluidly: no width- or height-tracking font sizes, no fit factors, no vw/cqi/clamp() type. Fixed rem sizes, stepped at container breakpoints (the No Fluid Type Rule)."
     ]
   }
 }
