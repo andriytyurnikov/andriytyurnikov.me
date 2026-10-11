@@ -51,13 +51,9 @@
 		}
 	];
 
-	const work = [
-		{ label: 'Field of View Map', href: resolve('garage/fov-map') },
-		{ label: 'Ergonomic Typography', href: resolve('garage/ergonomic-typography') },
-		{ label: 'NoMoreTopHamburger', href: resolve('garage/no-more-top-hamburger') },
-		{ label: 'Mobile-first Layouts', href: resolve('garage/mobile-first-layouts') },
-		{ label: 'Glowing Ice', href: resolve('garage/glowing-ice') }
-	];
+	// The Garage is one destination here, as a sign names a concourse, not its gates: what
+	// is inside is listed at the Garage itself.
+	const garage = [{ label: 'Unfinished research', href: resolve('garage') }];
 
 	// Set widths in em (Inter Tight), turned into "font-size per unit of room" factors so
 	// CSS can size each line to the width it has.
@@ -65,7 +61,7 @@
 	const FIT = {
 		'--fit-reach': fit(4.361), // "Reach me", -0.02em
 		'--fit-work': fit(4.681), // "My garage", -0.02em
-		'--fit-work-label': fit(10.479), // "Ergonomic Typography", 650, -0.005em
+		'--fit-garage-label': fit(9.04), // "Unfinished research", 650, -0.005em
 		'--fit-reach-label': fit(4.224) // "Telegram", 650, -0.005em
 	};
 	const fitStyle = Object.entries(FIT)
@@ -149,7 +145,7 @@
 	/>
 </svelte:head>
 
-<!-- The tile arrows: Reach me leaves the site (↗), the work stays on it (→). -->
+<!-- The tile arrows: Reach me leaves the site (↗), My garage stays on it (→). -->
 {#snippet signArrow(/** @type {boolean} */ out)}
 	<svg class={['sign-arrow', out && 'sign-arrow--out']} viewBox="0 0 100 100" aria-hidden="true">
 		<path d={out ? OUT_ARROW : SIGN_ARROW} />
@@ -201,11 +197,13 @@
 		</section>
 
 		<section class="direction direction--work" aria-labelledby="my-garage" {@attach arrowPlays}>
-			<a class="tile" href={resolve('garage')} aria-label="Open my garage"
+			<!-- The row below is the Garage's named link; the tile is a larger target for the
+			     same place, so it is skipped by the keyboard and screen readers. -->
+			<a class="tile" href={resolve('garage')} tabindex="-1" aria-hidden="true"
 				>{@render signArrow(false)}</a
 			>
 			<h2 id="my-garage" class="heading heading--work">My garage</h2>
-			{@render rows(work)}
+			{@render rows(garage)}
 		</section>
 	</main>
 </div>
@@ -396,11 +394,11 @@
 		justify-content: space-between;
 		gap: 1rem;
 		height: var(--row-height);
-		/* Row labels share one size, the largest at which every label fits its room: a work
-		   row's beside its arrow, a reach row's beside its copy cell and arrow. */
+		/* Row labels share one size, the largest at which every label fits its room: the
+		   Garage row's beside its arrow, a reach row's beside its copy cell and arrow. */
 		font-size: min(
 			1.5rem,
-			(var(--column) - 2.625rem) * var(--fit-work-label),
+			(var(--column) - 2.625rem) * var(--fit-garage-label),
 			(var(--column) - 2.625rem - var(--row-height) - var(--copy-gap)) * var(--fit-reach-label)
 		);
 		font-weight: 650;
@@ -518,7 +516,7 @@
 	 * Hover and focus invert to a white panel, flush with the rules: the sign's one
 	 * interactive state. The whole stop inverts when its link or its copy cell is pointed
 	 * at or focused; the copy cell itself then inverts back, an enamel square in the white
-	 * panel. At rest the label and arrow sit on the rule's edges; on the white panel they
+	 * panel. Pointing at the Garage's tile inverts its row, the place the tile also leads. At rest the label and arrow sit on the rule's edges; on the white panel they
 	 * step inside it (--inset). Pointing at a destination also replays its direction's
 	 * arrow (arrowPlays, in the script). Touch screens invert only while pressed, so a
 	 * tapped row isn't left inverted (a sticky hover) on returning from the page it opened.
@@ -530,7 +528,8 @@
 	}
 
 	/* The copy cell is its own component, so its states are matched globally here. */
-	.rows li:has(:global(:focus-visible), :global(:active)) {
+	.rows li:has(:global(:focus-visible), :global(:active)),
+	a.tile:active ~ .rows li {
 		--inset: 0.375rem;
 		background: var(--paint);
 		color: var(--enamel);
@@ -541,16 +540,12 @@
 	}
 
 	@media (hover: hover) {
-		.rows li:hover {
+		.rows li:hover,
+		a.tile:hover ~ .rows li {
 			--inset: 0.375rem;
 			background: var(--paint);
 			color: var(--enamel);
 		}
-	}
-
-	a.tile:focus-visible {
-		outline: var(--rule) solid var(--paint);
-		outline-offset: 0.375rem;
 	}
 
 	/* Movement only for those who haven't asked for less; the inversions above stay. */

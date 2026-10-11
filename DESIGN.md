@@ -369,7 +369,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 
 ### Hierarchy
 - **Legend** (700, 4rem max, line-height 1, -0.02em, nowrap): the direction headings ("Reach me", "My garage"). The only display size.
-- **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which every label fits its room, a work row's beside its arrow and a reach row's beside its copy cell and arrow (the longest are "Ergonomic Typography" and "Telegram"). (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
+- **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one size: the largest at which every label fits its room, the Garage row's beside its arrow and a reach row's beside its copy cell and arrow (the longest are "Unfinished research" and "Telegram"). (Connection names on Friends take this size and weight but may condense in a crowded row; see Name Cell.)
 - **Name** (700, 1.375rem, -0.01em): the station band's name.
 - **Offer** (600, 1.125rem, line-height 1.3): the band's role and place; it may wrap after the dash, never inside the place name.
 - **Featured** (700, 5rem max, line-height 1, -0.02em, nowrap): the Garage's featured departure ("The Ergonomic Web"), `min(5rem, room × fit)` where room is the board width less the tile and its gap. The one size above the legend; see the Legend Height Rule.
@@ -398,7 +398,7 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Panel.** A full-viewport grid in two bands: station band, directions (`auto 1fr`, min-height 100dvh), with 1.875rem of bottom padding beneath the last rule. The panel runs edge to edge with a side margin of `edge` (1.25rem on phone-sized screens), honouring safe-area insets. Past 80rem (`measure`) of width the lettering stays together in the middle while the enamel continues to the edges.
 
-**Directions.** On the panel, two equal columns separated by `gutter`, sharing tile, legend and row tracks through subgrid so both sides' rows start level. Each column: tile, then legend 1rem below, then rows. Both directions share the `row` pitch, so Reach me's five rows sit level with the five work rows.
+**Directions.** On the panel, two equal columns separated by `gutter`, sharing tile, legend and row tracks through subgrid so both sides' rows start level. Each column: tile, then legend 1rem below, then rows. Both directions share the `row` pitch, so the Garage's one row sits level with Reach me's first, and the Garage column stops beneath it.
 
 **Height budget.** At full spacing the panel stands 39.4rem (`panel`). On a shorter landscape screen it gives way in a fixed order, each stage starting where the previous one ends: (1) the panel's bottom padding (1.875rem, giving up to 1.5625rem); (2) the tiles, from 9.25rem down to 6.5rem; (3) the spacing between bands (up to 2rem); (4) row pitch, down to 2.5rem (`row-min`); (5) the tiles again, down to 5rem (`tile-min`). With the budget spent the panel stands about 28rem. Every landscape size from 1280×720 to 1920×1080 fits without scrolling.
 
@@ -448,6 +448,7 @@ The primary action. A ruled row: label on the left, line arrow on the right (→
 - **Shape:** square, full column width, rule above (and beneath the last row).
 - **Height:** `row` pitch less the rule, the same in both directions; gives down to `row-min` under the height budget; down to `row-compact` at most in the compact sign.
 - **Reach me:** five rows named by their medium only (Email, Telegram, GitHub, LinkedIn, Twitter/X), all ending in ↗; all but Email open in a new tab (`rel="me noopener"`). Each carries a Copy Cell just before its arrow, so the address itself is one copy away.
+- **My garage:** one row, "Unfinished research" (→), to the Garage index. The Garage's contents are listed only at the Garage itself, never on the home page (user, 2026-10-11): a sign names the concourse, not its gates.
 - **Hover / Focus:** the row inverts to a paint panel flush with the rules, enamel type (0.12s ease-out), whether its link or its copy cell is pointed at or focused. On the white panel the label and arrow step `inset` (0.375rem) inside it. Focus uses the same inversion; there is no separate outline. Hover inverts only where the device can hover (`@media (hover: hover)`); a touch screen inverts a row while it is pressed (`:active`), so a tapped row is never left inverted on returning from the page it opened.
 
 ### Copy Cell
@@ -461,8 +462,8 @@ The second control on every row that reaches him (Home's Reach me rows, About's 
 ### Arrow Tile
 The sign's memorable element: a paint square carrying an enamel arrow pointing the way of its direction: up-right for Reach me (`OUT_ARROW`, since every way to reach him leaves the site), right for My garage (`SIGN_ARROW`).
 - **Size:** `tile` (9.25rem), giving to `tile-min` under the budget; clamp(3.5rem, 13% of column, 5rem) in the compact sign.
-- **Linking:** where a direction has a single destination index (the Garage), its tile is a link; otherwise it is decorative (`aria-hidden`), as is the Friends ↗ tile (8.75rem, `tile-featured`, giving to 7.25rem under its budget, carrying `OUT_ARROW`).
-- **Hover / Focus:** the tile itself stays white and does not invert. Pointing at any link in its direction (the rows, or the tile when it is a link), or reaching one from the keyboard, sends the tile's arrow on (see Motion); the arrow does not lean on the home page. Home tiles clip their arrow (`overflow: hidden`). A linked tile's own focus is a 2px (`rule`) paint outline at `inset` (0.375rem) offset.
+- **Linking:** the Garage's tile links to the Garage as well, a larger pointer target for its one row: it is out of the tab order and hidden from assistive tech (`tabindex="-1"`, `aria-hidden`), and pointing at it (or pressing it) inverts that row. Reach me's tile is decorative (`aria-hidden`), as is the Friends ↗ tile (8.75rem, `tile-featured`, giving to 7.25rem under its budget, carrying `OUT_ARROW`).
+- **Hover / Focus:** the tile itself stays white and does not invert. Pointing at any link in its direction (the rows, or the Garage's tile), or reaching one from the keyboard, sends the tile's arrow on (see Motion); the arrow does not lean on the home page. Home tiles clip their arrow (`overflow: hidden`).
 
 ### Legend
 The direction heading at sign scale; see the Legend Height Rule. Nowrap, sized per column from measured em widths; About's tile-less exit legend is the one that wraps, balanced, below 2.25rem.

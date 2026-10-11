@@ -31,6 +31,7 @@ related_targets: []
 - Links follow the Leaving Rule (user, 2026-10-10): rows that leave the site end in ↗, rows that stay in →.
 - Reach me's tile carries the external-link arrow ↗ (user, 2026-10-10), since every way to reach him leaves the site; My garage's tile keeps →.
 - The Garage is labelled "My garage" (user, 2026-10-10): it is a pile of unfinished work, not a portfolio. The legend "The work — Garage" becomes "My garage".
+- The Garage's contents leave the home page (user, 2026-10-11: "we expose garage contents too early"). My garage is one destination row, "Unfinished research" (→), to the Garage index, which lists them; the tile also links there as a pointer-only twin of the row.
 - Pointing at a link sends its direction's tile arrow on, only ever forward (user, 2026-10-10): out through the tile's far edge and back in from behind. Leaving never interrupts it, and links reached during a play queue one more play (a flag).
 
 ## Unresolved
@@ -45,7 +46,7 @@ OWN-WORLD: A matte near-black enamel panel, edge to edge. White sign lettering i
 
 STORY: A founder reads "Andriy Tyurnikov · Full-stack product developer — Kyiv, Ukraine" in one glance and sees two equal ways forward. They write or follow a profile, or they open the Garage.
 
-FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (↗ on the left, → on the right), then a large heading (Reach me / My garage), then ruled full-width rows: Email, Telegram, GitHub, LinkedIn and Twitter/X on the left, each with a copy cell and ending in ↗, the five Garage titles on the right ending in →, level row for row. No foot strip. The rows are the primary actions, at equal weight.
+FIRST VIEWPORT: A slim station band: the name on the left, the offer on the right, a rule beneath. Below it, two equal columns at sign scale. Each column has a giant arrow tile (↗ on the left, → on the right), then a large heading (Reach me / My garage), then ruled full-width rows: Email, Telegram, GitHub, LinkedIn and Twitter/X on the left, each with a copy cell and ending in ↗, and on the right one row, "Unfinished research", ending in →, level with Email. No foot strip. The rows are the primary actions, at equal weight.
 
 FORM: Wayfinding Sign (Kinneir & Calvert / Unimark transit wayfinding). Position 1 on the ordered grounded list, taken as Impeccable's pick card. Seed key aa7e4fb9.
 
