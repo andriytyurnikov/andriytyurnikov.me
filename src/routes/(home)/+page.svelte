@@ -275,7 +275,7 @@
 	/* Trim every line box to cap height and baseline, so rules and gaps measure from ink. */
 	.name,
 	.part,
-	.heading,
+	.legend,
 	.row-label {
 		text-box: trim-both cap alphabetic;
 	}
@@ -424,6 +424,7 @@
 	 * a hair to spare. Container queries read the tier rem, as media queries can't.
 	 */
 	.legend {
+		display: block;
 		font-size: 2rem;
 	}
 
