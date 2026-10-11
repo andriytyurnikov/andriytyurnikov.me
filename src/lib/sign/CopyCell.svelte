@@ -7,17 +7,17 @@
 	 * copied. The host row is a grid whose link and cell share one area; the host sets the
 	 * cell's size (--copy-size) and its distance from the row's end (--copy-end), and inverts
 	 * the row while the cell is pointed at or focused. The cell then inverts back to enamel,
-	 * and a small plate above it says what it copies.
+	 * and a small plate above it says what it copies. After a copy the host binds `copied`
+	 * to show "Copied" in its row's label for as long as the check shows.
 	 */
 
-	/** @type {{ text: string, what: string }} */
-	let { text, what } = $props();
+	/** @type {{ text: string, what: string, copied?: boolean }} */
+	let { text, what, copied = $bindable() } = $props();
 
 	// Copy and copied, drawn in the row arrows' 24 box.
 	const COPY_GLYPH = 'M8.5 8.5H20.5V20.5H8.5Z M15.5 3.5H3.5V15.5';
 	const COPIED_GLYPH = 'M3.5 12.5L9.5 18.5L20.5 6.5';
 
-	let copied = $state(false);
 	let status = $state('');
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	let timer;
@@ -45,7 +45,7 @@
 	<svg viewBox="0 0 24 24" aria-hidden="true">
 		<path d={copied ? COPIED_GLYPH : COPY_GLYPH} />
 	</svg>
-	<span class="tip" aria-hidden="true">Copy {what}</span>
+	<span class="tip" aria-hidden="true">{copied ? 'Copied' : `Copy ${what}`}</span>
 </button>
 <span class="sr-only" role="status">{status}</span>
 
@@ -93,8 +93,8 @@
 
 	/* The tip: an enamel plate ruled in paint, standing just above the cell's row with its
 	   right edge on the cell's, so it never runs past the row. It shows while the cell is
-	   pointed at (where the device can hover) or focused from the keyboard, and stays
-	   unchanged after a copy: the check is the only confirmation. */
+	   pointed at (where the device can hover) or focused from the keyboard, and reads
+	   "Copied" after a copy, as the row's label does. */
 	.tip {
 		position: absolute;
 		right: 0;

@@ -24,7 +24,7 @@ related_targets: []
 - Copy (user, 2026-10-10): keep the facts, drop the jokes. "Web enthusiast, generalist, tweaker", the four interests (web, typography, interfaces, systems) and the full stack list, set plainly as a stack. The "Know thyself" epigraph and the "Keywords for HR ;)" framing go. No new claims.
 - Anti-goals: epigraphs, emoji, photo backgrounds, cards, eyebrow labels.
 
-- Exits are labelled by medium (Email, Telegram, My garage); Email and Telegram carry a copy button before the arrow, as on Home (user, 2026-10-11). Its confirmation is the check glyph only, never a "Copied" label (user, 2026-10-11).
+- Exits are labelled by medium (Email, Telegram, My garage); Email and Telegram carry a copy button before the arrow, as on Home (user, 2026-10-11). On success the exit's label reads "Copied" for 1.6s, as on Home (user, 2026-10-11).
 - Approved comp: `.impeccable/mocks/decision/about-exit-board.png` (surface round; the decision page closed unanswered, then the user chose "Exit board" through the question tool, 2026-10-10). Comp-led.
 
 ## Unresolved

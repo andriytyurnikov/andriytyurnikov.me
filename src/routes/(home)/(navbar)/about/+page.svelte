@@ -41,6 +41,11 @@
 		{ label: 'My garage', href: resolve('garage') }
 	];
 
+	/** Exits whose address was just copied: their label reads "Copied" while the check shows;
+	 * screen readers still hear the exit's name, and the copy from the cell's status line.
+	 * @type {Record<string, boolean>} */
+	let copied = $state({});
+
 	// Set widths in em (Inter Tight), as "font-size per unit of room" factors for CSS.
 	const fit = (/** @type {number} */ em) => (0.99 / em).toFixed(4);
 	const fitStyle = [
@@ -72,13 +77,17 @@
 				<li>
 					<a class={['exit', exit.copy && 'exit--copy']} href={exit.href} {...linkAttrs(exit.href)}>
 						<span class="exit-tile" aria-hidden="true">{index + 1}</span>
-						<span class="exit-label">{exit.label}</span>
+						<span class="exit-label"
+							>{#if copied[exit.href]}<span aria-hidden="true">Copied</span><span class="sr-only"
+									>{exit.label}</span
+								>{:else}{exit.label}{/if}</span
+						>
 						{#if opensTab(exit.href)}<span class="sr-only">(opens in a new tab)</span>{/if}
 						<svg class="exit-arrow" viewBox="0 0 24 24" aria-hidden="true"
 							><path d={rowArrow(exit.href)} /></svg
 						>
 					</a>
-					{#if exit.copy}<CopyCell {...exit.copy} />{/if}
+					{#if exit.copy}<CopyCell {...exit.copy} bind:copied={copied[exit.href]} />{/if}
 				</li>
 			{/each}
 		</ol>
