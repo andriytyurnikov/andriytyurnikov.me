@@ -156,6 +156,14 @@
 	</svg>
 {/snippet}
 
+<!-- Each tile is a larger pointer target for its direction's first row (Email; the Garage).
+     The row is the named link, so the keyboard and screen readers skip the tile. -->
+{#snippet tile(/** @type {string} */ href, /** @type {boolean} */ out)}
+	<a class="tile" {href} {...linkAttrs(href)} tabindex="-1" aria-hidden="true"
+		>{@render signArrow(out)}</a
+	>
+{/snippet}
+
 <!-- Every link says where it goes (the Leaving Rule): → stays on the site, ↗ leaves it. -->
 {#snippet newTab(/** @type {string} */ href)}
 	{#if opensTab(href)}<span class="sr-only">(opens in a new tab)</span>{/if}
@@ -202,17 +210,13 @@
 
 	<main class="directions">
 		<section class="direction direction--reach" aria-labelledby="reach-me" {@attach arrowPlays}>
-			<div class="tile" aria-hidden="true">{@render signArrow(true)}</div>
+			{@render tile(reach[0].href, true)}
 			<h2 id="reach-me" class="heading heading--reach">Reach me</h2>
 			{@render rows(reach)}
 		</section>
 
 		<section class="direction direction--work" aria-labelledby="my-garage" {@attach arrowPlays}>
-			<!-- The row below is the Garage's named link; the tile is a larger target for the
-			     same place, so it is skipped by the keyboard and screen readers. -->
-			<a class="tile" href={resolve('garage')} tabindex="-1" aria-hidden="true"
-				>{@render signArrow(false)}</a
-			>
+			{@render tile(garage[0].href, false)}
 			<h2 id="my-garage" class="heading heading--work">My garage</h2>
 			{@render rows(garage)}
 		</section>
@@ -527,7 +531,7 @@
 	 * Hover and focus invert to a white panel, flush with the rules: the sign's one
 	 * interactive state. The whole stop inverts when its link or its copy cell is pointed
 	 * at or focused; the copy cell itself then inverts back, an enamel square in the white
-	 * panel. Pointing at the Garage's tile inverts its row, the place the tile also leads. At rest the label and arrow sit on the rule's edges; on the white panel they
+	 * panel. Pointing at a tile inverts its direction's first row, the place it also leads. At rest the label and arrow sit on the rule's edges; on the white panel they
 	 * step inside it (--inset). Pointing at a destination also replays its direction's
 	 * arrow (arrowPlays, in the script). Touch screens invert only while pressed, so a
 	 * tapped row isn't left inverted (a sticky hover) on returning from the page it opened.
@@ -540,7 +544,7 @@
 
 	/* The copy cell is its own component, so its states are matched globally here. */
 	.rows li:has(:global(:focus-visible), :global(:active)),
-	a.tile:active ~ .rows li {
+	.tile:active ~ .rows li:first-child {
 		--inset: 0.375rem;
 		background: var(--paint);
 		color: var(--enamel);
@@ -552,7 +556,7 @@
 
 	@media (hover: hover) {
 		.rows li:hover,
-		a.tile:hover ~ .rows li {
+		.tile:hover ~ .rows li:first-child {
 			--inset: 0.375rem;
 			background: var(--paint);
 			color: var(--enamel);
