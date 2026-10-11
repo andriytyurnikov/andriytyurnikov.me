@@ -37,16 +37,11 @@
 		}
 	];
 
-	// Set widths in em (Inter Tight), as "font-size per unit of room" factors for CSS.
-	const fit = (/** @type {number} */ em) => (0.99 / em).toFixed(4);
-	const fitStyle = [
-		`--fit-featured: ${fit(8.924)}`, // "The Ergonomic Web", 700, -0.02em
-		`--fit-pillars: ${fit(31.583)}`, // the four pillars, 700, -0.01em
-		`--claim-line: ${(21.09 * 1.25).toFixed(3)}rem` // the longest claim at 1.25rem, 500
-	].join('; ');
+	// The longest claim's set width at 1.25rem (500), so claims stay on one line.
+	const claimLine = `--claim-line: ${(21.09 * 1.25).toFixed(3)}rem`;
 </script>
 
-<div class="garage ui-sign" style={fitStyle}>
+<div class="garage ui-sign" style={claimLine}>
 	<h1 class="visually-hidden">My garage</h1>
 
 	<a class="departure" href={overview.href}>
@@ -54,8 +49,8 @@
 			<svg class="sign-arrow" viewBox="0 0 100 100"><path d={SIGN_ARROW} /></svg>
 		</span>
 		<span class="departure-text">
-			<h2 class="featured">{overview.label}</h2>
-			<p class="pillars">{overview.claim}</p>
+			<h2 class="featured"><span class="featured-text">{overview.label}</span></h2>
+			<p class="pillars"><span class="pillars-text">{overview.claim}</span></p>
 		</span>
 	</a>
 
@@ -115,8 +110,8 @@
 		white-space: nowrap;
 	}
 
-	.featured,
-	.pillars,
+	.featured-text,
+	.pillars-text,
 	.row-title,
 	.row-claim {
 		text-box: trim-both cap alphabetic;
@@ -130,7 +125,6 @@
 		align-items: start;
 		color: inherit;
 		text-decoration: none;
-		--room: calc(100cqi - var(--tile) - var(--tile-gap));
 	}
 
 	.tile {
@@ -154,20 +148,108 @@
 		padding-top: 0.875rem;
 	}
 
-	.featured {
-		font-size: min(5rem, var(--room) * var(--fit-featured));
+	/*
+	 * Type is set in fixed rem, never scaled to the width (the No Fluid Type Rule). The
+	 * featured legend and the pillars are containers: each takes the largest fixed size at
+	 * which its line fits its own room, read in the tier rem. Thresholds are the measured
+	 * line × the size, with a hair to spare: "The Ergonomic Web" 8.924em, the pillars
+	 * 31.583em.
+	 */
+	.featured,
+	.pillars {
+		container-type: inline-size;
+	}
+
+	.featured-text,
+	.pillars-text {
+		display: block;
 		font-weight: 700;
+	}
+
+	.featured-text {
+		font-size: 1.25rem;
 		letter-spacing: -0.02em;
 		white-space: nowrap;
 	}
 
-	/* One line while it fits; below 1rem it wraps rather than shrinks further. */
-	.pillars {
-		font-size: max(1rem, min(1.5rem, var(--room) * var(--fit-pillars)));
-		font-weight: 700;
+	@container (min-width: 13.6rem) {
+		.featured-text {
+			font-size: 1.5rem;
+		}
+	}
+
+	@container (min-width: 15.85rem) {
+		.featured-text {
+			font-size: 1.75rem;
+		}
+	}
+
+	@container (min-width: 18.1rem) {
+		.featured-text {
+			font-size: 2rem;
+		}
+	}
+
+	@container (min-width: 22.6rem) {
+		.featured-text {
+			font-size: 2.5rem;
+		}
+	}
+
+	@container (min-width: 27.1rem) {
+		.featured-text {
+			font-size: 3rem;
+		}
+	}
+
+	@container (min-width: 31.6rem) {
+		.featured-text {
+			font-size: 3.5rem;
+		}
+	}
+
+	@container (min-width: 36.1rem) {
+		.featured-text {
+			font-size: 4rem;
+		}
+	}
+
+	@container (min-width: 40.6rem) {
+		.featured-text {
+			font-size: 4.5rem;
+		}
+	}
+
+	@container (min-width: 45.1rem) {
+		.featured-text {
+			font-size: 5rem;
+		}
+	}
+
+	/* One line while it fits; below 1.125rem it wraps at 1rem rather than shrinking. */
+	.pillars-text {
+		font-size: 1rem;
 		letter-spacing: -0.01em;
 		line-height: 1.3;
 		text-wrap: balance;
+	}
+
+	@container (min-width: 35.95rem) {
+		.pillars-text {
+			font-size: 1.125rem;
+		}
+	}
+
+	@container (min-width: 39.95rem) {
+		.pillars-text {
+			font-size: 1.25rem;
+		}
+	}
+
+	@container (min-width: 47.9rem) {
+		.pillars-text {
+			font-size: 1.5rem;
+		}
 	}
 
 	/* Departures */
@@ -321,7 +403,6 @@
 
 		.pillars {
 			grid-column: 1 / -1;
-			font-size: max(1rem, min(1.5rem, 100cqi * var(--fit-pillars)));
 		}
 
 		.row {
