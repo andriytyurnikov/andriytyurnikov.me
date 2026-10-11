@@ -6,7 +6,8 @@
 	 * before the arrow. It copies an address, shows a check for a moment, and says what it
 	 * copied. The host row is a grid whose link and cell share one area; the host sets the
 	 * cell's size (--copy-size) and its distance from the row's end (--copy-end), and inverts
-	 * the row while the cell is pointed at or focused. The cell then inverts back to enamel.
+	 * the row while the cell is pointed at or focused. The cell then inverts back to enamel,
+	 * and a small plate above it says what it copies.
 	 */
 
 	/** @type {{ text: string, what: string }} */
@@ -44,11 +45,13 @@
 	<svg viewBox="0 0 24 24" aria-hidden="true">
 		<path d={copied ? COPIED_GLYPH : COPY_GLYPH} />
 	</svg>
+	<span class="tip" aria-hidden="true">Copy {what}</span>
 </button>
 <span class="sr-only" role="status">{status}</span>
 
 <style>
 	.copy {
+		position: relative;
 		grid-area: 1 / 1;
 		justify-self: end;
 		display: grid;
@@ -85,6 +88,39 @@
 		.copy:hover {
 			background: var(--enamel);
 			color: var(--paint);
+		}
+	}
+
+	/* The tip: an enamel plate ruled in paint, standing just above the cell's row with its
+	   right edge on the cell's, so it never runs past the row. It shows while the cell is
+	   pointed at (where the device can hover) or focused from the keyboard, and stays
+	   unchanged after a copy: the check is the only confirmation. */
+	.tip {
+		position: absolute;
+		right: 0;
+		bottom: calc(100% + var(--rule) + 0.375rem);
+		z-index: 1;
+		padding: 0.5rem 0.625rem;
+		border: var(--rule) solid var(--paint);
+		background: var(--enamel);
+		color: var(--paint);
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1;
+		white-space: nowrap;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.12s ease-out;
+	}
+
+	.copy:focus-visible .tip {
+		opacity: 1;
+	}
+
+	@media (hover: hover) {
+		.copy:hover .tip {
+			opacity: 1;
+			transition-delay: 0.15s;
 		}
 	}
 </style>

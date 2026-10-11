@@ -45,7 +45,7 @@
 		{
 			label: 'Twitter/X',
 			href: 'https://x.com/AndriyTyurnikov',
-			copy: { text: 'https://x.com/AndriyTyurnikov', what: 'X link' },
+			copy: { text: 'https://x.com/AndriyTyurnikov', what: 'Twitter/X link' },
 			class: 'u-url',
 			rel: 'me'
 		}
