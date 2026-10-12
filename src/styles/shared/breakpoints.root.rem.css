@@ -41,3 +41,29 @@
 		desktop:text-[28px]
 		desktop-4k:text-[32px];
 }
+
+/*
+ * The tier as the screen gives it, set on <html> by the head script in app.html. The
+ * media queries above read the window, which browser zoom shrinks, so at 200% they would
+ * drop a tier and cancel most of the zoom; the screen stays put. They remain the
+ * fallback where the script doesn't run.
+ */
+:root[data-tier='mobile'] {
+	font-size: 16px;
+}
+
+:root[data-tier='tablet'] {
+	font-size: 20px;
+}
+
+:root[data-tier='laptop'] {
+	font-size: 24px;
+}
+
+:root[data-tier='desktop'] {
+	font-size: 28px;
+}
+
+:root[data-tier='desktop-4k'] {
+	font-size: 32px;
+}
