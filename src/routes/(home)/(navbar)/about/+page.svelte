@@ -108,10 +108,31 @@
 
 		container-type: inline-size;
 		flex: 1;
-		/* The left inset clears a landscape notch; on the right the rail already does. */
-		padding: calc(2.25rem - var(--give-space) * 0.3636) max(var(--edge), (100% - 80rem) / 2) 3rem
-			max(var(--edge), env(safe-area-inset-left), (100% - 80rem) / 2);
+		/* The left inset clears a landscape notch; on the right the rail already does. Below
+		   the board, the budget's air (but see room-below). */
+		padding: calc(2.25rem - var(--give-space) * 0.3636) max(var(--edge), (100% - 80rem) / 2)
+			1.125rem max(var(--edge), env(safe-area-inset-left), (100% - 80rem) / 2);
 		font-weight: 700;
+	}
+
+	/*
+	 * Room below the board, 3rem, only while the page scrolls: a scroll timeline runs only
+	 * while its scroller overflows, so a board that fits never scrolls for empty space.
+	 * Where scroll timelines are missing, the room is the budget's air.
+	 */
+	@supports (animation-timeline: scroll()) {
+		.about {
+			padding-bottom: 0;
+			animation: room-below linear both;
+			animation-timeline: scroll(nearest);
+		}
+	}
+
+	@keyframes room-below {
+		from,
+		to {
+			padding-bottom: 3rem;
+		}
 	}
 
 	.legend,

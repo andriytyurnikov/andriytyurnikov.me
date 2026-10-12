@@ -36,8 +36,28 @@
 	.field {
 		container-type: inline-size;
 		flex: 1;
-		padding: 2rem var(--gi-edge) 3.5rem;
+		padding: 2rem var(--gi-edge) 1.5rem;
 		background: var(--gi-ground);
+	}
+
+	/*
+	 * Room below the tiles, 3.5rem, only while the field scrolls: a scroll timeline runs
+	 * only while its scroller overflows, so a field that fits never scrolls for empty
+	 * space. Where scroll timelines are missing, the room is 1.5rem.
+	 */
+	@supports (animation-timeline: scroll()) {
+		.field {
+			padding-bottom: 0;
+			animation: room-below linear both;
+			animation-timeline: scroll(nearest);
+		}
+	}
+
+	@keyframes room-below {
+		from,
+		to {
+			padding-bottom: 3.5rem;
+		}
 	}
 
 	.field-head {
