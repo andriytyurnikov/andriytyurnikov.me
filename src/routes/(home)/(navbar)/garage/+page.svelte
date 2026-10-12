@@ -3,12 +3,6 @@
 	import { ROW_ARROW, SIGN_ARROW } from '#lib/sign/arrows.js';
 
 	// Each line says what the experiment proves, in the words of its own description.
-	const overview = {
-		label: 'The Ergonomic Web',
-		claim: 'Four pillars: field of view, device form factors, typography, handedness',
-		href: resolve('ergonomic-web')
-	};
-
 	const departures = [
 		{
 			label: 'Glowing Ice',
@@ -37,17 +31,12 @@
 </script>
 
 <div class="garage ui-sign" style={claimLine}>
-	<h1 class="visually-hidden">My garage</h1>
-
-	<a class="departure" href={overview.href}>
+	<header class="head">
 		<span class="tile" aria-hidden="true">
 			<svg class="sign-arrow" viewBox="0 0 100 100"><path d={SIGN_ARROW} /></svg>
 		</span>
-		<span class="departure-text">
-			<h2 class="featured"><span class="featured-text">{overview.label}</span></h2>
-			<p class="pillars"><span class="pillars-text">{overview.claim}</span></p>
-		</span>
-	</a>
+		<h1 class="title"><span class="title-text">My garage</span></h1>
+	</header>
 
 	<ul class="rows">
 		{#each departures as item (item.href)}
@@ -64,8 +53,8 @@
 
 <style>
 	/*
-	 * The Garage as a platform departure board (DESIGN.md): one featured departure, the
-	 * overview, then every experiment as a ruled destination row saying what it proves.
+	 * The Garage as a platform departure board (DESIGN.md): the platform's name beside its
+	 * arrow tile, then every experiment as a ruled destination row saying what it proves.
 	 */
 	.garage {
 		--edge: 1.875rem;
@@ -75,9 +64,8 @@
 		 * Height budget: the board stands 28.375rem to its closing rule plus air, under a
 		 * top bar on laptops and up. On a shorter landscape screen it gives way in order,
 		 * each stage starting where the previous one ends: (1) the tile, 8.75rem down to
-		 * 7.25rem, where the featured text's own height takes over; (2) the space above and
-		 * below the departure (up to 1.125rem); (3) row pitch, 3.75rem down to 3.25rem.
-		 * Past that the page scrolls. Lettering never shrinks to fit.
+		 * 7.25rem; (2) the space above and below the head (up to 1.125rem); (3) row pitch,
+		 * 3.75rem down to 3.25rem. Past that the page scrolls. Lettering never shrinks to fit.
 		 */
 		--bar: 0rem;
 		--need: calc(var(--bar) + 28.375rem);
@@ -117,30 +105,18 @@
 		}
 	}
 
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
-	}
-
-	.featured-text,
-	.pillars-text,
+	.title-text,
 	.row-title,
 	.row-claim {
 		text-box: trim-both cap alphabetic;
 	}
 
-	/* Featured departure */
-	.departure {
+	/* Head: the → tile beside the platform's name, as Friends stands its ↗ tile */
+	.head {
 		display: grid;
 		grid-template-columns: var(--tile) 1fr;
 		column-gap: var(--tile-gap);
 		align-items: start;
-		color: inherit;
-		text-decoration: none;
 	}
 
 	.tile {
@@ -158,113 +134,71 @@
 		fill: currentColor;
 	}
 
-	.departure-text {
-		display: grid;
-		gap: 1.6875rem;
-		padding-top: 0.875rem;
-	}
-
 	/*
 	 * Type is set in fixed rem, never scaled to the width (the No Fluid Type Rule). The
-	 * featured legend and the pillars are containers: each takes the largest fixed size at
-	 * which its line fits its own room, read in the tier rem. Thresholds are the measured
-	 * line × the size, with a hair to spare: "The Ergonomic Web" 8.924em, the pillars
-	 * 31.583em.
+	 * legend takes the largest fixed size at which "My garage" (4.681em) fits its room
+	 * beside the tile: the title is the container, read in the tier rem, and each threshold
+	 * is 4.681 × the size, with a hair to spare. Its floor, 1.75rem, stays above the row
+	 * titles' size on the narrowest phone.
 	 */
-	.featured,
-	.pillars {
+	.title {
+		padding-top: 1.375rem;
 		container-type: inline-size;
 	}
 
-	.featured-text,
-	.pillars-text {
+	.title-text {
 		display: block;
+		font-size: 1.75rem;
 		font-weight: 700;
-	}
-
-	.featured-text {
-		font-size: 1.25rem;
 		letter-spacing: -0.02em;
 		white-space: nowrap;
 	}
 
-	@container (min-width: 13.6rem) {
-		.featured-text {
-			font-size: 1.5rem;
-		}
-	}
-
-	@container (min-width: 15.85rem) {
-		.featured-text {
-			font-size: 1.75rem;
-		}
-	}
-
-	@container (min-width: 18.1rem) {
-		.featured-text {
+	@container (min-width: 9.55rem) {
+		.title-text {
 			font-size: 2rem;
 		}
 	}
 
-	@container (min-width: 22.6rem) {
-		.featured-text {
+	@container (min-width: 11.9rem) {
+		.title-text {
 			font-size: 2.5rem;
 		}
 	}
 
-	@container (min-width: 27.1rem) {
-		.featured-text {
+	@container (min-width: 14.3rem) {
+		.title-text {
 			font-size: 3rem;
 		}
 	}
 
-	@container (min-width: 31.6rem) {
-		.featured-text {
+	@container (min-width: 16.65rem) {
+		.title-text {
 			font-size: 3.5rem;
 		}
 	}
 
-	@container (min-width: 36.1rem) {
-		.featured-text {
+	@container (min-width: 19.05rem) {
+		.title-text {
 			font-size: 4rem;
 		}
 	}
 
-	@container (min-width: 40.6rem) {
-		.featured-text {
+	@container (min-width: 21.45rem) {
+		.title-text {
 			font-size: 4.5rem;
 		}
 	}
 
-	@container (min-width: 45.1rem) {
-		.featured-text {
+	@container (min-width: 23.8rem) {
+		.title-text {
 			font-size: 5rem;
 		}
 	}
 
-	/* One line while it fits; below 1.125rem it wraps at 1rem rather than shrinking. */
-	.pillars-text {
-		font-size: 1rem;
-		letter-spacing: -0.01em;
-		line-height: 1.3;
-		text-wrap: balance;
-	}
-
-	@container (min-width: 35.95rem) {
-		.pillars-text {
-			font-size: 1.125rem;
-		}
-	}
-
-	@container (min-width: 39.95rem) {
-		.pillars-text {
-			font-size: 1.25rem;
-		}
-	}
-
-	@container (min-width: 47.9rem) {
-		.pillars-text {
-			font-size: 1.5rem;
+	@container (min-width: 26.2rem) {
+		.title-text {
+			font-size: 5.5rem;
 		}
 	}
 
@@ -294,6 +228,7 @@
 		font-size: 1.625rem;
 		font-weight: 700;
 		letter-spacing: -0.005em;
+		translate: var(--inset, 0rem) 0;
 	}
 
 	.row-claim {
@@ -309,37 +244,32 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 3;
+		translate: calc(var(--inset, 0rem) * -1) 0;
 	}
 
-	/* Hover and focus: the sign's one state. Rows invert flush with the rules, their
-	   contents stepping inside the white panel; the featured tile's arrow leans. */
+	/* Hover and focus: the sign's one state. Rows invert flush with the rules, the title
+	   and the arrow stepping inside the white panel (--inset). Touch screens invert only
+	   while pressed, so a tapped row isn't left inverted on returning. */
 	.row {
 		transition:
 			background-color 0.12s ease-out,
 			color 0.12s ease-out;
 	}
 
-	.row:hover,
-	.row:focus-visible {
+	.row:focus-visible,
+	.row:active {
+		--inset: 0.375rem;
 		background: var(--paint);
 		color: var(--enamel);
 		outline: none;
 	}
 
-	.row:hover .row-title,
-	.row:focus-visible .row-title {
-		translate: 0.375rem 0;
-	}
-
-	.row:hover .row-arrow,
-	.row:focus-visible .row-arrow {
-		translate: -0.375rem 0;
-	}
-
-	/* Drawn inside the link's box, so the outline stays within the board's column. */
-	.departure:focus-visible {
-		outline: var(--rule) solid var(--paint);
-		outline-offset: calc(-1 * var(--rule));
+	@media (hover: hover) {
+		.row:hover {
+			--inset: 0.375rem;
+			background: var(--paint);
+			color: var(--enamel);
+		}
 	}
 
 	/* Under the laptop top bar the budget counts the bar's height too. */
@@ -373,6 +303,7 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		/* Once, on arrival: the arrow pushes out the way it points. */
 		.sign-arrow {
 			animation: push-out 0.9s 0.15s var(--ease-out) backwards;
 		}
@@ -383,21 +314,15 @@
 			}
 		}
 
-		.sign-arrow,
 		.row-title,
 		.row-arrow {
 			transition: translate 0.3s var(--ease-out);
 		}
-
-		.departure:hover .sign-arrow,
-		.departure:focus-visible .sign-arrow {
-			translate: 7% 0;
-		}
 	}
 
-	/* Portrait, narrow or short: the tile stands beside the legend at a phone's scale, the
-	   pillars run the full width beneath, and each row's claim drops under its title. The
-	   page scrolls as a phone page does; the height budget is off. */
+	/* Portrait, narrow or short: the tile stands beside the legend at a phone's scale and
+	   each row's claim drops under its title. The page scrolls as a phone page does; the
+	   height budget is off. */
 	@media (orientation: portrait), (max-width: 506px), (max-height: 506px) {
 		.garage {
 			--short: 0rem;
@@ -408,17 +333,12 @@
 			padding-top: 1.5rem;
 		}
 
-		.departure {
+		.head {
 			align-items: center;
-			row-gap: 1.25rem;
 		}
 
-		.departure-text {
-			display: contents;
-		}
-
-		.pillars {
-			grid-column: 1 / -1;
+		.title {
+			padding-top: 0;
 		}
 
 		.row {

@@ -40,7 +40,7 @@ export const METADATA = {
 	'/(home)/(navbar)/garage': {
 		title: 'My garage — Andriy Tyurnikov',
 		description:
-			'Work with the garage door up: experiments in field-of-view mapping, ergonomic typography, mobile-first layouts and page transitions.'
+			'Experiments in page transitions, field-of-view mapping, ergonomic typography and mobile-first layouts.'
 	},
 	'/(home)/(navbar)/garage/ergonomic-typography': {
 		title: 'Ergonomic Typography — Andriy Tyurnikov',
@@ -85,11 +85,6 @@ export const METADATA = {
 	'/(home)/(fullscreen)/garage/fov-map': {
 		title: 'Field of View Map — Andriy Tyurnikov',
 		description: 'Zoning and composition through a map of visual acuity across the field of view.'
-	},
-	'/(home)/(fullscreen)/ergonomic-web': {
-		title: 'The Ergonomic Web — Andriy Tyurnikov',
-		description:
-			'Designing for the eye and the hand: field of view, device form factors, typography and thumb reach.'
 	},
 	'/(home)/(fullscreen)/garage/mobile-first-layouts/cover': {
 		title: 'Cover Layout — Mobile-first Layouts',
