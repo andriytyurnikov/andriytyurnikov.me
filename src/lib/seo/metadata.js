@@ -82,11 +82,6 @@ export const METADATA = {
 		description:
 			'Responsive layouts that start from hard constraints: distinct device categories and the limits of finger reach.'
 	},
-	'/(home)/(navbar)/garage/no-more-top-hamburger': {
-		title: 'No More Top Hamburger — Andriy Tyurnikov',
-		description:
-			'The hamburger menu at the top of a mobile screen is bad design. A bottom navigation bar is easier to reach and immediately visible.'
-	},
 	'/(home)/(fullscreen)/garage/fov-map': {
 		title: 'Field of View Map — Andriy Tyurnikov',
 		description: 'Zoning and composition through a map of visual acuity across the field of view.'

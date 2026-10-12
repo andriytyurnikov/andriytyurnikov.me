@@ -26,11 +26,6 @@
 			href: resolve('garage/ergonomic-typography')
 		},
 		{
-			label: 'NoMoreTopHamburger',
-			claim: 'Bottom navigation within thumb reach',
-			href: resolve('garage/no-more-top-hamburger')
-		},
-		{
 			label: 'Mobile-first Layouts',
 			claim: 'Layouts from device categories and finger reach',
 			href: resolve('garage/mobile-first-layouts')
@@ -77,7 +72,7 @@
 		--tile-gap: 1.5rem;
 
 		/*
-		 * Height budget: the board stands 32.125rem to its closing rule plus air, under a
+		 * Height budget: the board stands 28.375rem to its closing rule plus air, under a
 		 * top bar on laptops and up. On a shorter landscape screen it gives way in order,
 		 * each stage starting where the previous one ends: (1) the tile, 8.75rem down to
 		 * 7.25rem, where the featured text's own height takes over; (2) the space above and
@@ -85,13 +80,13 @@
 		 * Past that the page scrolls. Lettering never shrinks to fit.
 		 */
 		--bar: 0rem;
-		--need: calc(var(--bar) + 32.125rem);
+		--need: calc(var(--bar) + 28.375rem);
 		--short: max(0rem, var(--need) - 100dvh);
 		--give-tile: min(var(--short), 1.5rem);
 		--give-space: clamp(0rem, var(--short) - 1.5rem, 1.125rem);
-		--give-rows: clamp(0rem, var(--short) - 2.625rem, 2.5rem);
+		--give-rows: clamp(0rem, var(--short) - 2.625rem, 2rem);
 		--tile: calc(8.75rem - var(--give-tile));
-		--row: calc(3.75rem - var(--give-rows) / 5);
+		--row: calc(3.75rem - var(--give-rows) / 4);
 
 		container-type: inline-size;
 		flex: 1;

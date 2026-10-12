@@ -107,14 +107,6 @@
 	}
 }
 
-@utility bg-burger {
-	@apply bg-black bg-center bg-cover;
-
-	background-image:
-		linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.25)),
-		url('/images/burger-with-knife-in-it.webp');
-}
-
 @utility bg-ice {
 	@apply bg-center bg-cover bg-cyan-300 text-cyan-950;
 
