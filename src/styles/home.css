@@ -97,7 +97,7 @@
 @layer base {
 	html,
 	body {
-		@apply bg-sky-950 text-slate-200 font-serif;
+		@apply text-slate-200 font-serif;
 	}
 }
 
