@@ -11,6 +11,11 @@
 
 	const departures = [
 		{
+			label: 'Glowing Ice',
+			claim: 'Rule-driven page transitions for SvelteKit',
+			href: resolve('garage/glowing-ice')
+		},
+		{
 			label: 'Field of View Map',
 			claim: 'Composition zoned by visual acuity',
 			href: resolve('garage/fov-map')
@@ -29,11 +34,6 @@
 			label: 'Mobile-first Layouts',
 			claim: 'Layouts from device categories and finger reach',
 			href: resolve('garage/mobile-first-layouts')
-		},
-		{
-			label: 'Glowing Ice',
-			claim: 'Rule-driven page transitions for SvelteKit',
-			href: resolve('garage/glowing-ice')
 		}
 	];
 
