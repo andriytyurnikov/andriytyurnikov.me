@@ -99,12 +99,20 @@
 			color 0.12s ease-out;
 	}
 
+	/* Touch screens invert only while pressed, so a tapped cell isn't left inverted. */
 	.signbar-item[aria-current],
-	.signbar-item:hover,
-	.signbar-item:focus-visible {
+	.signbar-item:focus-visible,
+	.signbar-item:active {
 		background: var(--paint);
 		color: var(--enamel);
 		outline: none;
+	}
+
+	@media (hover: hover) {
+		.signbar-item:hover {
+			background: var(--paint);
+			color: var(--enamel);
+		}
 	}
 
 	/* Focus also inverts, and adds an enamel ring inside the cell: it stays visible on the

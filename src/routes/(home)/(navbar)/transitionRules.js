@@ -42,9 +42,11 @@ export default [
 			within(to?.route.id, DOCS) || within(from?.route.id, DOCS),
 		intro: { function: fade, params: { duration: 250 } }
 	},
+	// Everything else, as above: the arriving page fades in and the leaving one goes at once,
+	// so a sign page never shows through an article in its older look.
 	{
 		withType: WAYS,
-		transition: {
+		intro: {
 			function: fade,
 			params: { duration: 250, easing: linear }
 		}

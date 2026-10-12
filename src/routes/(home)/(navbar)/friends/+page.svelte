@@ -316,11 +316,19 @@
 		stroke-width: 3.5;
 	}
 
-	.person:hover,
-	.person:focus-visible {
+	/* Touch screens invert only while pressed, so a tapped name isn't left inverted. */
+	.person:focus-visible,
+	.person:active {
 		background: var(--paint);
 		color: var(--enamel);
 		outline: none;
+	}
+
+	@media (hover: hover) {
+		.person:hover {
+			background: var(--paint);
+			color: var(--enamel);
+		}
 	}
 
 	.person:focus-visible {
@@ -425,9 +433,15 @@
 			padding-inline: 0 0.625rem;
 		}
 
-		.person:hover .person-name,
-		.person:focus-visible .person-name {
+		.person:focus-visible .person-name,
+		.person:active .person-name {
 			translate: 0.375rem 0;
+		}
+
+		@media (hover: hover) {
+			.person:hover .person-name {
+				translate: 0.375rem 0;
+			}
 		}
 
 		/* The badges keep one shared width, the widest label's, so they still read as one
