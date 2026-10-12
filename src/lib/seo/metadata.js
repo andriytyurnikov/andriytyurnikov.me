@@ -48,9 +48,19 @@ export const METADATA = {
 			'Sizing type by the angle it subtends at the eye rather than by pixels, so text stays comfortable at any viewing distance.'
 	},
 	'/(home)/(navbar)/garage/glowing-ice': {
-		title: 'Glowing Ice — Animated Page Transitions for SvelteKit',
+		title: 'Glowing Ice — Page Transitions for SvelteKit, Chosen by Rules',
 		description:
-			'A rule-driven page transition layer for SvelteKit: per-route rules, nested layouts, Svelte transitions and prefers-reduced-motion support.'
+			'Glowing Ice plays a transition between the page you leave and the page you reach, picked by rules: nested layouts, back and forward, and reduced motion. A guide, a reference and a demo.'
+	},
+	'/(home)/(navbar)/garage/glowing-ice/rules': {
+		title: 'Glowing Ice — Rules and Props',
+		description:
+			'Every field a Glowing Ice rule can have, the passage a when() test receives, the hooks and the props, and how one page change is played.'
+	},
+	'/(home)/(navbar)/garage/glowing-ice/demo/[step]': {
+		title: 'Glowing Ice — Demo: Sea Ice in Five Stages',
+		description:
+			'Step from frazil to floe by link or with the browser’s back and forward buttons; each step slides in by the rule that matched, and says which one.'
 	},
 	'/(home)/(navbar)/garage/mobile-first-layouts': {
 		title: 'Mobile-first Layouts — Andriy Tyurnikov',

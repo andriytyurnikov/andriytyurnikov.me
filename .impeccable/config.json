@@ -9,6 +9,16 @@
         "value": "inter",
         "createdAt": "2026-10-10T16:34:14.291Z",
         "reason": "agent decision: the approved wayfinding-sign direction calls for one neutral sign grotesque; font-match ranked Inter Tight first against the approved comp's lettering (spec region heading-reach), and the hero gate passed in it"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "createdAt": "2026-10-12T00:58:02.684Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "martian mono",
+        "createdAt": "2026-10-12T00:58:02.751Z"
       }
     ]
   }
