@@ -335,14 +335,14 @@ The site is a directional sign read at a distance. One matte near-black enamel p
 
 The density is low and the hierarchy blunt: a slim station band, then two directions at sign scale, and nothing beneath. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.
 
-The same sign carries on past the front door. The Garage is a platform departure board: the platform's name at sign scale beside its arrow tile, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.
+The same sign carries on past the front door. The Garage is a platform departure board: the platform's name at sign scale beside its pictogram tile, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.
 
 Friends in Craft is an interchange's connections panel: each field of craft is a line, shown as an inverted badge, and the people in it are the destinations it reaches, every one of them off the site. About is a station's exit board: who he is at sign scale, what interests him, the whole stack in ruled columns, then numbered exits to work together.
 
 **Key Characteristics:**
 - One enamel panel, one paint colour, one grotesque.
 - Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most, the two lone legends beside a tile (the Garage's platform legend and the Friends connections legend) at 5.5rem.
-- Square white arrow tiles with heavy drawn arrows; thin white rules between every band and row.
+- Square white tiles with heavy drawn arrows, and one pictogram, the garage, where you already are; thin white rules between every band and row.
 - One interactive state: inversion to the white panel.
 - Arrows are the only things that move.
 
@@ -476,10 +476,10 @@ The direction heading at sign scale; see the Legend Height Rule. Nowrap, at the 
 Two runs, left-aligned, a rule beneath (0.875rem below the ink). First the name (Name) and the offer (Offer) on one baseline, 0.5em apart; then, 0.75rem below, the facts (Facts). A run wraps between its parts, 0.5rem apart: the offer first drops under the name whole, then splits at its dash. Each part keeps a leading zone for its separator (1.45em holding the em dash, 0.75em holding the middle dot); the parts are pulled one zone left and the run clips that strip (`overflow-x: clip`), so a part that starts a line never shows its separator. Separators are generated content with empty alt text (`content: '—' / ''`); the facts are a list named "Stack". The h-card classes stay on the name, role and place.
 
 ### Platform Head
-The Garage's head, in the pattern of the Friends head: a paint → tile (`SIGN_ARROW`) with the platform legend beside it, the page's visible `h1`, "My garage".
+The Garage's head, in the pattern of the Friends head: a paint tile carrying the garage pictogram (`GARAGE`, `src/lib/sign/pictograms.js`) with the platform legend beside it, the page's visible `h1`, "My garage". The pictogram is a gable frame around a closed roll-up door of three slats, solid, in the arrows' weight and in the box `SIGN_ARROW` fills. You are already here, so the tile shows the place, not a way to it (user, 2026-10-12); the home page's → tile still points to it.
 - **Size:** tile `tile-featured` (8.75rem), giving to `tile-featured-min` (7.25rem) under the Garage budget; `tile-gap-featured` (1.5rem) to the legend, which stands 1.375rem below the tile's top. In the compact board the tile is clamp(3.5rem, 13cqi, 5rem), centred beside the legend, 1rem apart, and the legend's offset is 0.
 - **Linking:** none. The head is not a link, and the tile is decorative (`aria-hidden`).
-- **Motion:** its arrow pushes out once on arrival, from 9% behind; it never leans.
+- **Motion:** none. The pictogram is not an arrow, so it holds still (the Arrows Move Rule).
 
 ### Departure Row
 A destination row that says what it proves: title, claim, stroked arrow, ruled above and closed beneath like every destination row.
@@ -522,7 +522,7 @@ The site's wayfinding strip on every page inside the shell: Home, My garage, Fri
 - **Cells:** equal columns, 4rem tall in the bottom bar; 3.5rem tall in the rail; 2.25rem tall with 0.75rem inline padding in the strip. In the bar and the rail a label keeps 0.375rem clear of its cell's sides; one too long for that ("My garage" on phones up to about 393px wide, and in the rail) breaks onto two centred, balanced lines at line-height 1.1. The strip never wraps.
 
 ### Motion
-- **Arrival (once):** each tile arrow pushes out the way it points: the home → and the Garage head's → from 9% behind, the ↗ along its diagonal (0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Arrival (once):** each tile arrow pushes out the way it points: the home → from 9% behind, the ↗ along its diagonal (0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).
 - **Replay (home):** pointing at any link in a direction, or reaching one from the keyboard, sends its tile arrow on, only ever forward: it leaves through the tile's far edge (to `--exit`, 100% the way it points, 0.3s, ease-in), and arrives again from behind (from `--enter`, the opposite 100%, 0.9s, same ease-out as the arrival) to rest. Leaving the link never interrupts it. A link reached while it plays, or while the arrival itself still runs, queues exactly one more play (a flag, not a count), which starts when the current one ends. Driven from the page script (Web Animations), which reads `--exit` and `--enter` from the arrow's CSS.
 - **Inset step:** row label and arrow translate 0.375rem (0.3s, same easing); on an exit row the numeral tile steps with the label.
 - **Up-right (Reach me, Friends):** a ↗ tile arrow arrives once along its diagonal (from −9% 9%, 0.9s, 0.15s delay, same easing). On the home page pointing at any Reach me row sends it out up-right and back in from the lower left. On Friends pointing at any name leans the tile arrow 6% up-right, and the row's badge arrow and the name's own arrow 8% up-right (0.3s, same easing).

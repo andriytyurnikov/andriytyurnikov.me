@@ -1,6 +1,7 @@
 <script>
 	import { resolve } from '$app/paths';
-	import { ROW_ARROW, SIGN_ARROW } from '#lib/sign/arrows.js';
+	import { ROW_ARROW } from '#lib/sign/arrows.js';
+	import { GARAGE } from '#lib/sign/pictograms.js';
 
 	// Each line says what the experiment proves, in the words of its own description.
 	const departures = [
@@ -33,7 +34,7 @@
 <div class="garage ui-sign" style={claimLine}>
 	<header class="head">
 		<span class="tile" aria-hidden="true">
-			<svg class="sign-arrow" viewBox="0 0 100 100"><path d={SIGN_ARROW} /></svg>
+			<svg class="pictogram" viewBox="0 0 100 100"><path d={GARAGE} /></svg>
 		</span>
 		<h1 class="title"><span class="title-text">My garage</span></h1>
 	</header>
@@ -54,7 +55,7 @@
 <style>
 	/*
 	 * The Garage as a platform departure board (DESIGN.md): the platform's name beside its
-	 * arrow tile, then every experiment as a ruled destination row saying what it proves.
+	 * pictogram, then every experiment as a ruled destination row saying what it proves.
 	 */
 	.garage {
 		--edge: 1.875rem;
@@ -111,7 +112,8 @@
 		text-box: trim-both cap alphabetic;
 	}
 
-	/* Head: the → tile beside the platform's name, as Friends stands its ↗ tile */
+	/* Head: the garage pictogram's tile beside the platform's name, where Friends stands its
+	   ↗ tile. You are here, so the tile shows the place, not a way to it, and holds still. */
 	.head {
 		display: grid;
 		grid-template-columns: var(--tile) 1fr;
@@ -128,7 +130,7 @@
 		color: var(--enamel);
 	}
 
-	.sign-arrow {
+	.pictogram {
 		width: 100%;
 		height: 100%;
 		fill: currentColor;
@@ -303,17 +305,6 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		/* Once, on arrival: the arrow pushes out the way it points. */
-		.sign-arrow {
-			animation: push-out 0.9s 0.15s var(--ease-out) backwards;
-		}
-
-		@keyframes push-out {
-			from {
-				translate: -9% 0;
-			}
-		}
-
 		.row-title,
 		.row-arrow {
 			transition: translate 0.3s var(--ease-out);
