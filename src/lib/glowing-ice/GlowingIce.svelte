@@ -1,186 +1,183 @@
 <script>
-	import { browser } from '$app/env';
+	/*
+	 * Glowing Ice: page transitions for SvelteKit, chosen by rules.
+	 *
+	 * Put it around a layout's children. When a navigation changes the page under that
+	 * layout, the old page and the new one share the stage for the length of a transition,
+	 * and the first rule matching the navigation (rules.js) says which transition plays.
+	 *
+	 * Nesting: a Glowing Ice inside a deeper layout passes its layout's route id as `scope`.
+	 * The instances above it then leave navigations inside that layout to it, so one
+	 * navigation is animated once, by the deepest instance whose layout stays on screen.
+	 *
+	 * Under `prefers-reduced-motion: reduce` pages swap at once; the rules' hooks still run.
+	 */
+	import { getContext, setContext } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { navigating, page } from '$app/state';
 	import { onNavigate } from '$app/navigation';
-	import { tick } from 'svelte';
+	import { page } from '$app/state';
+	import { matchRule, passageOf, within } from './rules.js';
 
-	const noop = () => {};
+	/**
+	 * @typedef {import('./rules.js').Rule} Rule
+	 * @typedef {import('./rules.js').Passage} Passage
+	 * @typedef {import('./rules.js').TransitionSpec} TransitionSpec
+	 */
 
-	let {
-		children,
-		debug = false,
-		enableViewTransitions = false, // Flag for future granular control
-		enableSvelteTransitions = true, // Flag for future granular control
-		rules = []
-	} = $props();
+	/**
+	 * @type {{
+	 *   children: import('svelte').Snippet,
+	 *   rules?: Rule[],
+	 *   scope?: string,
+	 *   scroll?: boolean,
+	 *   debug?: boolean
+	 * }}
+	 */
+	let { children, rules = [], scope, scroll = false, debug = false } = $props();
 
-	// Reactive state
-	let prefersReducedMotionMediaQuery = new MediaQuery('prefers-reduced-motion: reduce');
-	const viewTransitionsSupported = $derived(browser && 'startViewTransition' in document);
+	/**
+	 * A page on the stage: the rule it arrived by, and, once a newer page replaces it, the
+	 * rule it leaves by (the newer page's).
+	 * @typedef {{ id: number, path: string, rule?: Rule, leaving?: Rule }} Entry
+	 */
 
-	let viewTransitionsActive = $derived.by(() => {
-		if (!browser) return false;
+	const SCOPES = Symbol.for('glowing-ice.scopes');
+	const reducedMotion = new MediaQuery('prefers-reduced-motion: reduce');
 
-		return (
-			!prefersReducedMotionMediaQuery.current && viewTransitionsSupported && enableViewTransitions
-		);
-	});
+	// Tell the Glowing Ice above which layout this one animates inside, and collect the same
+	// from the ones below.
+	/** @type {string[] | undefined} */
+	const above = getContext(SCOPES);
+	/** @type {string[]} */
+	const below = [];
+	setContext(SCOPES, below);
 
-	let svelteTransitionsActive = $derived.by(() => {
-		if (!browser) return false;
-
-		return (
-			!viewTransitionsActive && !prefersReducedMotionMediaQuery.current && enableSvelteTransitions
-		);
-	});
-
-	let derivedKey = $derived(page.url.pathname);
-
-	const matchesRouteId = (expected, actual) =>
-		Array.isArray(expected) ? expected.includes(actual) : expected === actual;
-
-	const derivedMatchingRules = $derived.by(() => {
-		// navigating from $app/state is always an object; its props are null when idle
-		if (!navigating?.type) return [];
-
-		return rules.filter((rule) => {
-			if (!rule) return false;
-
-			// Check navigation type first
-			if (Object.hasOwn(rule, 'withType')) {
-				const withType = rule.withType;
-				const navType = navigating?.type;
-				if (Array.isArray(withType) ? !withType.includes(navType) : withType !== navType)
-					return false;
-			}
-
-			// 'enter' navigation has a null `.from`, so a rule that names one cannot match
-			if (Object.hasOwn(rule, 'fromRouteId')) {
-				if (navigating?.type === 'enter') return false;
-
-				if (!matchesRouteId(rule.fromRouteId, navigating?.from?.route?.id)) {
-					return false;
-				}
-			}
-
-			if (Object.hasOwn(rule, 'toRouteId')) {
-				if (!matchesRouteId(rule.toRouteId, navigating?.to?.route?.id)) {
-					return false;
-				}
-			}
-
-			return true;
-		});
-	});
-
-	const derivedActiveRule = $derived.by(() => {
-		return derivedMatchingRules[0] || {};
-	});
-
-	const derivedIntro = $derived.by(() => {
-		return svelteTransitionsActive
-			? derivedActiveRule?.intro?.function || derivedActiveRule?.transition?.function || noop
-			: noop;
-	});
-
-	const derivedIntroParams = $derived.by(() => {
-		return derivedActiveRule?.intro?.params || derivedActiveRule?.transition?.params || {};
-	});
-
-	const derivedOutro = $derived.by(() => {
-		return svelteTransitionsActive
-			? derivedActiveRule?.outro?.function || derivedActiveRule?.transition?.function || noop
-			: noop;
-	});
-
-	const derivedOutroParams = $derived.by(() => {
-		return derivedActiveRule?.outro?.params || derivedActiveRule?.transition?.params || {};
-	});
-
-	const derivedUseViewTransitions = $derived.by(() => {
-		return viewTransitionsSupported && enableViewTransitions;
-	});
-
-	// Effects
 	$effect(() => {
-		if (browser) {
-			if (debug) console.log('View Transitions API supported:', viewTransitionsSupported);
-			if (debug) console.log('View Transitions enabled:', enableViewTransitions);
+		if (!above || !scope) return;
+		const claim = scope;
+		above.push(claim);
+		return () => {
+			above.splice(above.indexOf(claim), 1);
+		};
+	});
 
-			// First tick: component mounted
-			// Second tick: all children rendered
-			tick()
-				.then(tick)
-				.then(() => {
-					if (debug) console.log('Animations ready');
-				});
+	/** @type {Entry} */
+	let entry = { id: 0, path: page.url.pathname };
+
+	/** What the coming page change will be, decided before it lands. */
+	/** @type {{ path: string, swap: boolean, rule?: Rule } | null} */
+	let pending = null;
+
+	onNavigate((navigation) => {
+		const { from, to } = navigation;
+		if (!to || to.url.pathname === from?.url.pathname) return;
+
+		// A deeper Glowing Ice whose layout holds both ends animates this one itself.
+		const deeper = below.some(
+			(claim) => within(from?.route.id, claim) && within(to.route.id, claim)
+		);
+		const passage = passageOf(navigation);
+		const rule = deeper ? undefined : matchRule(rules, passage);
+		pending = { path: to.url.pathname, swap: !deeper, rule };
+
+		if (debug) {
+			const route = `${from?.route.id ?? '(none)'} → ${to.route.id}`;
+			console.log(
+				`[glowing-ice ${scope ?? '/'}]`,
+				passage.type,
+				passage.direction,
+				route,
+				deeper ? 'left to a deeper instance' : (rule ?? 'no rule')
+			);
 		}
 	});
 
-	// placeholder for future implementation of ViewTransitions API support
-	onNavigate((navigation) => {
-		if (navigation.shallow) return;
-		if (debug) console.log('Navigation starting:', navigation.type);
-		if (!browser) return;
-		// navigating is faster
+	// The page change itself: a new entry swaps the stage, unless a deeper instance has it.
+	const current = $derived.by(() => {
+		const path = page.url.pathname;
+		if (path === entry.path) return entry;
 
-		if (prefersReducedMotionMediaQuery.current) return;
+		const next = pending?.path === path ? pending : null;
+		pending = null;
+		if (next && !next.swap) {
+			entry.path = path;
+			return entry;
+		}
 
-		if (!derivedUseViewTransitions) return;
-		// use ViewTransition API
-		return new Promise((resolve) => {
-			document.startViewTransition(async () => {
-				resolve();
-				await navigation.complete;
-			});
-			// Wait until the new page has been created in the DOM.
-			// viewTransition.ready.then(() => {
-			// 	// Do something?
-			// });
-		});
+		entry.leaving = next?.rule;
+		entry = { id: entry.id + 1, path, rule: next?.rule };
+		return entry;
 	});
 
-	// Event handlers
-	function onoutrostart(e) {
-		return derivedActiveRule?.onoutrostart?.(e);
+	/**
+	 * Plays a rule's transition, or nothing (at once) without one or under reduced motion.
+	 * @param {Element} node
+	 * @param {TransitionSpec | undefined} spec
+	 * @param {{ direction: 'in' | 'out' | 'both' }} options
+	 */
+	function play(node, spec, options) {
+		if (!spec?.function || reducedMotion.current) return { duration: 0 };
+		return spec.function(node, spec.params ?? {}, options);
 	}
 
-	function onoutroend(e) {
-		return derivedActiveRule?.onoutroend?.(e);
+	// The arriving page stands above the leaving one, unless a rule's hooks restack them.
+	/** @param {HTMLElement} node @param {Entry} arriving @param {{ direction: 'in' | 'out' | 'both' }} options */
+	function arrive(node, arriving, options) {
+		node.style.zIndex = '1';
+		return play(node, arriving.rule?.intro ?? arriving.rule?.transition, options);
 	}
 
-	function onintrostart(e) {
-		return derivedActiveRule?.onintrostart?.(e);
-	}
-
-	function onintroend(e) {
-		return derivedActiveRule?.onintroend?.(e);
+	/** @param {HTMLElement} node @param {Entry} leaving @param {{ direction: 'in' | 'out' | 'both' }} options */
+	function leave(node, leaving, options) {
+		node.style.zIndex = '0';
+		return play(node, leaving.leaving?.outro ?? leaving.leaving?.transition, options);
 	}
 </script>
 
-<!-- glowing-ice -->
-<div
-	style="position: relative; min-width: 100%; min-height: 100%; height: 100%; display: flex; flex-direction: column; flex: 1; justify-content: stretch;"
->
-	{#key derivedKey}
+<div class="glowing-ice">
+	<!-- One item at a time, keyed by entry: each page keeps its own entry while it leaves. -->
+	{#each [current] as stage (stage.id)}
 		<div
-			style="position: absolute;
-				      top: 0; bottom: 0; left: 0; right: 0;
-							min-width: 100%;
-							min-height: 100%;
-							display: flex;
-							flex-direction: column;
-							flex: 1;
-							justify-content: stretch;"
-			in:derivedIntro|global={derivedIntroParams}
-			{onintrostart}
-			{onintroend}
-			out:derivedOutro|global={derivedOutroParams}
-			{onoutrostart}
-			{onoutroend}
+			class={['glowing-ice-stage', scroll && 'glowing-ice-stage--scroll']}
+			in:arrive={stage}
+			out:leave={stage}
+			onintrostart={(event) => stage.rule?.onintrostart?.(event)}
+			onintroend={(event) => stage.rule?.onintroend?.(event)}
+			onoutrostart={(event) => stage.leaving?.onoutrostart?.(event)}
+			onoutroend={(event) => stage.leaving?.onoutroend?.(event)}
 		>
 			{@render children()}
 		</div>
-	{/key}
+	{/each}
 </div>
+
+<style>
+	.glowing-ice {
+		position: relative;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: stretch;
+		min-width: 100%;
+		min-height: 100%;
+		height: 100%;
+	}
+
+	/* Pages share the stage while they pass, so each fills it. */
+	.glowing-ice-stage {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: stretch;
+		min-width: 100%;
+		min-height: 100%;
+	}
+
+	/* With `scroll`, each page scrolls on its own stage: the leaving page keeps its place
+	   while it goes, and the arriving page starts at its top. */
+	.glowing-ice-stage--scroll {
+		overflow: auto;
+	}
+</style>

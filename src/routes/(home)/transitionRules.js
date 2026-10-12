@@ -1,42 +1,47 @@
 import { linear } from 'svelte/easing';
 import { blur, fade, fly, scale } from 'svelte/transition';
 
+/*
+ * Transitions between the site's halves: the home page, the navbar shell and the fullscreen
+ * pages. Navigations inside the shell belong to its own Glowing Ice ((navbar)/transitionRules.js).
+ * Back and forward ('popstate') replay the same passage.
+ */
+const WAYS = /** @type {const} */ (['link', 'popstate']);
+
 export default [
 	{
-		withType: 'enter',
-		toRouteId: '/(home)',
-		transition: { function: fade, params: { duration: 250, easing: linear } }
-	},
-	{
-		withType: 'link',
+		withType: WAYS,
 		toRouteId: '/(home)',
 		intro: {
 			function: fly,
 			params: { duration: 450, easing: linear, y: '-100%', opacity: 1 }
 		},
-		onintrostart: (e) => (e.target.style.zIndex = '100'),
+		onintrostart: (/** @type {Event} */ e) =>
+			/** @type {HTMLElement} */ ((e.target).style.zIndex = '100'),
 		outro: {
 			function: fade,
 			params: { duration: 450, easing: linear, opacity: 1 }
 		},
-		onoutrostart: (e) => (e.target.style.zIndex = '10')
+		onoutrostart: (/** @type {Event} */ e) =>
+			/** @type {HTMLElement} */ ((e.target).style.zIndex = '10')
 	},
 	{
-		withType: 'link',
+		withType: WAYS,
 		fromRouteId: '/(home)',
 		toRouteId: '/(home)/(navbar)/garage',
 		outro: {
 			function: fly,
 			params: { duration: 450, easing: linear, y: '-100%', opacity: 1 }
 		},
-		onoutrostart: (e) => (e.target.style.zIndex = '100'),
+		onoutrostart: (/** @type {Event} */ e) =>
+			/** @type {HTMLElement} */ ((e.target).style.zIndex = '100'),
 		intro: {
 			function: fade,
 			params: { duration: 450, easing: linear }
 		}
 	},
 	{
-		withType: 'link',
+		withType: WAYS,
 		fromRouteId: '/(home)/(navbar)/garage',
 		toRouteId: '/(home)/(fullscreen)/garage/fov-map',
 		transition: {
@@ -45,7 +50,7 @@ export default [
 		}
 	},
 	{
-		withType: 'link',
+		withType: WAYS,
 		fromRouteId: '/(home)/(fullscreen)/garage/fov-map',
 		toRouteId: '/(home)/(navbar)/garage',
 		transition: {
@@ -54,37 +59,7 @@ export default [
 		}
 	},
 	{
-		withType: 'link',
-		fromRouteId: '/(home)/(navbar)/garage',
-		toRouteId: '/(home)/(navbar)/garage/mobile-first-layouts',
-		transition: {
-			function: fade,
-			params: { duration: 250, easing: linear }
-		}
-	},
-	{
-		withType: 'link',
-		fromRouteId: '/(home)/(navbar)/garage/mobile-first-layouts',
-		toRouteId: '/(home)/(navbar)/garage',
-		transition: {
-			function: fade,
-			params: { duration: 250, easing: linear }
-		}
-	},
-	{
-		withType: 'link',
-		fromRouteId: '/(home)/(navbar)/garage',
-		toRouteId: '/(home)/(navbar)/garage/no-more-top-hamburger',
-		transition: { function: fade, params: { duration: 250, easing: linear } }
-	},
-	{
-		withType: 'link',
-		fromRouteId: '/(home)/(navbar)/garage/no-more-top-hamburger',
-		toRouteId: '/(home)/(navbar)/garage',
-		transition: { function: fade, params: { duration: 250, easing: linear } }
-	},
-	{
-		withType: 'link',
+		withType: WAYS,
 		fromRouteId: '/(home)/(navbar)/garage/mobile-first-layouts',
 		toRouteId: '/(home)/(fullscreen)/garage/mobile-first-layouts/cover',
 		intro: {
@@ -97,7 +72,7 @@ export default [
 		}
 	},
 	{
-		withType: 'link',
+		withType: WAYS,
 		toRouteId: '/(home)/(navbar)/garage/mobile-first-layouts',
 		fromRouteId: '/(home)/(fullscreen)/garage/mobile-first-layouts/cover',
 		outro: {

@@ -49,7 +49,9 @@
 	</nav>
 
 	<main class="ui-shell-main bg-black text-slate-200 flex flex-col flex-1">
-		<GlowingIce rules={transitionRules}>
+		<!-- Pages inside the shell swap here, each on a stage that scrolls itself, so the
+		     shell and its bar stay put. -->
+		<GlowingIce rules={transitionRules} scope="/(home)/(navbar)" scroll>
 			{@render children()}
 		</GlowingIce>
 	</main>
