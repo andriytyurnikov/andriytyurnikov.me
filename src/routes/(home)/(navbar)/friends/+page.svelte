@@ -513,14 +513,27 @@
 			transition: translate 0.3s var(--ease-out);
 		}
 
-		.friends:has(.person:hover, .person:focus-visible) .tile-arrow {
+		/* Leaning on focus or press everywhere, on hover only where the device can hover,
+		   as the names invert, so a tapped name doesn't leave its arrows leaning. */
+		.friends:has(.person:focus-visible, .person:active) .tile-arrow {
 			translate: 6% -6%;
 		}
 
-		.row:has(.person:hover, .person:focus-visible) .badge-arrow,
-		.person:hover .person-arrow,
-		.person:focus-visible .person-arrow {
+		.row:has(.person:focus-visible, .person:active) .badge-arrow,
+		.person:focus-visible .person-arrow,
+		.person:active .person-arrow {
 			translate: 8% -8%;
+		}
+
+		@media (hover: hover) {
+			.friends:has(.person:hover) .tile-arrow {
+				translate: 6% -6%;
+			}
+
+			.row:has(.person:hover) .badge-arrow,
+			.person:hover .person-arrow {
+				translate: 8% -8%;
+			}
 		}
 	}
 </style>
