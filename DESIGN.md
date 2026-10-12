@@ -35,18 +35,12 @@ typography:
     fontWeight: 650
     lineHeight: 1
     letterSpacing: "-0.005em"
-  featured:
+  legend-platform:
     fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
-    fontSize: "5rem"
+    fontSize: "5.5rem"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.02em"
-  pillars:
-    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 700
-    lineHeight: 1.3
-    letterSpacing: "-0.01em"
   row-title:
     fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
     fontSize: "1.625rem"
@@ -176,7 +170,7 @@ spacing:
   tile-gap-featured: "1.5rem"
   board-row: "3.75rem"
   board-row-compact: "4.5rem"
-  board: "32.125rem"
+  board: "28.375rem"
   navbar: "4rem"
   rail: "4.5rem"
   rail-cell: "3.5rem"
@@ -228,9 +222,9 @@ components:
     textColor: "{colors.paint}"
     typography: "{typography.name}"
     padding: "0 0 0.875rem"
-  featured-departure:
+  platform-head:
     textColor: "{colors.paint}"
-    typography: "{typography.featured}"
+    typography: "{typography.legend-platform}"
     size: "{spacing.tile-featured}"
   departure-row:
     backgroundColor: "{colors.enamel}"
@@ -337,17 +331,17 @@ components:
 
 **Creative North Star: "The Wayfinding Sign"**
 
-The site is a directional sign read at a distance. One matte near-black enamel panel runs edge to edge. White sign lettering in one grotesque, white square arrow tiles carrying black arrows, and thin white rules do all the work. Nothing else is on the panel. Letter heights are set the way sign standards set them, by reading distance: every size is in rem, and rem is the site's angular unit (the root font-size is set per device tier at 16/20/24/28/32px for mobile/tablet/laptop/desktop/4K, and 1° ≈ 2.4rem). A legend therefore subtends roughly the same visual angle on a phone at 30cm and a 4K monitor at 70cm.
+The site is a directional sign read at a distance. One matte near-black enamel panel runs edge to edge. White sign lettering in one grotesque, white square arrow tiles carrying black arrows, and thin white rules do all the work. Nothing else is on the panel. Letter heights are set the way sign standards set them, by reading distance: every size is in rem, and rem is the site's angular unit (the root font-size is set per device tier at 16/20/24/28/32px for mobile/tablet/laptop/desktop/4K, the tier read from the screen, not the window, by a head script in `src/app.html` (window media queries are the fallback without JS), so browser zoom enlarges the page instead of dropping a tier; and 1° ≈ 2.4rem). A legend therefore subtends roughly the same visual angle on a phone at 30cm and a 4K monitor at 70cm.
 
 The density is low and the hierarchy blunt: a slim station band, then two directions at sign scale, and nothing beneath. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.
 
-The same sign carries on past the front door. The Garage is a platform departure board: one featured departure at sign scale, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.
+The same sign carries on past the front door. The Garage is a platform departure board: the platform's name at sign scale beside its arrow tile, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.
 
 Friends in Craft is an interchange's connections panel: each field of craft is a line, shown as an inverted badge, and the people in it are the destinations it reaches, every one of them off the site. About is a station's exit board: who he is at sign scale, what interests him, the whole stack in ruled columns, then numbered exits to work together.
 
 **Key Characteristics:**
 - One enamel panel, one paint colour, one grotesque.
-- Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most, the Garage's single featured departure at 5rem and the Friends connections legend at 5.5rem.
+- Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most, the two lone legends beside a tile (the Garage's platform legend and the Friends connections legend) at 5.5rem.
 - Square white arrow tiles with heavy drawn arrows; thin white rules between every band and row.
 - One interactive state: inversion to the white panel.
 - Arrows are the only things that move.
@@ -379,12 +373,11 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 - **Name** (700, 1.375rem, -0.01em): the station band's name.
 - **Offer** (500, 1.375rem): the band's role and place, at the name's size and lighter, on the name's line. Short of room it drops under the name, then splits at its dash, which is then dropped, never left hanging (user, 2026-10-11, from the critique: the offer had been the smallest text on the page).
 - **Facts** (500, 1.125rem): the stack under the offer, "Rails · Node.js · SvelteKit · PostgreSQL", the names About uses, between spaced middle dots.
-- **Featured** (700, 5rem max, line-height 1, -0.02em, nowrap): the Garage's featured departure ("The Ergonomic Web"), the largest of fixed sizes from 5rem down to 1.25rem whose line fits its room beside the tile. The one size above the legend; see the Legend Height Rule.
-- **Pillars** (700, 1.5rem max, line-height 1.3, -0.01em, `text-wrap: balance`): the line under the featured departure: 1.5, 1.25 or 1.125rem, the largest whose one line fits its room; below that it wraps at 1rem rather than shrinking.
+- **Platform Legend** (700, 5.5rem max, line-height 1, -0.02em, nowrap): the Garage's visible heading ("My garage") beside its tile, the largest of fixed sizes 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5 or 5.5rem whose line fits its room beside the tile. Thresholds are "My garage"'s measured 4.681em × the size plus a hair: 9.55, 11.9, 14.3, 16.65, 19.05, 21.45, 23.8 and 26.2rem of room. Its 1.75rem floor stays above the compact row titles (1.375rem). The first exception to the Legend Height Rule.
 - **Row Title** (700, 1.625rem, -0.005em): departure-row titles on the Garage board; 1.375rem in the compact board.
 - **Row Claim** (500, 1.25rem, line-height 1.3, `text-wrap: pretty`): the one line on what an experiment proves; 1rem in the compact board.
 - **Nav Label** (600; 1rem in the bottom bar, 0.875rem in the side rail, 1.25rem in the top strip): navbar destinations. The rail's 0.875rem is the floor; nothing on the sign is set smaller.
-- **Connections Legend** (700, 5.5rem max, line-height 1, -0.02em, nowrap): "Friends in Craft", the largest of fixed sizes from 5.5rem down to 1.75rem that fits its room beside the tile. Comp-measured; the second exception to the Legend Height Rule.
+- **Connections Legend** (700, 5.5rem max, line-height 1, -0.02em, nowrap): "Friends in Craft", the largest of fixed sizes 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5 or 5.5rem that fits its room beside the tile. Comp-measured; the second exception to the Legend Height Rule.
 - **Badge** (700, 1.5rem, -0.01em, nowrap; 1.25rem on phones): field labels inside the inverted field badges.
 - **Connection Name** (650, 1.5rem, letter-spacing normal; 1.375rem on phones): the people on the Friends board. In a crowded row they condense by whole eighths to share one line, never below 1.125rem.
 - **Exit Legend** (700, 4, 3.5, 3, 2.5 or 2.25rem, line-height 1.05, -0.02em, `text-wrap: balance`): About's opening line ("Web enthusiast, generalist, tweaker."), the largest size whose line fits the board; rather than go below 2.25rem it wraps (on phones).
@@ -399,7 +392,7 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 ### Named Rules
 **The No Fluid Type Rule.** No type size follows the width, or the height (user, 2026-10-11): no `vw` or container-unit sizes, no `min(max, room × fit)` fit factors, no `clamp()` with a width term. Every size is a fixed rem value (rem itself is set per device tier, the site's angular unit). Where words would overrun, a size steps down to the next fixed value at a breakpoint: a container query on the text's own room, written in rem, which container queries resolve against the tier root (media queries can't). Thresholds are the measured em width of the set text in Inter Tight × the size, with a hair to spare; a sized line sits in its own block (`display: block`) so its cap-height trim reads its own font.
 
-**The Legend Height Rule.** Legends are 4rem at most, and the two legends on one panel always share one size, stepping by half-rems (4, 3.5, 3, 2.5, 2rem) only when the wider of them would overrun its room. The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. **Exception: the featured departure.** A board's single featured departure, standing alone beside its tile with no second legend to match, reaches 5rem, stepping by the same method. **Exception: the connections legend.** "Friends in Craft", likewise alone beside its tile, reaches 5.5rem (measured from the approved comp), stepping by the same method. A lone legend without a tile (About's exit legend) stays at 4rem at most, takes the largest step that fits its board, and wraps, balanced, rather than stepping below 2.25rem.
+**The Legend Height Rule.** Legends are 4rem at most, and the two legends on one panel always share one size, stepping by half-rems (4, 3.5, 3, 2.5, 2rem) only when the wider of them would overrun its room. The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. **Exception: the platform legend.** The Garage's "My garage", standing alone beside its tile with no second legend to match, reaches 5.5rem, stepping by the same method. **Exception: the connections legend.** "Friends in Craft", likewise alone beside its tile, reaches 5.5rem (measured from the approved comp), stepping by the same method. A lone legend without a tile (About's exit legend) stays at 4rem at most, takes the largest step that fits its board, and wraps, balanced, rather than stepping below 2.25rem.
 
 **The One Grotesque Rule.** One family, weights 500–700. No second face, no italic, no mono, no system display face.
 
@@ -415,19 +408,19 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Portrait never gives way.** In portrait the budget is off: the page scrolls as a phone page does, a few px on a phone, by design.
 
-**Garage board.** One column inside the `measure`, side margin `edge` (1.875rem), 2rem above and 3rem below. The featured departure (an 8.75rem tile, a 1.5rem gap, then featured and pillars 1.6875rem apart, starting 0.875rem below the tile's top) sits 1.375rem above the departure rows. Row pitch is 3.75rem (`board-row`). Each row is three columns, title, claim and arrow, 1rem apart. The title column is `min(21.25rem, 100cqi − longest claim − 3.625rem)`, so claims stay on one line and the title column gives way first. When the board is narrower than 47.5rem (container query) each claim drops under its title, 0.625rem below it, with 1rem block padding.
+**Garage board.** One column inside the `measure`, side margin `edge` (1.875rem), 2rem above. Below the board there is only the budget's air (1.125rem); where scroll-driven animations exist (`@supports (animation-timeline: scroll())`), a scroll-timeline animation on the page's root makes the room below 0 while the board fits and 3rem only while the page actually scrolls, so a board that fits never scrolls for empty space. The head (an 8.75rem tile, a 1.5rem gap, then the platform legend 1.375rem below the tile's top) sits 1.375rem above the departure rows. Row pitch is 3.75rem (`board-row`). Each row is three columns, title, claim and arrow, 1rem apart. The title column is `min(21.25rem, 100cqi − longest claim − 3.625rem)`, so claims stay on one line and the title column gives way first. When the board is narrower than 47.5rem (container query) each claim drops under its title, 0.625rem below it, with 1rem block padding.
 
-**Garage height budget.** The board needs the bar (3.125rem under the laptop top strip, otherwise 0) plus 32.125rem (`board`). On a shorter landscape screen it gives way in order: (1) the tile, 8.75rem down to 7.25rem; (2) the space above and below the departure (up to 1.125rem, two-thirds from above, one-third from below); (3) row pitch, 3.75rem down to 3.25rem. Past that the page scrolls; lettering never shrinks.
+**Garage height budget.** The board needs the bar (3.125rem under the laptop top strip, otherwise 0) plus 28.375rem (`board`). On a shorter landscape screen it gives way in order: (1) the tile, 8.75rem down to 7.25rem; (2) the space above and below the head (up to 1.125rem, two-thirds from above, one-third from below); (3) row pitch, 3.75rem down to 3.25rem, the give spread over the four rows. At 1280×720 and 1366×650 the closing rule sits exactly the air (1.125rem) above the window's bottom. Past that the page scrolls; lettering never shrinks.
 
-**Compact board.** In portrait, or at 506px or less on either axis, the budget is off and the page scrolls. The edge is 1.25rem and the top padding 1.5rem; the tile is clamp(3.5rem, 13cqi, 5rem) with a 1rem gap and stands beside the featured departure, the pillars run full width beneath (1.25rem below), and every row stacks its claim under its title at 1.375rem/1rem with a 4.5rem (`board-row-compact`) pitch.
+**Compact board.** In portrait, or at 506px or less on either axis, the budget is off and the page scrolls. The edge is 1.25rem and the top padding 1.5rem; the tile is clamp(3.5rem, 13cqi, 5rem) with a 1rem gap, centred beside the platform legend (which drops its 1.375rem offset), and every row stacks its claim under its title at 1.375rem/1rem with a 4.5rem (`board-row-compact`) pitch.
 
-**Friends board.** One column inside the `measure`, side margin `edge` (1.875rem), 2rem above and 3rem below. The head is an 8.75rem up-right tile, a 1.5rem gap, then the connections legend 1.375rem below the tile's top. The board starts 0.875rem below the tile: a rule, then one ruled row per field on a 4rem pitch (`connections-row`: 0.5rem block padding, a 2.875rem badge, the rule). Each row is two columns 1.625rem apart, badge then names; the badges share one column (subgrid, max-content), so every badge is the widest label's width. Names wrap onto further lines 0.25rem apart (3.125rem per line, `wrap-line`); a wrapped row keeps its badge beside the first line, like a line bullet. When the board is narrower than 37rem (container query) each badge stands above its names, 0.5rem apart, with 0.75rem block padding, and the badges keep one shared width, the widest label's (capped at the board).
+**Friends board.** One column inside the `measure`, side margin `edge` (1.875rem), 2rem above; below it the budget's air (1.25rem), with the room below as on the Garage board. The head is an 8.75rem up-right tile, a 1.5rem gap, then the connections legend 1.375rem below the tile's top. The board starts 0.875rem below the tile: a rule, then one ruled row per field on a 4rem pitch (`connections-row`: 0.5rem block padding, a 2.875rem badge, the rule). Each row is two columns 1.625rem apart, badge then names; the badges share one column (subgrid, max-content), so every badge is the widest label's width. Names wrap onto further lines 0.25rem apart (3.125rem per line, `wrap-line`); a wrapped row keeps its badge beside the first line, like a line bullet. When the board is narrower than 37rem (container query) each badge stands above its names, 0.5rem apart, with 0.75rem block padding, and the badges keep one shared width, the widest label's (capped at the board).
 
 **Friends height budget.** The board needs the bar plus 29rem (`connections-board`) plus 3.125rem for each extra line a crowded row wraps to (`--wrap`, set by board-width container queries: one line below 56rem, two below 44.5rem). On a shorter landscape screen it gives way in order: (1) the tile, 8.75rem down to 7.25rem; (2) the space above the tile (up to 0.75rem); (3) the rows' padding, pitch 4rem down to 3.5rem (`connections-row-min`). Past that the page scrolls.
 
 **Compact Friends.** In portrait, or at 506px or less on either axis, the budget is off and the page scrolls. The edge is 1.25rem and the top padding 1.5rem; the tile is clamp(3.5rem, 13cqi, 5rem) with a 1rem gap, centred beside the legend; the board starts 1.25rem below. Badges and name cells are 2.75rem (44px), badges 1.25rem and names 1.375rem, and names do not condense.
 
-**About board.** One column inside the `measure`, side margin `edge`, 2.25rem above and 3rem below. Exit legend, then interests 1.6875rem below, then the stack block 1.875rem below (a rule, 0.8125rem, the "Stack" label, 0.375rem, the columns), then the exits 1.6875rem below, ruled full width. Stack items are CSS columns 2rem apart, read down each column, each item over its own rule on a 2.125rem pitch (`stack-row`): four columns at any width, two below a 30rem board, five only as the budget's last stage. Exit rows run on a 4rem pitch (`exit-row`): 0.5rem block padding around a 2.875rem numeral tile, then the rule.
+**About board.** One column inside the `measure`, side margin `edge`, 2.25rem above; below it the budget's air (1.125rem), with the room below as on the Garage board. Exit legend, then interests 1.6875rem below, then the stack block 1.875rem below (a rule, 0.8125rem, the "Stack" label, 0.375rem, the columns), then the exits 1.6875rem below, ruled full width. Stack items are CSS columns 2rem apart, read down each column, each item over its own rule on a 2.125rem pitch (`stack-row`): four columns at any width, two below a 30rem board, five only as the budget's last stage. Exit rows run on a 4rem pitch (`exit-row`): 0.5rem block padding around a 2.875rem numeral tile, then the rule.
 
 **About height budget.** The board needs the bar plus 37.75rem (`exit-board`). On a shorter landscape screen it gives way in order: (1) the spacing between the bands (up to 2.75rem); (2) the stack pitch, 2.125rem down to 1.825rem (`stack-row-min`); (3) the exits pitch, 4rem down to 2.75rem (`exit-row-min`), the tiles 2.875rem down to 2.125rem (`exit-tile-min`), their figures stepping with them; (4) the stack takes five columns instead of four (a step, not a slide). Past that the page scrolls. In portrait, or at 506px or less on either axis, the budget is off: the edge is 1.25rem, the top padding 1.5rem, and exit tiles 2.75rem (44px) with a 1rem gap. An exit's figure is part of its tile, but it is still lettering, so it steps rather than scales (the No Fluid Type Rule): 2rem in a tile of 2.7rem or more, 1.75rem from 2.4rem, else 1.5rem.
 
@@ -482,17 +475,18 @@ The direction heading at sign scale; see the Legend Height Rule. Nowrap, at the 
 ### Station Band
 Two runs, left-aligned, a rule beneath (0.875rem below the ink). First the name (Name) and the offer (Offer) on one baseline, 0.5em apart; then, 0.75rem below, the facts (Facts). A run wraps between its parts, 0.5rem apart: the offer first drops under the name whole, then splits at its dash. Each part keeps a leading zone for its separator (1.45em holding the em dash, 0.75em holding the middle dot); the parts are pulled one zone left and the run clips that strip (`overflow-x: clip`), so a part that starts a line never shows its separator. Separators are generated content with empty alt text (`content: '—' / ''`); the facts are a list named "Stack". The h-card classes stay on the name, role and place.
 
-### Featured Departure
-The Garage's starting point: a paint arrow tile with the featured legend beside it and the pillars line beneath.
-- **Size:** tile `tile-featured` (8.75rem), giving to `tile-featured-min` (7.25rem) under the Garage budget; `tile-gap-featured` (1.5rem) to the text.
-- **Linking:** the whole tile-and-text block is one link.
-- **Hover / Focus:** the tile stays white and its arrow leans 7% the way it points; the text does not invert. Focus is a `rule` (0.125rem) paint outline drawn inside the link box (offset −0.125rem), flush with the board column.
+### Platform Head
+The Garage's head, in the pattern of the Friends head: a paint → tile (`SIGN_ARROW`) with the platform legend beside it, the page's visible `h1`, "My garage".
+- **Size:** tile `tile-featured` (8.75rem), giving to `tile-featured-min` (7.25rem) under the Garage budget; `tile-gap-featured` (1.5rem) to the legend, which stands 1.375rem below the tile's top. In the compact board the tile is clamp(3.5rem, 13cqi, 5rem), centred beside the legend, 1rem apart, and the legend's offset is 0.
+- **Linking:** none. The head is not a link, and the tile is decorative (`aria-hidden`).
+- **Motion:** its arrow pushes out once on arrival, from 9% behind; it never leans.
 
 ### Departure Row
 A destination row that says what it proves: title, claim, stroked arrow, ruled above and closed beneath like every destination row.
 - **Height:** `board-row` (3.75rem) pitch less the rule, giving to 3.25rem under the budget; `board-row-compact` (4.5rem) in the compact board, with 1rem block padding whenever the claim sits under the title.
 - **Type:** Row Title and Row Claim; arrow 1.625rem, stroke 3.
-- **Hover / Focus:** the Inversion Rule, exactly as the Destination Row: a paint panel flush with the rules, enamel type (0.12s ease-out); the title and arrow step `inset` (0.375rem) inside. The claim holds still.
+- **Rows:** four, Glowing Ice first (user, 2026-10-12), then Field of View Map, Ergonomic Typography and Mobile-first Layouts.
+- **Hover / Focus:** the Inversion Rule, exactly as the Destination Row: a paint panel flush with the rules, enamel type (0.12s ease-out); the title and arrow step `inset` (0.375rem) inside. The claim holds still. Hover inverts only where the device can hover (`@media (hover: hover)`); on touch a row inverts while pressed (`:active`); focus inverts everywhere.
 
 ### Field Badge / Connections Row
 Friends' rows: an inverted field badge (the line), then the names it reaches, ruled above and closed beneath.
@@ -505,7 +499,7 @@ Friends' rows: an inverted field badge (the line), then the names it reaches, ru
 A person on the Friends board: name, then the up-right row arrow, as an external link.
 - **Shape:** a cell the badge's height, with a 0.625rem pad outside the letters (so the letters, not the cell, line up), a 0.875rem gap to a 1.125rem `OUT_ROW_ARROW`, 1.25rem between names.
 - **Crowded rows:** a row with several names condenses them by whole eighths to share one line, down to 1.125rem (Ruby on Rails: 1.5rem from a 45.2rem names column, 1.125rem from 35.85rem). Below that, its first two names share the first of two lines, again by steps (1.5rem from 30.85rem to 1.125rem from 24.35rem); below 24.35rem each name takes a line at full size. The thresholds are computed from the row's measured names and must be recomputed if they change. Inside a crowded row the arrow gap is 0.625rem. Phones do not condense: 2.75rem (44px) cells, names 1.375rem.
-- **Hover / Focus:** the name inverts into a badge-like paint cell (0.12s ease-out). Focus adds the navbar's enamel `rule` ring at −0.25rem inside the cell.
+- **Hover / Focus:** the name inverts into a badge-like paint cell (0.12s ease-out). Hover inverts only where the device can hover (`@media (hover: hover)`); on touch a name inverts while pressed (`:active`); focus inverts everywhere. Focus adds the navbar's enamel `rule` ring at −0.25rem inside the cell.
 - **Links:** every name opens in a new tab and carries visually hidden "(opens in a new tab)" text.
 
 ### Exit Row with Numeral Tile
@@ -523,14 +517,13 @@ About's stack: a rule, the "Stack" label, then the items in CSS columns, read do
 The site's wayfinding strip on every page inside the shell: Home, My garage, Friends, About, in Nav Label type on enamel behind a thin rule. No icons. The Garage is labelled "My garage" wherever a visitor reads its name (navbar, home legend, About exit, page title), so its unfinished work isn't taken for a portfolio.
 - **Placement:** bottom bar, right rail or top strip (see Layout).
 - **Current destination:** an inverted paint cell. The destination's own page carries `aria-current="page"`; an article inside a section marks the section `aria-current="true"`. Home is never marked from inside the shell.
-- **Hover:** the cell inverts (0.12s ease-out).
+- **Hover:** the cell inverts (0.12s ease-out), only where the device can hover (`@media (hover: hover)`); on touch it inverts while pressed (`:active`).
 - **Focus:** the cell inverts and adds an enamel `rule` (0.125rem) ring at −0.25rem offset inside it, so focus stays visible on the current cell and never reads as a second current page.
 - **Cells:** equal columns, 4rem tall in the bottom bar; 3.5rem tall in the rail; 2.25rem tall with 0.75rem inline padding in the strip. In the bar and the rail a label keeps 0.375rem clear of its cell's sides; one too long for that ("My garage" on phones up to about 393px wide, and in the rail) breaks onto two centred, balanced lines at line-height 1.1. The strip never wraps.
 
 ### Motion
-- **Arrival (once):** each tile arrow pushes out the way it points: the home → from 9% behind, the ↗ along its diagonal (0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Arrival (once):** each tile arrow pushes out the way it points: the home → and the Garage head's → from 9% behind, the ↗ along its diagonal (0.9s, 0.15s delay, `cubic-bezier(0.16, 1, 0.3, 1)`).
 - **Replay (home):** pointing at any link in a direction, or reaching one from the keyboard, sends its tile arrow on, only ever forward: it leaves through the tile's far edge (to `--exit`, 100% the way it points, 0.3s, ease-in), and arrives again from behind (from `--enter`, the opposite 100%, 0.9s, same ease-out as the arrival) to rest. Leaving the link never interrupts it. A link reached while it plays, or while the arrival itself still runs, queues exactly one more play (a flag, not a count), which starts when the current one ends. Driven from the page script (Web Animations), which reads `--exit` and `--enter` from the arrow's CSS.
-- **Lean:** tile arrow translates 7% the way it points (0.3s, same easing). On the Garage the single featured arrow pushes out from 9% behind and leans when the departure is hovered or focused.
 - **Inset step:** row label and arrow translate 0.375rem (0.3s, same easing); on an exit row the numeral tile steps with the label.
 - **Up-right (Reach me, Friends):** a ↗ tile arrow arrives once along its diagonal (from −9% 9%, 0.9s, 0.15s delay, same easing). On the home page pointing at any Reach me row sends it out up-right and back in from the lower left. On Friends pointing at any name leans the tile arrow 6% up-right, and the row's badge arrow and the name's own arrow 8% up-right (0.3s, same easing).
 - All movement is gated on `prefers-reduced-motion: no-preference`; the colour inversions stay for everyone.
@@ -546,7 +539,7 @@ The site's wayfinding strip on every page inside the shell: Home, My garage, Fri
 
 ### Do:
 - **Do** set every size in rem and reason about it in degrees (1° ≈ 2.4rem).
-- **Do** keep legends at 4rem or less, with the two legends on one panel at one shared size, stepping down by half-rems only when the words would overrun the column; only a board's single featured departure (5rem) and the Friends connections legend (5.5rem) go above.
+- **Do** keep legends at 4rem or less, with the two legends on one panel at one shared size, stepping down by half-rems only when the words would overrun the column; only the two lone legends beside a tile, the Garage's platform legend and the Friends connections legend (5.5rem), go above.
 - **Do** present destinations as ruled rows ending in a drawn line arrow, with rules at 0.125rem.
 - **Do** invert to the paint panel, flush with the rules, for hover and focus; step the label and arrow 0.375rem inside.
 - **Do** give back height in the recorded budget order and switch to the compact sign below 29.5rem; never let compact rows go below a 2.75rem (44px) pitch on phones, even if landscape must scroll.

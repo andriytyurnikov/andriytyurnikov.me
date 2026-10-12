@@ -26,10 +26,10 @@ Andriy's own research and the site that demonstrates it. The Garage publishes er
 
 The site has two halves, and each route group carries its own stylesheet and font subset:
 
-- **(home), the public site.** Home is a contact card. Then the Garage index and its articles: Field of View Map, Ergonomic Typography, Mobile-first Layouts and its layout demos, Glowing Ice, and The Ergonomic Web overview. Then About and Friends in Craft. Navbar pages share one shell with Glowing Ice page transitions.
+- **(home), the public site.** Home is a contact card. Then the Garage index and its articles: Field of View Map, Ergonomic Typography, Mobile-first Layouts and its layout demos, and Glowing Ice. Then About and Friends in Craft. Navbar pages share one shell with Glowing Ice page transitions.
 - **(playground), the lab.** Unlinked experiments, reachable by URL only: the 3D point of view (`/3d`, `/3d/depth-zones`, `/3d/matrix`), colour scales, display horizon, font scale, view transitions, zoned layouts.
 
-Device tiers are inferred from screen size: mobile below 507px on both axes, then tablet at 507px, laptop at 1200px, desktop at 1537px, and 4K at 2049px. Handheld tiers (phone, tablet) are judged by thumb reach. Desktop-class tiers are judged by viewing distance. The research notes are in `src/routes/(home)/(fullscreen)/ergonomic-web/CONTEXT.md`.
+Device tiers are inferred from screen size (turned to the window's orientation), so browser zoom enlarges the page instead of dropping a tier; without JavaScript they fall back to the window's size. Mobile below 507px on both axes, then tablet at 507px, laptop at 1200px, desktop at 1537px, and 4K at 2049px. Handheld tiers (phone, tablet) are judged by thumb reach. Desktop-class tiers are judged by viewing distance. The research notes are in `docs/ergonomic-web.md`.
 
 ## Capabilities and Constraints
 

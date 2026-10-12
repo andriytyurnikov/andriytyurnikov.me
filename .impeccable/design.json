@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-11T04:00:00Z",
+  "generatedAt": "2026-10-12T12:00:00Z",
   "title": "Design System: Andriy Tyurnikov",
   "extensions": {
     "adoption": "/, /garage, /friends and /about implement this system, the last three inside the navbar shell (src/routes/(home)/(navbar)/+layout.svelte), which also frames every Garage article. Garage article bodies keep the incumbent look (Tailwind, IBM Plex, sky/yellow; the shell's <main> keeps its incumbent classes) until each is redone; only they load IBM Plex (src/lib/fonts/IbmPlex.svelte, in each article layout and the (fullscreen) layout), so sign pages never wait on the Google Fonts stylesheet. The world is opted into by .ui-sign (src/styles/home.css, @layer components): --enamel, --paint, --rule, --ease-out, color-scheme dark, Inter Tight, selection; html:has(.ui-sign) paints the ground enamel and sets color-scheme dark there too, so the viewport scrollbar matches; the home page also sets theme-color #080808. Layout tokens (--edge, --gutter, --row, --tile-gap, --step, --tile) live on each surface's root, not :root. Exception: the Glowing Ice docs (/garage/glowing-ice and below) wear a look of their own (user, 2026-10-12), because the project is meant to leave the site one day: clear ice (ground #f1f8fa, ink #06242e, cyan glow #00b4d8, one cut corner on panels), Archivo and Martian Mono self-hosted in static/fonts/glowing-ice, tokens (--gi-*) on that folder's +layout.svelte. This system's rules (two paints, one grotesque) do not apply there; the site-wide ones do (no fluid type, thumb-reach navigation on handhelds).",
@@ -59,13 +59,9 @@
         "displayName": "Facts",
         "purpose": "The stack under the offer (Rails · Node.js · SvelteKit · PostgreSQL), between spaced middle dots; left out on a phone held sideways."
       },
-      "featured": {
-        "displayName": "Featured",
-        "purpose": "The Garage's single featured departure. Fixed steps from 5rem to 1.25rem, the largest that fits beside the tile; nowrap; the first exception to the Legend Height Rule."
-      },
-      "pillars": {
-        "displayName": "Pillars",
-        "purpose": "Line under the featured departure. 1.5, 1.25 or 1.125rem, the largest whose line fits; wraps at 1rem (balanced) below that."
+      "legend-platform": {
+        "displayName": "Platform Legend",
+        "purpose": "The Garage's visible h1, \"My garage\", beside its → tile. Fixed steps 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5rem, the largest whose line fits its room beside the tile: thresholds 4.681em x the size plus a hair (9.55, 11.9, 14.3, 16.65, 19.05, 21.45, 23.8, 26.2rem of room); nowrap; the 1.75rem floor stays above the compact row titles (1.375rem); the first exception to the Legend Height Rule."
       },
       "row-title": {
         "displayName": "Row Title",
@@ -97,7 +93,7 @@
       },
       "legend-connections": {
         "displayName": "Connections Legend",
-        "purpose": "\"Friends in Craft\" beside its up-right tile. Fixed steps from 5.5rem to 1.75rem, the largest that fits; nowrap; comp-measured; the second exception to the Legend Height Rule."
+        "purpose": "\"Friends in Craft\" beside its up-right tile. Fixed steps 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5rem, the largest that fits; nowrap; comp-measured; the second exception to the Legend Height Rule."
       },
       "legend-exit": {
         "displayName": "Exit Legend",
@@ -169,17 +165,12 @@
       {
         "name": "invert",
         "value": "background-color 0.12s ease-out, color 0.12s ease-out",
-        "purpose": "Hover/focus inversion of rows, departure rows, exit rows, name cells and navbar cells. Not motion-gated."
+        "purpose": "Hover/focus inversion of rows, departure rows, exit rows, name cells and navbar cells. Hover only inside @media (hover: hover); on touch, while pressed (:active); focus-visible everywhere. Not motion-gated."
       },
       {
         "name": "push-out",
         "value": "0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards; from translate(dir * -9%)",
-        "purpose": "Once, on arrival: tile arrows push outward the way they point (the home → and the Garage's featured arrow rightward; ↗ arrows use push-out-diagonal). Gated on prefers-reduced-motion: no-preference."
-      },
-      {
-        "name": "lean",
-        "value": "translate: dir * 7%, 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Tile arrow leans the way it points when the Garage's featured departure link is hovered or focused. Not used on the home page (see replay). Gated."
+        "purpose": "Once, on arrival: tile arrows push outward the way they point (the home → and the Garage head's → rightward; ↗ arrows use push-out-diagonal). Gated on prefers-reduced-motion: no-preference."
       },
       {
         "name": "replay",
@@ -227,6 +218,10 @@
         "name": "desktop-4k",
         "value": "2049px",
         "rootFontSize": "32px"
+      },
+      {
+        "name": "tier-source",
+        "value": "the screen (short and long side, turned to the window's orientation), read before first paint by the head script in src/app.html and set as data-tier on <html>; :root[data-tier] sets the root font-size (src/styles/shared/breakpoints.root.rem.css). Browser zoom shrinks the window, not the screen, so zoom enlarges the page instead of dropping a tier. Without JS the window media queries above are the fallback."
       },
       {
         "name": "angular-unit",
@@ -313,24 +308,27 @@
       "fits": "every landscape size from 1280x720 to 1920x1080 without scrolling"
     },
     "garageHeightBudget": {
-      "need": "bar + 32.125rem (bar 3.125rem in landscape >=1200px, else 0)",
+      "need": "bar + 28.375rem (bar 3.125rem in landscape >=1200px, else 0)",
       "order": [
         {
-          "give": "featured tile",
+          "give": "head tile",
           "from": "8.75rem",
           "to": "7.25rem"
         },
         {
-          "give": "space above and below the departure",
+          "give": "space above and below the head",
           "amount": "1.125rem",
           "split": "2/3 above, 1/3 below"
         },
         {
           "give": "row pitch",
           "from": "3.75rem",
-          "to": "3.25rem"
+          "to": "3.25rem",
+          "note": "the give spread over the four rows"
         }
       ],
+      "below": "the budget's air, 1.125rem; with @supports (animation-timeline: scroll()), 0 while the board fits and 3rem only while the page scrolls (scroll-timeline animation on the page root)",
+      "fits": "1280x720 and 1366x650: the closing rule sits exactly the air (1.125rem) above the window bottom",
       "beyond": "page scrolls; lettering never shrinks",
       "compact": "off in portrait or <=506px either axis"
     },
@@ -369,7 +367,7 @@
         }
       ],
       "current": "inverted paint cell; aria-current=page on the destination page, aria-current=true on a section's articles",
-      "hover": "cell inverts",
+      "hover": "cell inverts, only inside @media (hover: hover); on touch, while pressed (:active)",
       "focus": "cell inverts plus enamel 0.125rem outline at -0.25rem offset"
     },
     "arrows": [
@@ -497,28 +495,28 @@
       "css": ".ds-band { display: grid; row-gap: 0.75rem; padding: 1.25rem 1.875rem 0.875rem; background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; line-height: 1; border-bottom: 0.125rem solid #f6f6f6; } .ds-band-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.5em; font-size: 1.375rem; font-weight: 500; } .ds-band-name { font-weight: 700; letter-spacing: -0.01em; } .ds-run { display: block; overflow-x: clip; --zone: 1.45em; } .ds-parts { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 0.5rem; margin-left: calc(var(--zone) * -1); } .ds-part { padding-left: var(--zone); } .ds-dash::before, .ds-dot::before { display: inline-block; width: var(--zone); margin-left: calc(var(--zone) * -1); text-align: center; } .ds-dash::before { content: '—'; } .ds-dot::before { content: '·'; } .ds-facts { --zone: 0.75em; font-size: 1.125rem; font-weight: 500; }"
     },
     {
-      "name": "Featured Departure",
+      "name": "Platform Head",
       "kind": "custom",
-      "refersTo": "featured-departure",
-      "description": "The Garage's starting point: 8.75rem paint tile, 5rem featured legend and pillars line, all one link. Tile stays white; arrow leans 7%; focus is a rule outline inside the link box.",
-      "html": "<div class=\"ds-fd-stage\"><a class=\"ds-fd\" href=\"#\"><span class=\"ds-fd-tile\" aria-hidden=\"true\"><svg class=\"ds-fd-arrow\" viewBox=\"0 0 100 100\"><path d=\"M13 42H63L37 16H57L91 50L57 84H37L63 58H13Z\"/></svg></span><span class=\"ds-fd-text\"><span class=\"ds-fd-featured\">The Ergonomic Web</span><span class=\"ds-fd-pillars\">Four pillars: field of view, device form factors, typography, handedness</span></span></a></div>",
-      "css": ".ds-fd-stage { padding: 1.875rem; background: #080808; } .ds-fd { display: grid; grid-template-columns: 8.75rem 1fr; column-gap: 1.5rem; align-items: start; color: #f6f6f6; text-decoration: none; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; } .ds-fd-tile { display: grid; width: 8.75rem; aspect-ratio: 1; background: #f6f6f6; color: #080808; } .ds-fd-arrow { width: 100%; height: 100%; fill: currentColor; } .ds-fd-text { display: grid; gap: 1.6875rem; padding-top: 0.875rem; } .ds-fd-featured { font-size: 5rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; text-box: trim-both cap alphabetic; } .ds-fd-pillars { font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; text-box: trim-both cap alphabetic; } .ds-fd:focus-visible { outline: 0.125rem solid #f6f6f6; outline-offset: -0.125rem; } @media (prefers-reduced-motion: no-preference) { .ds-fd-arrow { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-fd:hover .ds-fd-arrow, .ds-fd:focus-visible .ds-fd-arrow { translate: 7% 0; } }"
+      "refersTo": "platform-head",
+      "description": "The Garage's head, in the pattern of the Friends head: an 8.75rem paint → tile (7.25rem under the budget) and, 1.5rem beside it and 1.375rem below its top, the visible h1 \"My garage\" at the largest fixed step from 1.75 to 5.5rem that fits. Not a link; the tile is decorative. Its arrow pushes out once on arrival from 9% behind and never leans.",
+      "html": "<div class=\"ds-ph-stage\"><header class=\"ds-ph\"><span class=\"ds-ph-tile\" aria-hidden=\"true\"><svg class=\"ds-ph-arrow\" viewBox=\"0 0 100 100\"><path d=\"M13 42H63L37 16H57L91 50L57 84H37L63 58H13Z\"/></svg></span><h1 class=\"ds-ph-title\"><span class=\"ds-ph-text\">My garage</span></h1></header></div>",
+      "css": ".ds-ph-stage { padding: 1.875rem; background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; line-height: 1; } .ds-ph { display: grid; grid-template-columns: 8.75rem 1fr; column-gap: 1.5rem; align-items: start; } .ds-ph-tile { display: grid; place-items: center; width: 8.75rem; aspect-ratio: 1; background: #f6f6f6; color: #080808; } .ds-ph-arrow { width: 100%; height: 100%; fill: currentColor; } .ds-ph-title { margin: 0; padding-top: 1.375rem; container-type: inline-size; } .ds-ph-text { display: block; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; text-box: trim-both cap alphabetic; } @container (min-width: 9.55rem) { .ds-ph-text { font-size: 2rem; } } @container (min-width: 11.9rem) { .ds-ph-text { font-size: 2.5rem; } } @container (min-width: 14.3rem) { .ds-ph-text { font-size: 3rem; } } @container (min-width: 16.65rem) { .ds-ph-text { font-size: 3.5rem; } } @container (min-width: 19.05rem) { .ds-ph-text { font-size: 4rem; } } @container (min-width: 21.45rem) { .ds-ph-text { font-size: 4.5rem; } } @container (min-width: 23.8rem) { .ds-ph-text { font-size: 5rem; } } @container (min-width: 26.2rem) { .ds-ph-text { font-size: 5.5rem; } } @media (prefers-reduced-motion: no-preference) { .ds-ph-arrow { animation: ds-ph-push-out 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards; } } @keyframes ds-ph-push-out { from { translate: -9% 0; } }"
     },
     {
       "name": "Departure Row",
       "kind": "nav",
       "refersTo": "departure-row",
-      "description": "Garage board row: title, one-line claim, stroked arrow; 3.75rem pitch; inverts on hover and focus with title and arrow stepping 0.375rem inside.",
-      "html": "<ul class=\"ds-dr-rows\"><li><a class=\"ds-dr\" href=\"#\"><span class=\"ds-dr-title\">Field of View Map</span><span class=\"ds-dr-claim\">Composition zoned by visual acuity</span><svg class=\"ds-dr-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M1 12H21.5M12.5 3L21.5 12L12.5 21\"/></svg></a></li><li><a class=\"ds-dr\" href=\"#\"><span class=\"ds-dr-title\">Ergonomic Typography</span><span class=\"ds-dr-claim\">Type sized by angle at the eye</span><svg class=\"ds-dr-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M1 12H21.5M12.5 3L21.5 12L12.5 21\"/></svg></a></li></ul>",
-      "css": ".ds-dr-rows { list-style: none; margin: 0; padding: 1.875rem; background: #080808; container-type: inline-size; } .ds-dr-rows li { border-top: 0.125rem solid #f6f6f6; } .ds-dr-rows li:last-child { border-bottom: 0.125rem solid #f6f6f6; } .ds-dr { display: grid; grid-template-columns: min(21.25rem, 100cqi - 26.3625rem - 3.625rem) 1fr auto; align-items: center; column-gap: 1rem; min-height: 3.625rem; color: #f6f6f6; text-decoration: none; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-dr-title { font-size: 1.625rem; font-weight: 700; line-height: 1; letter-spacing: -0.005em; text-box: trim-both cap alphabetic; } .ds-dr-claim { font-size: 1.25rem; font-weight: 500; line-height: 1.3; text-wrap: pretty; text-box: trim-both cap alphabetic; } .ds-dr-arrow { width: 1.625rem; height: 1.625rem; fill: none; stroke: currentColor; stroke-width: 3; } .ds-dr:hover, .ds-dr:focus-visible { background: #f6f6f6; color: #080808; outline: none; } @media (prefers-reduced-motion: no-preference) { .ds-dr-title, .ds-dr-arrow { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } } .ds-dr:hover .ds-dr-title, .ds-dr:focus-visible .ds-dr-title { translate: 0.375rem 0; } .ds-dr:hover .ds-dr-arrow, .ds-dr:focus-visible .ds-dr-arrow { translate: -0.375rem 0; } @container (width < 47.5rem) { .ds-dr { grid-template-columns: 1fr auto; grid-template-areas: 'title arrow' 'claim arrow'; row-gap: 0.625rem; padding-block: 1rem; } .ds-dr-title { grid-area: title; } .ds-dr-claim { grid-area: claim; } .ds-dr-arrow { grid-area: arrow; } }"
+      "description": "Garage board row (four: Glowing Ice first, then Field of View Map, Ergonomic Typography, Mobile-first Layouts): title, one-line claim, stroked arrow; 3.75rem pitch; inverts on hover (only where the device can hover), on touch while pressed (:active), and on focus, with title and arrow stepping 0.375rem inside.",
+      "html": "<ul class=\"ds-dr-rows\"><li><a class=\"ds-dr\" href=\"#\"><span class=\"ds-dr-title\">Glowing Ice</span><span class=\"ds-dr-claim\">Rule-driven page transitions for SvelteKit</span><svg class=\"ds-dr-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M1 12H21.5M12.5 3L21.5 12L12.5 21\"/></svg></a></li><li><a class=\"ds-dr\" href=\"#\"><span class=\"ds-dr-title\">Field of View Map</span><span class=\"ds-dr-claim\">Composition zoned by visual acuity</span><svg class=\"ds-dr-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M1 12H21.5M12.5 3L21.5 12L12.5 21\"/></svg></a></li></ul>",
+      "css": ".ds-dr-rows { list-style: none; margin: 0; padding: 1.875rem; background: #080808; container-type: inline-size; } .ds-dr-rows li { border-top: 0.125rem solid #f6f6f6; } .ds-dr-rows li:last-child { border-bottom: 0.125rem solid #f6f6f6; } .ds-dr { display: grid; grid-template-columns: min(21.25rem, 100cqi - 26.3625rem - 3.625rem) 1fr auto; align-items: center; column-gap: 1rem; min-height: 3.625rem; color: #f6f6f6; text-decoration: none; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-dr-title { font-size: 1.625rem; font-weight: 700; line-height: 1; letter-spacing: -0.005em; text-box: trim-both cap alphabetic; } .ds-dr-claim { font-size: 1.25rem; font-weight: 500; line-height: 1.3; text-wrap: pretty; text-box: trim-both cap alphabetic; } .ds-dr-arrow { width: 1.625rem; height: 1.625rem; fill: none; stroke: currentColor; stroke-width: 3; } .ds-dr:focus-visible, .ds-dr:active { background: #f6f6f6; color: #080808; outline: none; } @media (hover: hover) { .ds-dr:hover { background: #f6f6f6; color: #080808; } } @media (prefers-reduced-motion: no-preference) { .ds-dr-title, .ds-dr-arrow { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } } .ds-dr:focus-visible .ds-dr-title, .ds-dr:active .ds-dr-title { translate: 0.375rem 0; } .ds-dr:focus-visible .ds-dr-arrow, .ds-dr:active .ds-dr-arrow { translate: -0.375rem 0; } @media (hover: hover) { .ds-dr:hover .ds-dr-title { translate: 0.375rem 0; } .ds-dr:hover .ds-dr-arrow { translate: -0.375rem 0; } } @container (width < 47.5rem) { .ds-dr { grid-template-columns: 1fr auto; grid-template-areas: 'title arrow' 'claim arrow'; row-gap: 0.625rem; padding-block: 1rem; } .ds-dr-title { grid-area: title; } .ds-dr-claim { grid-area: claim; } .ds-dr-arrow { grid-area: arrow; } }"
     },
     {
       "name": "Navbar",
       "kind": "nav",
       "refersTo": "navbar-item",
-      "description": "Bottom-bar placement: equal columns, 4rem tall, rule on top, 1rem/600 labels kept 0.375rem from the cell sides (a label too long for that breaks onto two centred lines); the current destination is an inverted paint cell; focus inverts and adds an enamel ring inside the cell.",
+      "description": "Bottom-bar placement: equal columns, 4rem tall, rule on top, 1rem/600 labels kept 0.375rem from the cell sides (a label too long for that breaks onto two centred lines); the current destination is an inverted paint cell; hover inverts only where the device can hover, on touch while pressed (:active); focus inverts and adds an enamel ring inside the cell.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Site\"><ul class=\"ds-nav-list\"><li><a class=\"ds-nav-item\" href=\"#\">Home</a></li><li><a class=\"ds-nav-item\" href=\"#\" aria-current=\"page\">My garage</a></li><li><a class=\"ds-nav-item\" href=\"#\">Friends</a></li><li><a class=\"ds-nav-item\" href=\"#\">About</a></li></ul></nav>",
-      "css": ".ds-nav { background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; } .ds-nav-list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 4rem; margin: 0 1.25rem; padding: 0; list-style: none; border-top: 0.125rem solid #f6f6f6; } .ds-nav-item { display: grid; place-items: center; height: 100%; padding-inline: 0.375rem; font-size: 1rem; font-weight: 600; line-height: 1.1; text-align: center; text-wrap: balance; color: inherit; text-decoration: none; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-nav-item[aria-current], .ds-nav-item:hover, .ds-nav-item:focus-visible { background: #f6f6f6; color: #080808; outline: none; } .ds-nav-item:focus-visible { outline: 0.125rem solid #080808; outline-offset: -0.25rem; }"
+      "css": ".ds-nav { background: #080808; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; } .ds-nav-list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 4rem; margin: 0 1.25rem; padding: 0; list-style: none; border-top: 0.125rem solid #f6f6f6; } .ds-nav-item { display: grid; place-items: center; height: 100%; padding-inline: 0.375rem; font-size: 1rem; font-weight: 600; line-height: 1.1; text-align: center; text-wrap: balance; color: inherit; text-decoration: none; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-nav-item[aria-current], .ds-nav-item:focus-visible, .ds-nav-item:active { background: #f6f6f6; color: #080808; outline: none; } @media (hover: hover) { .ds-nav-item:hover { background: #f6f6f6; color: #080808; } } .ds-nav-item:focus-visible { outline: 0.125rem solid #080808; outline-offset: -0.25rem; }"
     },
     {
       "name": "Field Badge / Connections Row",
@@ -532,9 +530,9 @@
       "name": "Name Cell",
       "kind": "chip",
       "refersTo": "name-cell",
-      "description": "A person on Friends: 1.5rem/650 name and 1.125rem OUT_ROW_ARROW in a badge-height cell, pad outside the letters; inverts on hover and focus, focus adds an enamel ring inside; opens in a new tab.",
+      "description": "A person on Friends: 1.5rem/650 name and 1.125rem OUT_ROW_ARROW in a badge-height cell, pad outside the letters; inverts on hover (only where the device can hover), on touch while pressed (:active), and on focus, focus adds an enamel ring inside; opens in a new tab.",
       "html": "<div class=\"ds-nc-stage\"><a class=\"ds-nc2\" href=\"#\" target=\"_blank\" rel=\"noopener\">Juan Martin<span class=\"ds-sr\">(opens in a new tab)</span><svg class=\"ds-nc2-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 21L20 4M7 4H20V17\"/></svg></a></div>",
-      "css": ".ds-nc-stage { padding: 1.875rem; background: #080808; } .ds-nc2 { display: inline-flex; align-items: center; gap: 0.875rem; height: 2.875rem; padding-inline: 0.625rem; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; font-size: 1.5rem; font-weight: 650; text-decoration: none; white-space: nowrap; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-nc2-arrow { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linejoin: miter; } .ds-nc2:hover, .ds-nc2:focus-visible { background: #f6f6f6; color: #080808; outline: none; } .ds-nc2:focus-visible { outline: 0.125rem solid #080808; outline-offset: -0.25rem; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (prefers-reduced-motion: no-preference) { .ds-nc2-arrow { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nc2:hover .ds-nc2-arrow, .ds-nc2:focus-visible .ds-nc2-arrow { translate: 8% -8%; } }"
+      "css": ".ds-nc-stage { padding: 1.875rem; background: #080808; } .ds-nc2 { display: inline-flex; align-items: center; gap: 0.875rem; height: 2.875rem; padding-inline: 0.625rem; color: #f6f6f6; font-family: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif; font-size: 1.5rem; font-weight: 650; text-decoration: none; white-space: nowrap; transition: background-color 0.12s ease-out, color 0.12s ease-out; } .ds-nc2-arrow { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linejoin: miter; } .ds-nc2:focus-visible, .ds-nc2:active { background: #f6f6f6; color: #080808; outline: none; } @media (hover: hover) { .ds-nc2:hover { background: #f6f6f6; color: #080808; } } .ds-nc2:focus-visible { outline: 0.125rem solid #080808; outline-offset: -0.25rem; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (prefers-reduced-motion: no-preference) { .ds-nc2-arrow { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nc2:hover .ds-nc2-arrow, .ds-nc2:focus-visible .ds-nc2-arrow { translate: 8% -8%; } }"
     },
     {
       "name": "Exit Row with Numeral Tile",
@@ -555,10 +553,10 @@
   ],
   "narrative": {
     "northStar": "The Wayfinding Sign",
-    "overview": "**Creative North Star: \"The Wayfinding Sign\"**\n\nThe site is a directional sign read at a distance. One matte near-black enamel panel runs edge to edge. White sign lettering in one grotesque, white square arrow tiles carrying black arrows, and thin white rules do all the work. Nothing else is on the panel. Letter heights are set the way sign standards set them, by reading distance: every size is in rem, and rem is the site's angular unit (the root font-size is set per device tier at 16/20/24/28/32px for mobile/tablet/laptop/desktop/4K, and 1° ≈ 2.4rem). A legend therefore subtends roughly the same visual angle on a phone at 30cm and a 4K monitor at 70cm.\n\nThe density is low and the hierarchy blunt: a slim station band, then two directions at sign scale, and nothing beneath. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.\n\nThe same sign carries on past the front door. The Garage is a platform departure board: one featured departure at sign scale, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.\n\nFriends in Craft is an interchange's connections panel: each field of craft is a line, shown as an inverted badge, and the people in it are the destinations it reaches, every one of them off the site. About is a station's exit board: who he is at sign scale, what interests him, the whole stack in ruled columns, then numbered exits to work together.",
+    "overview": "**Creative North Star: \"The Wayfinding Sign\"**\n\nThe site is a directional sign read at a distance. One matte near-black enamel panel runs edge to edge. White sign lettering in one grotesque, white square arrow tiles carrying black arrows, and thin white rules do all the work. Nothing else is on the panel. Letter heights are set the way sign standards set them, by reading distance: every size is in rem, and rem is the site's angular unit (the root font-size is set per device tier at 16/20/24/28/32px for mobile/tablet/laptop/desktop/4K, the tier read from the screen, not the window, by a head script in `src/app.html` (window media queries are the fallback without JS), so browser zoom enlarges the page instead of dropping a tier; and 1° ≈ 2.4rem). A legend therefore subtends roughly the same visual angle on a phone at 30cm and a 4K monitor at 70cm.\n\nThe density is low and the hierarchy blunt: a slim station band, then two directions at sign scale, and nothing beneath. Destinations are ruled rows you can scan in seconds. The world is flat and monochrome on purpose. Depth, colour and ornament are absent, not deferred.\n\nThe same sign carries on past the front door. The Garage is a platform departure board: the platform's name at sign scale beside its arrow tile, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.\n\nFriends in Craft is an interchange's connections panel: each field of craft is a line, shown as an inverted badge, and the people in it are the destinations it reaches, every one of them off the site. About is a station's exit board: who he is at sign scale, what interests him, the whole stack in ruled columns, then numbered exits to work together.",
     "keyCharacteristics": [
       "One enamel panel, one paint colour, one grotesque.",
-      "Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most, the Garage's single featured departure at 5rem and the Friends connections legend at 5.5rem.",
+      "Sizes in rem as degrees of visual angle; legends at 4rem (≈1.2° cap height) at most, the two lone legends beside a tile (the Garage's platform legend and the Friends connections legend) at 5.5rem.",
       "Square white arrow tiles with heavy drawn arrows; thin white rules between every band and row.",
       "One interactive state: inversion to the white panel.",
       "Arrows are the only things that move."
@@ -580,7 +578,7 @@
       },
       {
         "name": "The Legend Height Rule",
-        "body": "Legends are 4rem at most, and the two legends on one panel always share one size, stepping by half-rems (4, 3.5, 3, 2.5, 2rem) only when the wider of them would overrun its room. The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. Exception: the featured departure, alone beside its tile, reaches 5rem; the connections legend \"Friends in Craft\" reaches 5.5rem; both step by the same method. A lone legend without a tile (About's exit legend) stays at 4rem at most, takes the largest step that fits its board, and wraps, balanced, rather than stepping below 2.25rem.",
+        "body": "Legends are 4rem at most, and the two legends on one panel always share one size, stepping by half-rems (4, 3.5, 3, 2.5, 2rem) only when the wider of them would overrun its room. The legend track always reserves a 4rem legend's cap height, so rows below hold their line whatever size the legends step to. Exception: the two lone legends beside a tile, the platform legend (the Garage's \"My garage\") and the connections legend (\"Friends in Craft\"), reach 5.5rem, stepping by the same method. A lone legend without a tile (About's exit legend) stays at 4rem at most, takes the largest step that fits its board, and wraps, balanced, rather than stepping below 2.25rem.",
         "section": "typography"
       },
       {
@@ -616,7 +614,7 @@
     ],
     "dos": [
       "**Do** set every size in rem and reason about it in degrees (1° ≈ 2.4rem).",
-      "**Do** keep legends at 4rem or less, with the two legends on one panel at one shared size, stepping down by half-rems only when the words would overrun the column; only a board's single featured departure (5rem) and the Friends connections legend (5.5rem) go above.",
+      "**Do** keep legends at 4rem or less, with the two legends on one panel at one shared size, stepping down by half-rems only when the words would overrun the column; only the two lone legends beside a tile, the Garage's platform legend and the Friends connections legend (5.5rem), go above.",
       "**Do** present destinations as ruled rows ending in a drawn line arrow, with rules at 0.125rem.",
       "**Do** invert to the paint panel, flush with the rules, for hover and focus; step the label and arrow 0.375rem inside.",
       "**Do** give back height in the recorded budget order and switch to the compact sign below 29.5rem; never let compact rows go below a 2.75rem (44px) pitch on phones, even if landscape must scroll.",
