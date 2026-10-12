@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchRule, passageOf, within } from './rules.js';
+import { checkRule, matchRule, passageOf, within } from './rules.js';
 
 /** @param {string} id @param {Record<string, string>} [params] */
 const target = (id, params = {}) => ({
@@ -83,6 +83,36 @@ describe('matchRule', () => {
 				link
 			)
 		).toBe(rule);
+	});
+});
+
+describe('checkRule', () => {
+	const docs = target('/docs');
+	const guide = target('/docs/guide');
+	const link = passageOf({ type: 'link', from: docs, to: guide });
+
+	it('checks only the conditions a rule sets, in order', () => {
+		const rule = { toRouteId: '/docs/guide', withType: 'link', name: 'mine' };
+		expect(checkRule(rule, link)).toEqual([
+			{ field: 'withType', holds: true },
+			{ field: 'toRouteId', holds: true }
+		]);
+		expect(checkRule({}, link)).toEqual([]);
+	});
+
+	it('stops at the first failure, and never asks `when` after one', () => {
+		let asked = false;
+		const rule = {
+			direction: 'back',
+			fromRouteId: '/docs',
+			when: () => (asked = true)
+		};
+		expect(checkRule(rule, link)).toEqual([
+			{ field: 'direction', holds: false },
+			{ field: 'fromRouteId', holds: null },
+			{ field: 'when', holds: null }
+		]);
+		expect(asked).toBe(false);
 	});
 });
 

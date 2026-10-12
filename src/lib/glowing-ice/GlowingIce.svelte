@@ -10,6 +10,9 @@
 	 * The instances above it then leave navigations inside that layout to it, so one
 	 * navigation is animated once, by the deepest instance whose layout stays on screen.
 	 *
+	 * Scrolling: with `scroll`, each page scrolls on its own stage, so neither jumps while they
+	 * pass, and back and forward return a page to where it was scrolled.
+	 *
 	 * Under `prefers-reduced-motion: reduce` pages swap at once; the rules' hooks still run.
 	 */
 	import { getContext, setContext } from 'svelte';
@@ -37,8 +40,9 @@
 
 	/**
 	 * A page on the stage: the rule it arrived by, and, once a newer page replaces it, the
-	 * rule it leaves by (the newer page's).
-	 * @typedef {{ id: number, path: string, rule?: Rule, leaving?: Rule }} Entry
+	 * rule it leaves by (the newer page's). Also its stage, and, when it arrives by back or
+	 * forward, how far down to scroll that.
+	 * @typedef {{ id: number, path: string, rule?: Rule, leaving?: Rule, node?: HTMLElement, restore?: number }} Entry
 	 */
 
 	const SCOPES = Symbol.for('glowing-ice.scopes');
@@ -65,12 +69,21 @@
 	let entry = { id: 0, path: page.url.pathname };
 
 	/** What the coming page change will be, decided before it lands. */
-	/** @type {{ path: string, swap: boolean, rule?: Rule } | null} */
+	/** @type {{ path: string, swap: boolean, rule?: Rule, restore?: number } | null} */
 	let pending = null;
+
+	/** With `scroll`: how far down each page was when it was left, by URL. */
+	/** @type {Map<string, number>} */
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- a record, never read reactively
+	const scrolled = new Map();
+	const placeOf = (/** @type {URL} */ url) => url.pathname + url.search;
 
 	onNavigate((navigation) => {
 		const { from, to } = navigation;
 		if (!to || to.url.pathname === from?.url.pathname) return;
+
+		if (scroll && from && entry.node) scrolled.set(placeOf(from.url), entry.node.scrollTop);
+		const restore = navigation.type === 'popstate' ? scrolled.get(placeOf(to.url)) : undefined;
 
 		// A deeper Glowing Ice whose layout holds both ends animates this one itself.
 		const deeper = below.some(
@@ -78,7 +91,7 @@
 		);
 		const passage = passageOf(navigation);
 		const rule = deeper ? undefined : matchRule(rules, passage);
-		pending = { path: to.url.pathname, swap: !deeper, rule };
+		pending = { path: to.url.pathname, swap: !deeper, rule, restore };
 
 		if (debug) {
 			const route = `${from?.route.id ?? '(none)'} → ${to.route.id}`;
@@ -105,9 +118,21 @@
 		}
 
 		entry.leaving = next?.rule;
-		entry = { id: entry.id + 1, path, rule: next?.rule };
+		entry = { id: entry.id + 1, path, rule: next?.rule, restore: next?.restore };
 		return entry;
 	});
+
+	/**
+	 * Keeps each page's stage, and on back or forward scrolls it to where the page was left.
+	 * @param {Entry} stage
+	 * @returns {import('svelte/attachments').Attachment<HTMLElement>}
+	 */
+	function stand(stage) {
+		return (node) => {
+			stage.node = node;
+			if (scroll && stage.restore) node.scrollTop = stage.restore;
+		};
+	}
 
 	/**
 	 * Plays a rule's transition, or nothing (at once) without one or under reduced motion.
@@ -139,6 +164,7 @@
 	{#each [current] as stage (stage.id)}
 		<div
 			class={['glowing-ice-stage', scroll && 'glowing-ice-stage--scroll']}
+			{@attach stand(stage)}
 			in:arrive={stage}
 			out:leave={stage}
 			onintrostart={(event) => stage.rule?.onintrostart?.(event)}

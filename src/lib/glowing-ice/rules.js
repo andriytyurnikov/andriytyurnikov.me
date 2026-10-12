@@ -68,27 +68,52 @@ export function passageOf({ type, delta, from, to }) {
  * @returns {Rule | undefined}
  */
 export function matchRule(rules, passage) {
-	return rules.find((rule) => rule && matches(rule, passage));
+	return rules.find((rule) => rule && checkRule(rule, passage).every((check) => check.holds));
 }
 
 /**
+ * One of a rule's conditions, checked: `holds` is null when an earlier one failed first, so
+ * it was never asked.
+ * @typedef {{ field: 'withType' | 'direction' | 'fromRouteId' | 'toRouteId' | 'when', holds: boolean | null }} Check
+ */
+
+/**
+ * The conditions a rule sets, in the order they are asked. The first that fails ends the
+ * check, so `when` only runs for a navigation that passed the rest.
+ * @type {[Check['field'], (rule: Rule, passage: Passage) => boolean][]}
+ */
+const CONDITIONS = [
+	['withType', (rule, passage) => oneOf(rule.withType, passage.type)],
+	['direction', (rule, passage) => rule.direction === passage.direction],
+	// A navigation into the site (no `from`) never matches a rule that names where it leaves.
+	['fromRouteId', (rule, passage) => oneOf(rule.fromRouteId, passage.from?.route.id)],
+	['toRouteId', (rule, passage) => oneOf(rule.toRouteId, passage.to?.route.id)],
+	['when', (rule, passage) => Boolean(rule.when?.(passage))]
+];
+
+/**
+ * Each condition the rule sets, checked against the passage, in order. A rule matches when
+ * every one holds (a rule with none matches anything).
  * @param {Rule} rule
  * @param {Passage} passage
+ * @returns {Check[]}
  */
-function matches(rule, passage) {
-	if (rule.withType !== undefined && !oneOf(rule.withType, passage.type)) return false;
-	if (rule.direction !== undefined && rule.direction !== passage.direction) return false;
-	// A navigation into the site (no `from`) never matches a rule that names where it leaves.
-	if (rule.fromRouteId !== undefined && !oneOf(rule.fromRouteId, passage.from?.route.id))
-		return false;
-	if (rule.toRouteId !== undefined && !oneOf(rule.toRouteId, passage.to?.route.id)) return false;
-	if (rule.when !== undefined && !rule.when(passage)) return false;
-	return true;
+export function checkRule(rule, passage) {
+	/** @type {Check[]} */
+	const checks = [];
+	let failed = false;
+	for (const [field, test] of CONDITIONS) {
+		if (rule[field] === undefined) continue;
+		const holds = failed ? null : test(rule, passage);
+		if (holds === false) failed = true;
+		checks.push({ field, holds });
+	}
+	return checks;
 }
 
 /**
  * @template T
- * @param {T | T[]} expected
+ * @param {T | T[] | undefined} expected
  * @param {T | null | undefined} actual
  */
 function oneOf(expected, actual) {
