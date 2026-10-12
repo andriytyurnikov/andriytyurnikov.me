@@ -50,17 +50,32 @@ export const METADATA = {
 	'/(home)/(navbar)/garage/glowing-ice': {
 		title: 'Glowing Ice — Page Transitions for SvelteKit, Chosen by Rules',
 		description:
-			'Glowing Ice plays a transition between the page you leave and the page you reach, picked by rules: nested layouts, back and forward, and reduced motion. A guide, a reference and a demo.'
+			'Glowing Ice plays a transition between the page you leave and the page you reach, picked by rules: nested layouts, scrolling pages, back and forward, and reduced motion.'
 	},
 	'/(home)/(navbar)/garage/glowing-ice/rules': {
-		title: 'Glowing Ice — Rules and Props',
+		title: 'Glowing Ice — Rules, by Example',
 		description:
-			'Every field a Glowing Ice rule can have, the passage a when() test receives, the hooks and the props, and how one page change is played.'
+			'One photo journal’s transition rules, tried live in a matcher and taken apart a condition at a time: routes, navigation type, direction, when(), order, in and out, and hooks.'
 	},
-	'/(home)/(navbar)/garage/glowing-ice/demo/[step]': {
-		title: 'Glowing Ice — Demo: Sea Ice in Five Stages',
+	'/(home)/(navbar)/garage/glowing-ice/scope': {
+		title: 'Glowing Ice — Scope: Nested Layouts, One Animation',
 		description:
-			'Step from frazil to floe by link or with the browser’s back and forward buttons; each step slides in by the rule that matched, and says which one.'
+			'How nested Glowing Ice instances share the work: the deepest one whose layout holds both pages plays the navigation, mapped live on this site’s own four.'
+	},
+	'/(home)/(navbar)/garage/glowing-ice/scroll': {
+		title: 'Glowing Ice — Scroll: Pages That Keep Their Place',
+		description:
+			'Why pages jump when the document scrolls during a transition, shown side by side, and how a stage of their own lets each page keep its place, back and forward included.'
+	},
+	'/(home)/(navbar)/garage/glowing-ice/demo': {
+		title: 'Glowing Ice — Demo: Five Forms of Sea Ice',
+		description:
+			'From frazil to floe: each form grows out of its tile, slides to the next, and shrinks back on the way out, while a strip names the rule that played.'
+	},
+	'/(home)/(navbar)/garage/glowing-ice/demo/[stage]': {
+		title: 'Glowing Ice — Demo: Sea Ice, Form by Form',
+		description:
+			'One form of new sea ice, from the Glowing Ice demo: step through them by link, arrow keys or the browser’s buttons, and see which rule plays each passage.'
 	},
 	'/(home)/(navbar)/garage/mobile-first-layouts': {
 		title: 'Mobile-first Layouts — Andriy Tyurnikov',

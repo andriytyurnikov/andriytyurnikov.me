@@ -1,8 +1,9 @@
 <script>
 	/*
-	 * The Glowing Ice docs: a guide, a reference and a demo, in a look of their own (clear
-	 * ice: glacier white, deep arctic ink, a cyan glow for what is current or focused, and
-	 * panels cut at one corner like a facet), so they can leave this site as they are.
+	 * The Glowing Ice docs: a guide, rules by example, scope, scroll and a demo, in a look of
+	 * their own (clear ice: glacier white, deep arctic ink, a cyan glow for what is current
+	 * or focused, and panels cut at one corner like a facet), so they can leave this site as
+	 * they are.
 	 *
 	 * The docs animate their own pages with a nested Glowing Ice: its `scope` is this
 	 * layout's route id, so the navbar shell's instance leaves navigations in here to it,
@@ -19,7 +20,9 @@
 	const sections = [
 		{ label: 'Guide', href: resolve('garage/glowing-ice'), route: DOCS, exact: true },
 		{ label: 'Rules', href: resolve('garage/glowing-ice/rules'), route: `${DOCS}/rules` },
-		{ label: 'Demo', href: resolve('garage/glowing-ice/demo/1'), route: `${DOCS}/demo` }
+		{ label: 'Scope', href: resolve('garage/glowing-ice/scope'), route: `${DOCS}/scope` },
+		{ label: 'Scroll', href: resolve('garage/glowing-ice/scroll'), route: `${DOCS}/scroll` },
+		{ label: 'Demo', href: resolve('garage/glowing-ice/demo'), route: `${DOCS}/demo` }
 	];
 
 	/** @param {{ route: string, exact?: boolean }} section */
@@ -92,6 +95,8 @@
 		--gi-deep: #062630;
 		--gi-deep-ink: #d8f4fb;
 		--gi-deep-dim: #8dbccb;
+		/* A condition that failed, on deep ice: the one warm note. */
+		--gi-miss: #ffb59e;
 		--gi-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
 		--gi-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 		--gi-edge: 1.25rem;
@@ -113,6 +118,41 @@
 		font-weight: 400;
 		line-height: 1.6;
 		scrollbar-color: var(--gi-line) var(--gi-ground);
+	}
+
+	/* Code on deep ice, highlighted (highlight.js): comments recede, strings and tags
+	   glow, keywords stand out, object keys tint. */
+	.ice :global(.gi-code) {
+		background: var(--gi-deep);
+		color: var(--gi-deep-ink);
+		font-family: var(--gi-mono);
+		font-size: 0.8125rem;
+		font-stretch: 87.5%;
+		line-height: 1.7;
+		tab-size: 2;
+		scrollbar-color: var(--gi-deep-dim) var(--gi-deep);
+	}
+
+	.ice :global(.gi-code ::selection) {
+		background: var(--gi-glow);
+		color: var(--gi-deep);
+	}
+
+	.ice :global(.tk-comment) {
+		color: var(--gi-deep-dim);
+	}
+
+	.ice :global(:is(.tk-string, .tk-tag, .tk-number)) {
+		color: #74dbf0;
+	}
+
+	.ice :global(.tk-keyword) {
+		color: #ffffff;
+		font-weight: 600;
+	}
+
+	.ice :global(.tk-key) {
+		color: #b3e2ee;
 	}
 
 	.ice :global(::selection) {
@@ -305,7 +345,7 @@
 	}
 
 	/* Inline code; :where keeps it easy for a page to restyle its own. */
-	.ice :global(:where(.gi-prose) :where(:not(pre)) > code) {
+	.ice :global(:where(.gi-prose :not(pre), .gi-lead) > code) {
 		padding: 0.0625rem 0.3125rem;
 		background: var(--gi-frost);
 		font-family: var(--gi-mono);
@@ -341,9 +381,13 @@
 
 		.ice-section {
 			flex: 1;
+			padding-inline: 0.25rem;
+			font-size: 0.9375rem;
+			font-stretch: 100%;
 		}
 
 		.ice-section::after {
+			inset-inline: 0.5rem;
 			top: -0.0625rem;
 			bottom: auto;
 		}

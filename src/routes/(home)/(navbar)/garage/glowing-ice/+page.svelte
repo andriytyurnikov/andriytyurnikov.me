@@ -1,7 +1,34 @@
 <script>
 	import { resolve } from '$app/paths';
 	import Code from './Code.svelte';
-	import { BACK, CUSTOM, LAYOUT, NESTED, RULES, WHEN } from './samples.js';
+	import Fields from './Fields.svelte';
+	import { BACK, CUSTOM, LAYOUT, NESTED, RULES } from './samples.js';
+
+	const PROPS = [
+		{
+			name: 'rules',
+			type: 'Rule[]',
+			about: 'The rules, in order. Without any, pages swap at once.'
+		},
+		{
+			name: 'scope',
+			type: 'string',
+			about: "For an instance in a deeper layout: that layout's route id.",
+			href: resolve('garage/glowing-ice/scope')
+		},
+		{
+			name: 'scroll',
+			type: 'boolean',
+			about: 'Each page scrolls on its own stage, and back and forward return to where it was.',
+			href: resolve('garage/glowing-ice/scroll')
+		},
+		{
+			name: 'debug',
+			type: 'boolean',
+			about: 'Logs each navigation, its route ids and the rule it matched.'
+		},
+		{ name: 'children', type: 'Snippet', about: "The layout's children." }
+	];
 </script>
 
 {#snippet arrow()}
@@ -19,11 +46,11 @@
 				share the screen for one transition, and your rules say which one plays.
 			</p>
 			<p class="actions">
-				<a class="action action--deep" href={resolve('garage/glowing-ice/demo/1')}
+				<a class="action action--deep" href={resolve('garage/glowing-ice/demo')}
 					>See it move{@render arrow()}</a
 				>
 				<a class="action" href={resolve('garage/glowing-ice/rules')}
-					>Rules and props{@render arrow()}</a
+					>Rules, by example{@render arrow()}</a
 				>
 			</p>
 		</div>
@@ -45,28 +72,31 @@
 			</p>
 			<Code file="src/routes/transitionRules.js" code={RULES} />
 			<p>
-				Every field a rule can have is on <a href={resolve('garage/glowing-ice/rules')}
-					>Rules and props</a
-				>.
+				<a href={resolve('garage/glowing-ice/rules')}>Rules</a> takes one app's rules apart, a condition
+				at a time, with a matcher to try them on.
 			</p>
 
-			<h2>Nest it in deeper layouts</h2>
+			<h2>Nested layouts</h2>
 			<p>
 				A layout further down can run its own Glowing Ice with its own rules. Give it
-				<code>scope</code>, the route id of the layout it sits in, and the instances above leave
-				every navigation inside that layout to it: one navigation is animated once, by the deepest
-				Glowing Ice whose layout stays on screen. Everything the layout draws around its children
-				stays put.
+				<code>scope</code>, the route id of its layout, and the instances above leave every
+				navigation inside that layout to it, so the layout's own chrome stays put while its pages
+				pass.
 			</p>
 			<Code file="src/routes/docs/+layout.svelte" code={NESTED} />
 			<p>
-				These docs are built this way. The site's navbar shell has a Glowing Ice of its own, and
-				this layout nests another, so the bar with Guide, Rules and Demo holds still while the pages
-				under it thaw in.
+				This site nests four, down to the demo. <a href={resolve('garage/glowing-ice/scope')}
+					>Scope</a
+				> maps them, and shows which one plays which navigation.
 			</p>
+
+			<h2>Pages that scroll</h2>
 			<p>
-				With <code>scroll</code>, each page scrolls on its own stage: the page you leave keeps its
-				place while it goes, and the page you reach starts at its top.
+				While two pages pass, they share the screen; when the document scrolls, they share its
+				scroll too, and the page you leave jumps. With <code>scroll</code>, each page scrolls on a
+				stage of its own: the old one leaves from where you were, the new one starts at its top, and
+				back and forward return each to where it was.
+				<a href={resolve('garage/glowing-ice/scroll')}>Scroll</a> shows the difference side by side.
 			</p>
 
 			<h2>Back and forward</h2>
@@ -78,20 +108,26 @@
 			</p>
 			<Code code={BACK} />
 			<p>
-				When route ids are not enough, a rule can test the navigation itself with <code>when</code>.
-				It gets where the navigation leaves and where it arrives, params and URLs included, so one
-				dynamic route can still tell its pages apart. The demo's steps share one route, and slide
-				left or right by comparing their numbers:
+				When route ids are not enough, a rule can test the navigation itself with <code>when</code>:
+				the demo's five forms of ice share one route, and slide left or right by comparing their
+				order.
 			</p>
-			<Code code={WHEN} />
 
-			<h2>Bring your own transition</h2>
+			<h2 id="your-own">Bring your own transition</h2>
 			<p>
 				A rule plays any Svelte transition: <code>fade</code>, <code>fly</code>, <code>scale</code>,
 				<code>blur</code>, <code>slide</code>, or one of your own. These pages thaw in with this
 				one:
 			</p>
 			<Code file="transitions.js" code={CUSTOM} />
+			<p>
+				A transition may also return a function, which Svelte calls a moment later, once both pages
+				are on the stage. The demo's forms of ice grow out of their tiles that way: the function
+				finds the tile in the page being left, and starts from it.
+			</p>
+
+			<h2>Props</h2>
+			<Fields fields={PROPS} />
 
 			<h2>Accessibility</h2>
 			<ul>

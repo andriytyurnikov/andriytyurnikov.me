@@ -3,16 +3,23 @@
 	 * A code sample: a deep-ice panel, its corner cut like a facet, the file it belongs to
 	 * above it. Long lines scroll inside the panel, which takes keyboard focus for that.
 	 */
+	import { highlight } from './highlight.js';
 
 	/** @type {{ code: string, file?: string }} */
 	let { code, file } = $props();
+
+	const tokens = $derived(highlight(code));
 </script>
 
 <figure class="code">
 	{#if file}<figcaption>{file}</figcaption>{/if}
 	<!-- A panel that scrolls sideways must be reachable from the keyboard to be scrolled. -->
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<pre tabindex="0" aria-label={file ? `Code: ${file}` : 'Code'}><code>{code}</code></pre>
+	<pre class="gi-code" tabindex="0" aria-label={file ? `Code: ${file}` : 'Code'}><code
+			>{#each tokens as token, index (index)}{#if token.kind}<span class="tk-{token.kind}"
+						>{token.text}</span
+					>{:else}{token.text}{/if}{/each}</code
+		></pre>
 </figure>
 
 <style>
@@ -22,6 +29,7 @@
 
 	figcaption {
 		margin-bottom: 0.5rem;
+		overflow-wrap: anywhere;
 		color: var(--gi-ink-2);
 		font-family: var(--gi-mono);
 		font-size: 0.8125rem;
@@ -31,21 +39,7 @@
 	pre {
 		overflow-x: auto;
 		padding: 1.125rem 1.25rem;
-		background: var(--gi-deep);
-		color: var(--gi-deep-ink);
-		font-family: var(--gi-mono);
-		font-size: 0.8125rem;
-		font-stretch: 87.5%;
-		line-height: 1.7;
-		tab-size: 2;
 		clip-path: var(--gi-facet);
-		scrollbar-color: var(--gi-deep-dim) var(--gi-deep);
-	}
-
-	pre::selection,
-	pre :global(::selection) {
-		background: var(--gi-glow);
-		color: var(--gi-deep);
 	}
 
 	/* The panel is clipped at its corner, so its focus ring goes inside it. */
