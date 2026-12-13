@@ -107,10 +107,6 @@ export const METADATA = {
 		description:
 			'A Threlte scene whose camera field of view is matched to the angular size of the physical display.'
 	},
-	'/(playground)/canon': {
-		title: 'Typographic Canon — Playground',
-		description: 'A reference page exercising every element the typographic scale has to handle.'
-	},
 	'/(playground)/colors': {
 		title: 'Colour Scales — Playground',
 		description: 'Perceptual colour scales: eigengrau, inferno, magma, plasma and viridis.'
