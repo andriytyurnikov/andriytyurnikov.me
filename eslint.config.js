@@ -20,5 +20,13 @@ export default [
 				...globals.node
 			}
 		}
+	},
+	{
+		rules: {
+			// Internal paths go through resolve() where they are defined (link lists, helpers),
+			// then reach hrefs through snippet params, props and nested each blocks, which this
+			// rule cannot trace. It only runs on SvelteKit 3 from eslint-plugin-svelte 3.24.
+			'svelte/no-navigation-without-resolve': 'off'
+		}
 	}
 ];

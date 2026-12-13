@@ -10,6 +10,9 @@ export default defineConfig(({ command }) => ({
 		// The Studio plugin backs the in-browser editor, which only runs in dev.
 		...(command === 'serve' ? [threlteStudio()] : []),
 		tailwindcss(),
+		// mdsvex 1.x turns .svx into Svelte ahead of sveltekit(), which must still
+		// list .svx in its extensions. smart_punctuation keeps the 0.x default on.
+		mdsvex({ smart_punctuation: true }),
 		sveltekit({
 			adapter: adapter({
 				runtime: 'nodejs24.x'
@@ -30,7 +33,6 @@ export default defineConfig(({ command }) => ({
 					'/zoned-layouts'
 				]
 			},
-			preprocess: [mdsvex()],
 			extensions: ['.svelte', '.svx']
 		})
 	],

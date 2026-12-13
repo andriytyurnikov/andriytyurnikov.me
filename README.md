@@ -52,9 +52,9 @@ bun run build
 know Tailwind 4 directives. Pass `--diagnostic-sources js,svelte` to silence
 them, at the cost of also losing unused-selector warnings.
 
-svelte-check needs TypeScript 6 and 7 installed side by side and the `--tsgo`
-flag, hence the `typescript` (6) plus `@typescript/native` (7) pair in
-devDependencies.
+svelte-check runs on TypeScript 7.1 as the only `typescript`. It reaches Svelte
+files through `@sveltejs/ts-content-mapper`, registered under `contentMappers`
+in `jsconfig.json`; without that entry TypeScript 7 skips them.
 
 ## Adding a page
 

@@ -1,8 +1,6 @@
-Heading 1
-=========
+# Heading 1
 
-Subheading
-----------
+## Subheading
 
 # Heading 1
 ## Heading 2
@@ -13,11 +11,11 @@ Subheading
 
 First Paragraph
 
-Second Paragraph  
+Second Paragraph\
 New line within paragraph
 
-Third paragraph with **bold**, _italic_, `monospace`.  
-Horizontal rule:  
+Third paragraph with *bold*, _italic_, `monospace`.\
+Horizontal rule:
 
 ***
 
