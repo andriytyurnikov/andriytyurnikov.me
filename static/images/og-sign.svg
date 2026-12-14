@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+	<!-- Open Graph card in the sign's look (DESIGN.md): enamel and paint only, Inter Tight,
+	     the → tile beside the name at legend scale, then ruled rows. Rendered to og-sign.png. -->
+	<style>
+		@font-face {
+			font-family: 'Inter Tight';
+			font-weight: 500 700;
+			src: url('../fonts/inter-tight-latin.woff2') format('woff2');
+		}
+		text { font-family: 'Inter Tight', sans-serif; fill: #f6f6f6; }
+	</style>
+	<rect width="1200" height="630" fill="#080808" />
+	<rect x="64" y="105" width="160" height="160" fill="#f6f6f6" />
+	<path transform="translate(64 105) scale(1.6)" d="M13 42H63L37 16H57L91 50L57 84H37L63 58H13Z" fill="#080808" />
+	<rect x="64" y="317" width="1072" height="4" fill="#f6f6f6" />
+	<rect x="64" y="421" width="1072" height="4" fill="#f6f6f6" />
+	<rect x="64" y="521" width="1072" height="4" fill="#f6f6f6" />
+	<text x="260" y="222.09" font-size="102" font-weight="700" letter-spacing="-2.04">Andriy Tyurnikov</text>
+	<text x="64" y="387" font-size="44" font-weight="700" letter-spacing="-0.22">Full-stack product developer</text>
+	<text x="932.11" y="387" font-size="36" font-weight="500">Kyiv, Ukraine</text>
+	<text x="64" y="486.09" font-size="36" font-weight="500">Rails</text>
+	<text x="150" y="486.09" font-size="36" font-weight="500">·</text>
+	<text x="171.95" y="486.09" font-size="36" font-weight="500">Node.js</text>
+	<text x="304.88" y="486.09" font-size="36" font-weight="500">·</text>
+	<text x="326.83" y="486.09" font-size="36" font-weight="500">SvelteKit</text>
+	<text x="480.42" y="486.09" font-size="36" font-weight="500">·</text>
+	<text x="502.38" y="486.09" font-size="36" font-weight="500">PostgreSQL</text>
+</svg>

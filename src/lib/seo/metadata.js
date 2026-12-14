@@ -11,7 +11,7 @@
 
 export const SITE_URL = 'https://andriytyurnikov.me';
 export const SITE_NAME = 'Andriy Tyurnikov';
-export const OG_IMAGE = '/images/og.png';
+export const OG_IMAGE = '/images/og-sign.png';
 
 /** Used for any route without its own entry below. */
 export const DEFAULT_METADATA = {

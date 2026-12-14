@@ -47,7 +47,7 @@ Device tiers are inferred from screen size (turned to the window's orientation),
 
 ## Evidence on Hand
 
-- Portrait: `static/images/me_ghibli.webp` (an illustrated portrait). Open Graph image: `static/images/og.png` (source `og.svg`).
+- Portrait: `static/images/me_ghibli.webp` (an illustrated portrait). Open Graph image: `static/images/og-sign.png` (source `og-sign.svg`), in the sign's look: the → tile beside the name, then ruled rows for the offer and the stack.
 - Article images in `static/images/`: `balance`, `center`, `garage`, `glowing-ice`.
 - Contact: email, phone, GitHub, LinkedIn, X and Telegram, all on the home page.
 - Friends in Craft: real people with links, grouped by field (radial and zoom UIs, mobile and AR/VR, Web3 and DeFi, Ruby on Rails).
