@@ -1,6 +1,6 @@
 <script>
 	import { resolve } from '$app/paths';
-	import { ROW_ARROW } from '#lib/sign/arrows.js';
+	import { linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
 	import { GARAGE } from '#lib/sign/pictograms.js';
 
 	// Each line says what the experiment proves, in the words of its own description.
@@ -10,15 +10,18 @@
 			claim: 'Rule-driven page transitions for SvelteKit',
 			href: resolve('garage/glowing-ice')
 		},
+		// ErgoUI, second from the top, overtakes Ergonomic Typography, the type calculator, and
+		// consolidates it; the calculator is hidden, reachable by URL only. ErgoUI is published
+		// elsewhere, so its row leaves the site and ends in ↗ (the Leaving Rule).
+		{
+			label: 'ErgoUI',
+			claim: 'Ergonomic UI for the real world',
+			href: 'https://ergoui.github.io/'
+		},
 		{
 			label: 'Field of View Map',
 			claim: 'Composition zoned by visual acuity',
 			href: resolve('garage/fov-map')
-		},
-		{
-			label: 'Ergonomic Typography',
-			claim: 'Type sized by angle at the eye',
-			href: resolve('garage/ergonomic-typography')
 		},
 		{
 			label: 'Mobile-first Layouts',
@@ -42,10 +45,13 @@
 	<ul class="rows">
 		{#each departures as item (item.href)}
 			<li>
-				<a class="row" href={item.href}>
+				<a class="row" href={item.href} {...linkAttrs(item.href)}>
 					<span class="row-title">{item.label}</span>
 					<span class="row-claim">{item.claim}</span>
-					<svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d={ROW_ARROW} /></svg>
+					{#if opensTab(item.href)}<span class="sr-only">(opens in a new tab)</span>{/if}
+					<svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true">
+						<path d={rowArrow(item.href)} />
+					</svg>
 				</a>
 			</li>
 		{/each}
@@ -281,9 +287,9 @@
 		}
 	}
 
-	/* Too narrow for the longest title (17.22rem) beside a one-line claim: each row's
-	   claim drops under its title. */
-	@container (width < 47.5rem) {
+	/* Too narrow for the longest title ("Mobile-first Layouts", 14.86rem) beside a one-line
+	   claim: each row's claim drops under its title. */
+	@container (width < 45.25rem) {
 		.row {
 			grid-template-columns: 1fr auto;
 			grid-template-areas: 'title arrow' 'claim arrow';

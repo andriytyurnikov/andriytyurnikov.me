@@ -408,7 +408,7 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Portrait never gives way.** In portrait the budget is off: the page scrolls as a phone page does, a few px on a phone, by design.
 
-**Garage board.** One column inside the `measure`, side margin `edge` (1.875rem), 2rem above. Below the board there is only the budget's air (1.125rem); where scroll-driven animations exist (`@supports (animation-timeline: scroll())`), a scroll-timeline animation on the page's root makes the room below 0 while the board fits and 3rem only while the page actually scrolls, so a board that fits never scrolls for empty space. The head (an 8.75rem tile, a 1.5rem gap, then the platform legend 1.375rem below the tile's top) sits 1.375rem above the departure rows. Row pitch is 3.75rem (`board-row`). Each row is three columns, title, claim and arrow, 1rem apart. The title column is `min(21.25rem, 100cqi − longest claim − 3.625rem)`, so claims stay on one line and the title column gives way first. When the board is narrower than 47.5rem (container query) each claim drops under its title, 0.625rem below it, with 1rem block padding.
+**Garage board.** One column inside the `measure`, side margin `edge` (1.875rem), 2rem above. Below the board there is only the budget's air (1.125rem); where scroll-driven animations exist (`@supports (animation-timeline: scroll())`), a scroll-timeline animation on the page's root makes the room below 0 while the board fits and 3rem only while the page actually scrolls, so a board that fits never scrolls for empty space. The head (an 8.75rem tile, a 1.5rem gap, then the platform legend 1.375rem below the tile's top) sits 1.375rem above the departure rows. Row pitch is 3.75rem (`board-row`). Each row is three columns, title, claim and arrow, 1rem apart. The title column is `min(21.25rem, 100cqi − longest claim − 3.625rem)`, so claims stay on one line and the title column gives way first. When the board is narrower than 45.25rem (container query) each claim drops under its title, 0.625rem below it, with 1rem block padding.
 
 **Garage height budget.** The board needs the bar (3.125rem under the laptop top strip, otherwise 0) plus 28.375rem (`board`). On a shorter landscape screen it gives way in order: (1) the tile, 8.75rem down to 7.25rem; (2) the space above and below the head (up to 1.125rem, two-thirds from above, one-third from below); (3) row pitch, 3.75rem down to 3.25rem, the give spread over the four rows. At 1280×720 and 1366×650 the closing rule sits exactly the air (1.125rem) above the window's bottom. Past that the page scrolls; lettering never shrinks.
 
@@ -485,7 +485,7 @@ The Garage's head, in the pattern of the Friends head: a paint tile carrying the
 A destination row that says what it proves: title, claim, stroked arrow, ruled above and closed beneath like every destination row.
 - **Height:** `board-row` (3.75rem) pitch less the rule, giving to 3.25rem under the budget; `board-row-compact` (4.5rem) in the compact board, with 1rem block padding whenever the claim sits under the title.
 - **Type:** Row Title and Row Claim; arrow 1.625rem, stroke 3.
-- **Rows:** four, Glowing Ice first (user, 2026-10-12), then Field of View Map, Ergonomic Typography and Mobile-first Layouts.
+- **Rows:** four, Glowing Ice first (user, 2026-10-12), then ErgoUI (user, 2026-12-14), Field of View Map and Mobile-first Layouts. ErgoUI overtakes Ergonomic Typography, the type calculator, and consolidates it (user, 2026-12-14): it is published elsewhere (ergoui.github.io), so its row leaves the site, ending in ↗ and opening a new tab (the Leaving Rule), while the calculator is hidden, reachable by URL only.
 - **Hover / Focus:** the Inversion Rule, exactly as the Destination Row: a paint panel flush with the rules, enamel type (0.12s ease-out); the title and arrow step `inset` (0.375rem) inside. The claim holds still. Hover inverts only where the device can hover (`@media (hover: hover)`); on touch a row inverts while pressed (`:active`); focus inverts everywhere.
 
 ### Field Badge / Connections Row
@@ -546,7 +546,7 @@ The site's wayfinding strip on every page inside the shell: Home, My garage, Fri
 - **Do** keep the Arial-metric fallback at size-adjust 94.5% wherever Inter Tight sets nowrap text.
 - **Do** gate every movement on prefers-reduced-motion.
 - **Do** mark the current navbar destination as an inverted paint cell with `aria-current`, and give focus an enamel ring inside the cell (−0.25rem) on top of the inversion.
-- **Do** keep row claims to one line beside their titles while they fit, giving way in the title column first and dropping the claim under the title below 47.5rem.
+- **Do** keep row claims to one line beside their titles while they fit, giving way in the title column first and dropping the claim under the title below 45.25rem.
 - **Do** decide every link's arrow and tab from its href with `src/lib/sign/links.js`: → stays, ↗ leaves (`OUT_ARROW`, `OUT_ROW_ARROW`), web pages elsewhere open in a new tab and say so in visually hidden text.
 - **Do** keep 2.75rem (44px) cells for every tappable name and exit on phones.
 

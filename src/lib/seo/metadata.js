@@ -40,7 +40,7 @@ export const METADATA = {
 	'/(home)/(navbar)/garage': {
 		title: 'My garage — Andriy Tyurnikov',
 		description:
-			'Experiments in page transitions, field-of-view mapping, ergonomic typography and mobile-first layouts.'
+			'Experiments in page transitions, field-of-view mapping and mobile-first layouts, and ErgoUI, ergonomic UI for the real world.'
 	},
 	'/(home)/(navbar)/garage/ergonomic-typography': {
 		title: 'Ergonomic Typography — Andriy Tyurnikov',
