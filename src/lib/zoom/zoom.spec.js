@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { originOf, zoomFrames, zoomIn, zoomOut } from './zoom.js';
+import { fadedAt, originOf, zoomFrames, zoomIn, zoomOut } from './zoom.js';
+import { quartOut } from 'svelte/easing';
 
 const centre = { x: 500, y: 400 };
 const origin = { x: 700, y: 300 };
@@ -214,5 +215,35 @@ describe('zoomIn and zoomOut', () => {
 			reduce: true
 		});
 		expect(calm.style.willChange).toBe('');
+	});
+});
+
+describe('fade-through', () => {
+	const at = (move, time) => zoomFrames(move, quartOut(time));
+	for (const dir of /** @type {const} */ ([1, -1])) {
+		const move = { dir, steps: 3, origin, centre, reduce: false };
+		it(`never shows both pages at once (${dir > 0 ? 'in' : 'out'}), handing over at 35%`, () => {
+			for (let i = 0; i <= 100; i++) {
+				const [out, inn] = at(move, i / 100);
+				expect(Math.min(out.opacity, inn.opacity)).toBeLessThanOrEqual(1e-9);
+			}
+			expect(at(move, 0.175)[0].opacity).toBeCloseTo(0.5, 6);
+			expect(at(move, 0.35)[0].opacity).toBeCloseTo(0, 6);
+			expect(at(move, 0.35)[1].opacity).toBeCloseTo(0, 6);
+			expect(at(move, 0.675)[1].opacity).toBeCloseTo(0.5, 6);
+			expect(at(move, 1)[1].opacity).toBe(1);
+		});
+	}
+
+	it('takes its handover from the move', () => {
+		const move = { dir: 1, steps: 1, origin, centre, reduce: false, handover: 0.5 };
+		expect(at(move, 0.25)[0].opacity).toBeCloseTo(0.5, 6);
+		expect(at(move, 0.75)[1].opacity).toBeCloseTo(0.5, 6);
+	});
+
+	it('lets the page left behind go once it has faded out, and never under reduced motion', () => {
+		expect(fadedAt({ reduce: false })).toBe(0.35);
+		expect(fadedAt({ reduce: false, handover: 0.5 })).toBe(0.5);
+		expect(fadedAt({ reduce: true })).toBe(1);
 	});
 });

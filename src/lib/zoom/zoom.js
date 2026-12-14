@@ -29,7 +29,12 @@ import { quartOut } from 'svelte/easing';
  * @property {number} [blur] px of blur on a page at the far end of a move (10)
  * @property {number} [cap] the most a page grows past the screen, however many levels a move
  *   crosses (4): bigger, it is faint, blurred and mostly off screen, and no one can tell its size
+ * @property {number} [handover] the share of the move's time by which the page left behind has
+ *   faded out, and from which the page arriving fades in (0.35)
  */
+
+/** The default handover: Material's fade-through threshold. */
+const HANDOVER = 0.35;
 
 /**
  * @param {number} tx
@@ -46,8 +51,11 @@ const style = (tx, ty, s, op, blur) => ({
 });
 
 /**
- * A move at eased progress e, as [outgoing, incoming] styles. Every value is linear in e.
- * @param {Pick<Move, 'dir' | 'steps' | 'origin' | 'centre' | 'reduce' | 'grow' | 'seed' | 'blur' | 'cap'>} move
+ * A move at eased progress e, as [outgoing, incoming] styles. Scale, position and blur are linear in
+ * e, one curve for the whole move. Opacity fades through rather than across: the page left behind
+ * fades out by the handover, and only then does the page arriving fade in, each linearly in time
+ * (e = quartOut(t)), so the two are never seen together. Reduced motion keeps a plain cross-fade.
+ * @param {Pick<Move, 'dir' | 'steps' | 'origin' | 'centre' | 'reduce' | 'grow' | 'seed' | 'blur' | 'cap' | 'handover'>} move
  * @param {number} e eased progress, 0-1
  */
 export function zoomFrames(move, e) {
@@ -57,19 +65,27 @@ export function zoomFrames(move, e) {
 	const blur = reduce ? 0 : (move.blur ?? 10);
 	const dx = move.origin.x - move.centre.x;
 	const dy = move.origin.y - move.centre.y;
+	let out = 1 - e;
+	let inn = e;
+	if (!reduce) {
+		const h = move.handover ?? HANDOVER;
+		const t = 1 - Math.pow(1 - e, 0.25);
+		out = Math.max(0, 1 - t / h);
+		inn = Math.max(0, (t - h) / (1 - h));
+	}
 	if (move.dir > 0) {
 		const so = 1 + (grow - 1) * e;
 		const si = seed + (1 - seed) * e;
 		return [
-			style(dx * (1 - so), dy * (1 - so), so, 1 - e, blur * e),
-			style(dx * (1 - e), dy * (1 - e), si, e, blur * 0.8 * (1 - e))
+			style(dx * (1 - so), dy * (1 - so), so, out, blur * e),
+			style(dx * (1 - e), dy * (1 - e), si, inn, blur * 0.8 * (1 - e))
 		];
 	}
 	const so = 1 + (seed - 1) * e;
 	const si = grow + (1 - grow) * e;
 	return [
-		style(dx * e, dy * e, so, 1 - e, blur * 0.8 * e),
-		style(dx * (1 - si), dy * (1 - si), si, e, blur * (1 - e))
+		style(dx * e, dy * e, so, out, blur * 0.8 * e),
+		style(dx * (1 - si), dy * (1 - si), si, inn, blur * (1 - e))
 	];
 }
 
@@ -162,7 +178,15 @@ export function zoomIn(node, move) {
 }
 
 /**
- * The outgoing page; without a move, it just goes.
+ * When the page left behind is let go, as a share of the move: at the handover it has faded out,
+ * and until the move ends it would still be drawn every frame, full screen and blurred when it
+ * grows past the camera, unseen. Under reduced motion it cross-fades to the end, so never.
+ * @param {Pick<Move, 'reduce' | 'handover'>} move
+ */
+export const fadedAt = (move) => (move.reduce ? 1 : (move.handover ?? HANDOVER));
+
+/**
+ * The outgoing page; without a move, it just goes. Faded out (fadedAt), it is no longer drawn.
  * @param {Element} node
  * @param {Move | null | Record<string, never>} move
  */
@@ -170,6 +194,18 @@ export function zoomOut(node, move) {
 	if (!move?.dir) return { duration: 0 };
 	stack(node, move.dir < 0);
 	hint(node, move, 1);
+	const el = /** @type {HTMLElement} */ (node);
+	el.addEventListener(
+		'outrostart',
+		() => {
+			// A timer, not a keyframe: visibility would take the whole animation off the compositor.
+			const at = fadedAt(move);
+			if (at >= 1) return;
+			const timer = setTimeout(() => (el.style.visibility = 'hidden'), at * move.duration);
+			el.addEventListener('outroend', () => clearTimeout(timer), { once: true });
+		},
+		{ once: true }
+	);
 	return {
 		duration: move.duration,
 		easing: quartOut,
