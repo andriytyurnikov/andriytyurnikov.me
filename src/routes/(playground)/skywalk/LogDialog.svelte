@@ -362,8 +362,7 @@
 			0 0 3px var(--hud),
 			0 0 14px var(--hud-glow),
 			0 0 40px var(--hud-glow-soft),
-			inset 0 0 12px var(--hud-glow-soft),
-			0 30px 60px -30px var(--shadow);
+			inset 0 0 12px var(--hud-glow-soft);
 	}
 	/* The flash when the frame lands on Cancel. */
 	.dlg-shine {

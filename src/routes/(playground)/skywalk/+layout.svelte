@@ -353,7 +353,6 @@
 		--hud-key-solid: rgba(4, 16, 10, 0.97);
 		--hud-key: rgba(14, 44, 26, 0.96);
 		--focus: #1d5fa8;
-		--shadow: rgba(8, 28, 58, 0.45);
 		--frost-hi: rgba(255, 255, 255, 0.21);
 		--frost-lo: rgba(232, 241, 251, 0.1);
 		--frost-edge: rgba(255, 255, 255, 0.24);
@@ -388,9 +387,7 @@
 		border: 0.5px solid var(--frost-edge);
 		-webkit-backdrop-filter: blur(28px) saturate(130%) brightness(1.06);
 		backdrop-filter: blur(28px) saturate(130%) brightness(1.06);
-		box-shadow:
-			inset 0 1px 0 var(--frost-glint),
-			0 30px 60px -30px var(--shadow);
+		box-shadow: inset 0 1px 0 var(--frost-glint);
 	}
 	.frost::before {
 		content: '';
@@ -471,7 +468,6 @@
 		padding: 4px;
 		--round: 14px;
 		--squircle: 26px;
-		box-shadow: 0 12px 32px -16px var(--shadow);
 	}
 	.rail a,
 	.rail button {

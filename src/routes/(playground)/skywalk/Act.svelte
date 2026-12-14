@@ -77,13 +77,11 @@
 		--nest-well-line: var(--hud);
 		color: var(--hud);
 		text-shadow: 0 0 6px var(--hud-glow);
-		box-shadow: 0 10px 24px -14px var(--shadow);
 	}
 	.hud.ghost {
 		--nest-fill: transparent;
 		--nest-fill-hover: var(--hud-fill);
 		--nest-fill-pressed: var(--hud-key);
-		box-shadow: none;
 	}
 	/* Glows sit on their own layers and fade in and out, so hover and press never repaint a shadow. */
 	.hud::before,
@@ -117,9 +115,6 @@
 	}
 	.hud.ghost::before {
 		display: none;
-	}
-	.hud:active {
-		box-shadow: none;
 	}
 	.hud:active::before {
 		opacity: 0;
