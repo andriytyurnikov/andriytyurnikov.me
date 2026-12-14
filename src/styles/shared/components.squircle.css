@@ -1,0 +1,28 @@
+/*
+ * SQUIRCLE
+ * ========
+ *
+ * Squircle corners (corner-shape: squircle, a superellipse) where the browser draws them, plain
+ * rounded corners where it does not. A squircle's curve starts further along the edge and hugs the
+ * corner, so the same radius reads smaller: each element names both radii.
+ *
+ *   .card { --round: 14px; --squircle: 26px; }      <div class="card ui-squircle">
+ *
+ * The squircle radius is set by eye, not derived: Skywalk's run from 1.6 to 2.2 times the round
+ * one, and two elements with the same round radius can want different squircles. An element that
+ * sets its own border-radius overrides both; set --round and --squircle instead.
+ *
+ * Children drawn on the same corners (a body, a glow layer) take border-radius: inherit and
+ * corner-shape: inherit; the nest's body does (components.nest.css).
+ */
+@layer components {
+	.ui-squircle {
+		border-radius: var(--round);
+	}
+	@supports (corner-shape: squircle) {
+		.ui-squircle {
+			border-radius: var(--squircle, var(--round));
+			corner-shape: squircle;
+		}
+	}
+}

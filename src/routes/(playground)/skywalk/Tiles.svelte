@@ -1,6 +1,6 @@
 <!--
-	A grid of tiles, each a link one level deeper. Like the buttons, a tile is a body in a nest: the
-	nest's edge shows only while the body is pressed.
+	A grid of tiles, each a link one level deeper. Like the buttons, a tile is a body in a nest
+	(components.nest.css): the nest's edge shows only while the body is pressed.
 -->
 <script>
 	/** @type {{ items: { href: string, title: string, sub: string }[], two?: boolean }} */
@@ -9,8 +9,8 @@
 
 <div class="tiles" class:two>
 	{#each items as item (item.href)}
-		<a class="tile" href={item.href}>
-			<span class="body"><b>{item.title}</b><span class="sub">{item.sub}</span></span>
+		<a class="tile ui-nest ui-squircle" href={item.href}>
+			<span class="ui-nest-body"><b>{item.title}</b><span class="sub">{item.sub}</span></span>
 		</a>
 	{/each}
 </div>
@@ -27,41 +27,29 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.tile {
+		--round: 16px;
+		--squircle: 28px;
+		--nest-edge: 0.5px;
+		--nest-line: var(--tile-edge);
+		--nest-fill: var(--tile);
+		--nest-fill-hover: var(--tile-hover);
+		--nest-well: transparent;
+		--nest-well-line: var(--tile-edge);
+		--nest-press: 0.96;
 		min-width: 0;
-		box-sizing: border-box;
-		border: 0.5px solid transparent;
-		border-radius: 16px;
-		transition: border-color 90ms ease;
 		color: var(--ink);
 		text-align: left;
 		text-decoration: none;
 		cursor: zoom-in;
-		display: flex;
-		align-items: stretch;
 	}
-	.tile > .body {
-		flex: 1;
-		min-width: 0;
-		margin: -0.5px;
+	.ui-nest-body {
 		padding: 14px 16px 15px;
-		border: 0.5px solid var(--tile-edge);
-		border-radius: 16px;
-		background: var(--tile);
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
 		transition:
 			transform 120ms cubic-bezier(0.3, 0.7, 0.4, 1),
 			background-color 160ms ease;
-	}
-	.tile:hover > .body {
-		background: var(--tile-hover);
-	}
-	.tile:active > .body {
-		transform: scale(0.96);
-	}
-	.tile:active {
-		border-color: var(--tile-edge);
 	}
 	.tile:focus-visible {
 		outline: 2px solid var(--focus);
@@ -85,13 +73,6 @@
 		}
 		.sub {
 			font-size: 14px;
-		}
-	}
-	@supports (corner-shape: squircle) {
-		.tile,
-		.tile > .body {
-			border-radius: 28px;
-			corner-shape: squircle;
 		}
 	}
 </style>

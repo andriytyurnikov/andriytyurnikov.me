@@ -10,7 +10,7 @@
 </script>
 
 {#if back}
-	<a class="back" href={back.href}>
+	<a class="back ui-squircle" href={back.href}>
 		<svg
 			width="16"
 			height="16"
@@ -60,7 +60,8 @@
 		align-items: center;
 		gap: 8px;
 		box-sizing: border-box;
-		border-radius: 12px;
+		--round: 12px;
+		--squircle: 20px;
 		color: var(--ink);
 		font: 400 16px/1 var(--font-ui);
 		text-decoration: none;
@@ -96,12 +97,6 @@
 	@media (max-width: 560px) {
 		h1 {
 			font-size: 26px;
-		}
-	}
-	@supports (corner-shape: squircle) {
-		.back {
-			border-radius: 20px;
-			corner-shape: squircle;
 		}
 	}
 </style>

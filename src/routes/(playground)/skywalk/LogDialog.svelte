@@ -13,6 +13,7 @@
 -->
 <script>
 	import { MediaQuery } from 'svelte/reactivity';
+	import { Morph, boxOf, onScreen } from '#lib/morph/morph.js';
 
 	import Act from './Act.svelte';
 
@@ -57,44 +58,21 @@
 
 	/** @type {HTMLElement | null} */
 	let opener = null;
-	/** @type {Animation[]} */
-	let anims = [];
 	let closing = false;
-
-	const stop = () => {
-		anims.forEach((a) => a.cancel());
-		anims = [];
-	};
-	/** @param {HTMLElement} el */
-	const box = (el) => {
-		const r = el.getBoundingClientRect();
-		const rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-		return {
-			top: r.top + 'px',
-			left: r.left + 'px',
-			width: r.width + 'px',
-			height: r.height + 'px',
-			borderRadius: rad + 'px'
-		};
+	/** The dialog's moves (the morph); made when it mounts. */
+	/** @type {Morph} */
+	let morph;
+	/** @param {HTMLDialogElement} node */
+	const morphing = (node) => {
+		morph = new Morph(node);
+		return () => morph.stop();
 	};
 	/**
-	 * @param {HTMLElement} el
-	 * @param {Keyframe[]} frames
-	 * @param {KeyframeAnimationOptions} opts
-	 */
-	const play = (el, frames, opts) => {
-		const a = el.animate(frames, opts);
-		anims.push(a);
-		return a;
-	};
-	/**
+	 * The layers' keyframes, to play along with the dialog's.
 	 * @param {Record<string, Keyframe[]>} frames
-	 * @param {number} ms
+	 * @returns {[Element, Keyframe[]][]}
 	 */
-	const playLayers = (frames, ms) =>
-		Object.keys(frames).forEach((k) => play(layers[k], frames[k], { duration: ms, fill: 'both' }));
-	/** @param {HTMLElement | null} b */
-	const usable = (b) => !!b && b.isConnected && b.offsetParent !== null;
+	const layered = (frames) => Object.entries(frames).map(([k, f]) => [layers[k], f]);
 
 	/**
 	 * Opens the dialog out of the element that asked for it.
@@ -106,7 +84,7 @@
 		whenInput.value = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
 			.toISOString()
 			.slice(0, 16);
-		stop();
+		morph.stop();
 		closing = false;
 		opener = from;
 		dlg.classList.remove('inked', 'scrim-out', 'scrim-out-hold', 'scrim-out-back');
@@ -114,67 +92,65 @@
 		dlg.showModal();
 		open = true;
 		whereInput.focus();
-		if (reduce.current || !usable(opener)) {
-			play(dlg, [{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
+		if (reduce.current || !onScreen(opener)) {
+			dlg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
 			return;
 		}
-		const to = box(dlg);
-		const start = box(from);
+		const to = boxOf(dlg);
+		const start = boxOf(from);
 		const pad = getComputedStyle(dlg).padding;
-		dlg.classList.add('morph', 'inked');
-		const grow = play(
-			dlg,
-			[
-				{
-					...start,
-					padding: '0px',
-					backgroundColor: PANEL_CLEAR,
-					backdropFilter: 'blur(0px)',
-					easing: EASE_OUT
-				},
-				{ ...to, padding: pad, backgroundColor: PANEL, backdropFilter: 'blur(16px)', offset: 0.5 },
-				{ ...to, padding: pad, backgroundColor: PANEL, backdropFilter: 'blur(16px)' }
-			],
-			{ duration: 500, fill: 'both' }
-		);
+		dlg.classList.add('inked');
 		// Ink edge throughout; the green edge and its glow fade in over it in the second half.
 		const lightUp = [
 			{ opacity: 0 },
 			{ opacity: 0, offset: 0.5, easing: EASE_FILL },
 			{ opacity: 1 }
 		];
-		playLayers({ edge: lightUp, glow: lightUp }, 500);
-		play(
-			form,
-			[
-				{ opacity: 0 },
-				{ opacity: 0, offset: 0.52, easing: EASE_FILL },
-				{ opacity: 1, offset: 0.85 },
-				{ opacity: 1 }
-			],
-			{ duration: 500, fill: 'both' }
-		);
-		grow.finished
-			.then(() => {
-				dlg.classList.remove('morph', 'inked');
-				stop();
-			})
-			.catch(() => {
-				/* interrupted */
+		const contentIn = [
+			{ opacity: 0 },
+			{ opacity: 0, offset: 0.52, easing: EASE_FILL },
+			{ opacity: 1, offset: 0.85 },
+			{ opacity: 1 }
+		];
+		morph
+			.run(
+				[
+					{
+						...start,
+						padding: '0px',
+						backgroundColor: PANEL_CLEAR,
+						backdropFilter: 'blur(0px)',
+						easing: EASE_OUT
+					},
+					{
+						...to,
+						padding: pad,
+						backgroundColor: PANEL,
+						backdropFilter: 'blur(16px)',
+						offset: 0.5
+					},
+					{ ...to, padding: pad, backgroundColor: PANEL, backdropFilter: 'blur(16px)' }
+				],
+				500,
+				[...layered({ edge: lightUp, glow: lightUp }), [form, contentIn]]
+			)
+			.then((done) => {
+				// Cut short, the move that cut in keeps its own edge.
+				if (done) dlg.classList.remove('inked');
 			});
 	}
 
 	/** @param {string} mode home, back or cancel */
 	const close = (mode) => {
 		if (!dlg.open || closing) return;
-		stop();
-		dlg.classList.remove('morph', 'inked');
+		morph.stop();
+		dlg.classList.remove('inked');
 		if (reduce.current) {
 			dlg.close();
 			return;
 		}
-		if ((mode === 'home' || mode === 'back') && !usable(opener)) mode = 'cancel';
-		const from = box(dlg);
+		if ((mode === 'home' || mode === 'back') && !onScreen(opener)) mode = 'cancel';
+		const from = boxOf(dlg);
 		const pad = getComputedStyle(dlg).padding;
 		const lit = { ...from, padding: pad, backgroundColor: PANEL, backdropFilter: 'blur(16px)' };
 		const flat = { padding: '0px', backdropFilter: 'blur(0px)' };
@@ -191,7 +167,7 @@
 		if (mode === 'home') {
 			ms = 250;
 			scrim = 'scrim-out';
-			const homeBox = box(/** @type {HTMLElement} */ (opener));
+			const homeBox = boxOf(/** @type {HTMLElement} */ (opener));
 			frames = [
 				{ ...lit, easing: EASE_FILL },
 				{ ...lit, offset: 0.4, easing: EASE_IN },
@@ -204,7 +180,7 @@
 			// Every keyframe, offset and easing of the opening, mirrored.
 			ms = 500;
 			scrim = 'scrim-out-back';
-			const homeBox = box(/** @type {HTMLElement} */ (opener));
+			const homeBox = boxOf(/** @type {HTMLElement} */ (opener));
 			frames = [
 				{ ...lit, easing: EASE_BACK_FADE },
 				{ ...lit, offset: 0.5, easing: EASE_BACK_TRAVEL },
@@ -225,7 +201,7 @@
 			];
 		} else {
 			ms = 500;
-			const cancelBox = box(/** @type {HTMLElement} */ (cancelBtn));
+			const cancelBox = boxOf(/** @type {HTMLElement} */ (cancelBtn));
 			frames = [
 				{ ...lit, easing: EASE_PULL },
 				{ ...cancelBox, ...flat, backgroundColor: PANEL_CLEAR, offset: 0.6, easing: EASE_FILL },
@@ -250,31 +226,16 @@
 				]
 			};
 		}
-		dlg.classList.add('morph');
-		const main = play(dlg, frames, { duration: ms, fill: 'both' });
-		playLayers(layerFrames, ms);
-		play(form, fade, { duration: ms, fill: 'both' });
 		// Overlay: Save clears it in 250 ms; Back mirrors the opening's dimming; Into Cancel holds it
 		// briefly, then clears it.
 		dlg.classList.remove('scrim-in');
 		dlg.classList.add(scrim);
-		main.finished
-			.then(() => {
-				closing = false;
-				dlg.close();
-				dlg.classList.remove(
-					'morph',
-					'inked',
-					'scrim-in',
-					'scrim-out',
-					'scrim-out-hold',
-					'scrim-out-back'
-				);
-				stop();
-			})
-			.catch(() => {
-				closing = false;
-			});
+		morph.run(frames, ms, [...layered(layerFrames), [form, fade]]).then((done) => {
+			closing = false;
+			if (!done) return;
+			dlg.close();
+			dlg.classList.remove('inked', 'scrim-in', 'scrim-out', 'scrim-out-hold', 'scrim-out-back');
+		});
 	};
 
 	/** @param {SubmitEvent} e */
@@ -291,8 +252,9 @@
 </script>
 
 <dialog
-	class="hud-dlg"
+	class="hud-dlg ui-squircle"
 	bind:this={dlg}
+	{@attach morphing}
 	aria-labelledby="sw-logtitle"
 	oncancel={(e) => {
 		e.preventDefault();
@@ -309,6 +271,7 @@
 		<h2 id="sw-logtitle">Log a sighting</h2>
 		<label for="sw-where">Where</label>
 		<input
+			class="ui-squircle"
 			id="sw-where"
 			name="where"
 			type="text"
@@ -318,9 +281,17 @@
 			bind:this={whereInput}
 		/>
 		<label for="sw-when">When</label>
-		<input id="sw-when" name="when" type="datetime-local" required bind:this={whenInput} />
+		<input
+			class="ui-squircle"
+			id="sw-when"
+			name="when"
+			type="datetime-local"
+			required
+			bind:this={whenInput}
+		/>
 		<label for="sw-notes">Notes</label>
 		<textarea
+			class="ui-squircle"
 			id="sw-notes"
 			name="notes"
 			rows="3"
@@ -342,7 +313,8 @@
 		margin: auto;
 		padding: 28px 30px 30px;
 		border: 1px solid transparent;
-		border-radius: 24px;
+		--round: 24px;
+		--squircle: 48px;
 		background: var(--hud-panel);
 		color: var(--hud);
 		color-scheme: dark;
@@ -362,6 +334,7 @@
 		inset: -1px;
 		box-sizing: border-box;
 		border-radius: inherit;
+		corner-shape: inherit;
 		pointer-events: none;
 		z-index: 0;
 	}
@@ -440,13 +413,9 @@
 			animation: none !important;
 		}
 	}
-	/* Opening and closing are driven from script (show / close): the frame grows out of the pressed button and back. */
-	.hud-dlg:global(.morph) {
-		position: fixed;
-		inset: auto;
-		margin: 0;
-	}
-	.hud-dlg:global(.morph) form {
+	/* Opening and closing are driven from script (show / close): the frame grows out of the pressed
+	   button and back, pinned by the morph, and the form clips while the frame is small. */
+	.hud-dlg:global([data-morph]) form {
 		overflow: hidden;
 	}
 	.hud-dlg::backdrop {
@@ -498,7 +467,8 @@
 		width: 100%;
 		padding: 12px 14px;
 		border: 0.5px solid var(--hud-line);
-		border-radius: 12px;
+		--round: 12px;
+		--squircle: 20px;
 		background: var(--hud-fill);
 		color: var(--hud);
 		caret-color: var(--hud);
@@ -525,19 +495,5 @@
 		flex-wrap: wrap;
 		justify-content: flex-end;
 		gap: 10px;
-	}
-	@supports (corner-shape: squircle) {
-		.dlg-layer {
-			corner-shape: squircle;
-		}
-		.hud-dlg {
-			border-radius: 48px;
-			corner-shape: squircle;
-		}
-		input,
-		textarea {
-			border-radius: 20px;
-			corner-shape: squircle;
-		}
 	}
 </style>

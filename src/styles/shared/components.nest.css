@@ -1,0 +1,64 @@
+/*
+ * NEST
+ * ====
+ *
+ * A control in its nest. Two boxes: the nest, which holds the control's place in the layout, and
+ * the body on top of it, which carries the visible outline and fill. The nest has the same outline,
+ * transparent at rest, so only one edge is ever drawn (no doubled antialiasing). Pressed, the body
+ * shrinks into the nest, and the nest's fill and outline show around it.
+ *
+ *   <button class="ui-nest"><span class="ui-nest-body">Save</span></button>
+ *
+ * Everything else (size, type, the body's layout) is the control's own. Themed by custom properties,
+ * set on the nest or anywhere above it:
+ *
+ *   --nest-edge           outline width                          1px
+ *   --nest-line           the body's outline                     currentColor
+ *   --nest-fill           the body's fill                        transparent
+ *   --nest-fill-hover     the body's fill under the pointer      --nest-fill
+ *   --nest-fill-pressed   the body's fill while pressed          --nest-fill-hover
+ *   --nest-well           the nest's fill while pressed          --nest-line
+ *   --nest-well-line      the nest's outline while pressed       --nest-well
+ *   --nest-press          the body's scale while pressed         0.94
+ *   --round               corner radius (squircle-ready: components.squircle.css)   14px
+ *
+ * The body takes the nest's corners, their shape included.
+ */
+@layer components {
+	.ui-nest {
+		display: inline-flex;
+		align-items: stretch;
+		position: relative;
+		isolation: isolate;
+		padding: 0;
+		border: var(--nest-edge, 1px) solid transparent;
+		border-radius: var(--round, 14px);
+		background: transparent;
+		transition:
+			background-color 90ms ease,
+			border-color 90ms ease;
+	}
+	.ui-nest-body {
+		flex: 1;
+		min-width: 0;
+		margin: calc(-1 * var(--nest-edge, 1px));
+		border: var(--nest-edge, 1px) solid var(--nest-line, currentColor);
+		border-radius: inherit;
+		corner-shape: inherit;
+		background: var(--nest-fill, transparent);
+		transition:
+			transform 120ms cubic-bezier(0.3, 0.7, 0.4, 1),
+			background-color 90ms ease;
+	}
+	.ui-nest:hover > .ui-nest-body {
+		background: var(--nest-fill-hover, var(--nest-fill, transparent));
+	}
+	.ui-nest:active > .ui-nest-body {
+		transform: scale(var(--nest-press, 0.94));
+		background: var(--nest-fill-pressed, var(--nest-fill-hover, var(--nest-fill, transparent)));
+	}
+	.ui-nest:active {
+		background: var(--nest-well, var(--nest-line, currentColor));
+		border-color: var(--nest-well-line, var(--nest-well, var(--nest-line, currentColor)));
+	}
+}

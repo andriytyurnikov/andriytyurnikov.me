@@ -19,6 +19,8 @@
 @import './shared/components.every-layout.css';
 @import './shared/components.layouts.css';
 @import './shared/components.shell.css';
+@import './shared/components.nest.css';
+@import './shared/components.squircle.css';
 
 @theme {
 	--tw-ring-offset-color: var(--color-indigo-500) !important;
