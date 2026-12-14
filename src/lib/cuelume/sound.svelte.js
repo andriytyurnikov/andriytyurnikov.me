@@ -60,5 +60,25 @@ export const sound = {
 	 */
 	prime() {
 		if (enabled) void unlock();
+	},
+
+	/**
+	 * Get audio ready while the page is idle, so the first cue costs its gesture nothing. Chrome
+	 * blocks the main thread for about 140 ms creating a browser's first AudioContext while it
+	 * starts its audio service, and the first cue (a navigation's, inside the click) paid that.
+	 * Before the visitor's first gesture a throwaway context starts the service (cuelume may not
+	 * start its own yet); after one, cuelume starts its own and builds its output, room and noise,
+	 * which the first cue would otherwise build. Repeat calls cost nothing.
+	 */
+	warm() {
+		if (!enabled) return;
+		if (navigator.userActivation?.hasBeenActive === false) {
+			try {
+				void new AudioContext().close();
+			} catch {
+				// no Web Audio: cues are silent anyway
+			}
+		}
+		void unlock();
 	}
 };
