@@ -11,7 +11,8 @@
  *
  * A scroll over something that can still scroll that way scrolls it instead. After a step the wheel
  * rests a moment, so a trackpad's momentum does not run on through the next levels. Pinch-zoom (a
- * wheel event with ctrlKey) stays the browser's.
+ * wheel event with ctrlKey) stays the browser's, and so does a scroll or a drag that goes more
+ * sideways than up or down: a trackpad's or a finger's swipe back and forward.
  */
 
 /**
@@ -59,6 +60,8 @@ export function wheelSteps({ onstep, off = never, busy = never, distance = 60, r
 		const onwheel = (event) => {
 			const e = /** @type {WheelEvent} */ (event);
 			if (e.ctrlKey || off()) return;
+			// Sideways: the browser's swipe between pages, left uncancelled.
+			if (Math.abs(e.deltaX || 0) > Math.abs(e.deltaY)) return;
 			const dy =
 				e.deltaMode === 1 ? e.deltaY * LINE : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
 			if (scrollsFirst(e.target, node, dy)) return;
@@ -83,7 +86,8 @@ export function wheelSteps({ onstep, off = never, busy = never, distance = 60, r
 
 /**
  * Steps by dragging up (+1) or down (-1), with the primary pointer. The element keeps the pointer
- * until it lets go, and should set touch-action: none, so a touch drag is not taken for a scroll.
+ * until it lets go, and should set touch-action: pan-x, so a touch drag up or down is not taken for
+ * a scroll, while one sideways stays the browser's (a swipe back or forward).
  * @param {StepOptions} options
  */
 export function dragSteps({ onstep, off = never, busy = never, distance = 60 }) {

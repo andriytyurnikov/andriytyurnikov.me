@@ -5,7 +5,9 @@
  * Levels as routes. A layout holds the stage, each level is a page under it, and every navigation
  * between levels is a zoom (zoom.js): deeper, into the link that was clicked; up, back toward the
  * spot the level was first opened from, so a round trip retraces itself. Back and forward, deep
- * links and keys are ordinary navigations, and zoom like any other.
+ * links and keys are ordinary navigations, and zoom like any other. When the browser has animated a
+ * move itself (a swipe back or forward, which slides the pages for you), the page just appears,
+ * rather than moving twice.
  *
  *   const zoom = new ZoomNavigation({ levelOf: (routeId) => LEVELS[routeId] ?? -1 });
  *
@@ -25,6 +27,7 @@
  */
 import { afterNavigate, onNavigate } from '$app/navigation';
 import { page } from '$app/state';
+import { on } from 'svelte/events';
 import { MediaQuery } from 'svelte/reactivity';
 
 import { originOf } from './zoom.js';
@@ -54,6 +57,8 @@ export class ZoomNavigation {
 	/** @type {(Point | null | undefined)[]} */
 	#opened = [];
 	#moving = false;
+	/** Whether the browser animated the history move under way itself. */
+	#swiped = false;
 
 	/**
 	 * @param {object} options
@@ -66,12 +71,27 @@ export class ZoomNavigation {
 		this.#levelOf = levelOf;
 		this.#onland = onland;
 
+		// Heard before SvelteKit's own listener, which starts the navigation.
+		$effect(() =>
+			on(
+				window,
+				'popstate',
+				(e) => {
+					this.#swiped =
+						/** @type {{ hasUAVisualTransition?: boolean }} */ (e).hasUAVisualTransition === true;
+				},
+				{ capture: true }
+			)
+		);
+
 		onNavigate((nav) => {
+			const swiped = this.#swiped && nav.type === 'popstate';
+			this.#swiped = false;
 			const from = levelOf(nav.from?.route.id ?? null);
 			const to = levelOf(nav.to?.route.id ?? null);
 			const picked = this.#picked;
 			this.#picked = null;
-			if (from < 0 || to < 0 || from === to || !this.#stage) {
+			if (swiped || from < 0 || to < 0 || from === to || !this.#stage) {
 				this.move = null;
 				return;
 			}

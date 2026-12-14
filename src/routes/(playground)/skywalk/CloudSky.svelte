@@ -129,7 +129,8 @@
 		width: 100%;
 		height: 100%;
 		display: block;
-		touch-action: none;
+		/* Drags up and down change depth; sideways ones stay the browser's swipe back and forward. */
+		touch-action: pan-x;
 		cursor: ns-resize;
 	}
 </style>

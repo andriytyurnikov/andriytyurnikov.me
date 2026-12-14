@@ -72,6 +72,17 @@ describe('wheelSteps', () => {
 		expect(ignored.defaultPrevented).toBe(false);
 	});
 
+	it('leaves a sideways scroll to the browser, for its swipe back and forward', () => {
+		const { node, steps } = setup((onstep) => wheelSteps({ onstep }));
+		const swipes = [wheel(0, 0, { deltaX: -120 }), wheel(30, 10, { deltaX: 90 })];
+		for (const swipe of swipes) node.dispatchEvent(swipe);
+		expect(steps).toEqual([]);
+		expect(swipes.map((s) => s.defaultPrevented)).toEqual([false, false]);
+		// Mostly down, a little sideways: still a step.
+		node.dispatchEvent(wheel(100, 20, { deltaX: 20 }));
+		expect(steps).toEqual([1]);
+	});
+
 	it('while busy, takes the scroll but makes no step, and starts counting afresh after', () => {
 		let busy = true;
 		const { node, steps } = setup((onstep) => wheelSteps({ onstep, busy: () => busy }));
