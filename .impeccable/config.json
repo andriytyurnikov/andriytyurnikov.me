@@ -19,6 +19,18 @@
         "rule": "design-system-font",
         "value": "martian mono",
         "createdAt": "2026-10-12T00:58:02.751Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "b612 mono",
+        "createdAt": "2026-12-14T01:36:55.404Z",
+        "reason": "Skywalk playground keeps its Claude Design look; user: 'visuals of this experiment are quite good as they are' (2026-12-14)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "signika",
+        "createdAt": "2026-12-14T01:36:55.429Z",
+        "reason": "Skywalk playground keeps its Claude Design look; user: 'visuals of this experiment are quite good as they are' (2026-12-14)"
       }
     ]
   }

@@ -25,6 +25,7 @@ export default defineConfig(({ command }) => ({
 					'/3d',
 					'/colors',
 					'/display-horizon',
+					'/skywalk',
 					'/vt',
 					'/vt/container-transform',
 					'/vt/fade-through',

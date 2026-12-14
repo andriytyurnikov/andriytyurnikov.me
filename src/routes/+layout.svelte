@@ -6,7 +6,7 @@
 
 	let { children } = $props();
 
-	const meta = $derived(metadataFor(page.route.id));
+	const meta = $derived(metadataFor(page.route.id, page.data));
 	const canonical = $derived(new URL(page.url.pathname, SITE_URL).href);
 	const ogImage = $derived(new URL(OG_IMAGE, SITE_URL).href);
 

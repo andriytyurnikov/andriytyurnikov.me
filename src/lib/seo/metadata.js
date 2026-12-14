@@ -20,7 +20,11 @@ export const DEFAULT_METADATA = {
 		'Web developer in Kyiv, Ukraine. Experiments in typography, interfaces and ergonomic layouts for the web.'
 };
 
-/** @type {Record<string, { title: string, description: string }>} */
+/**
+ * A route whose pages differ by their data (a dynamic route) takes a function of that data.
+ * @typedef {{ title: string, description: string }} Metadata
+ * @type {Record<string, Metadata | ((data: Record<string, any>) => Metadata | undefined)>}
+ */
 export const METADATA = {
 	'/(home)': {
 		title: 'Andriy Tyurnikov — Full-stack Product Developer in Kyiv, Ukraine',
@@ -119,6 +123,27 @@ export const METADATA = {
 		title: 'Font Scale — Playground',
 		description: 'A modular type scale explored at reading size.'
 	},
+	'/(playground)/skywalk': {
+		title: 'Skywalk — Playground',
+		description:
+			'A zoom-like UI flown through clouds: each level of a cloud atlas is a step down from cloud to fog, and a HUD-style dialog grows out of the button that opens it.'
+	},
+	// An error page keeps its route id but has none of the route's data: no entry, the defaults.
+	'/(playground)/skywalk/[genus]': ({ genus }) =>
+		genus && {
+			title: `${genus.name} — Skywalk`,
+			description: `${genus.look}. ${genus.story}`
+		},
+	'/(playground)/skywalk/[genus]/[species]': ({ genus, species }) =>
+		species && {
+			title: `${genus.name} ${species.name} — Skywalk`,
+			description: species.note
+		},
+	'/(playground)/skywalk/[genus]/[species]/note': ({ genus, species }) =>
+		species && {
+			title: `${genus.name} ${species.name}: Field Note — Skywalk`,
+			description: `${species.note} ${genus.story}`
+		},
 	'/(playground)/vt': {
 		title: 'View Transitions — Playground',
 		description: 'Experiments with the browser View Transitions API.'
@@ -140,7 +165,9 @@ export const METADATA = {
 /**
  * Resolve the metadata for a route id, falling back to the site defaults.
  * @param {string | null | undefined} routeId
+ * @param {Record<string, any>} [data] the page's data, for routes whose entry is a function
  */
-export function metadataFor(routeId) {
-	return (routeId && METADATA[routeId]) || DEFAULT_METADATA;
+export function metadataFor(routeId, data = {}) {
+	const entry = routeId ? METADATA[routeId] : undefined;
+	return (typeof entry === 'function' ? entry(data) : entry) || DEFAULT_METADATA;
 }
