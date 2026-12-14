@@ -27,6 +27,8 @@ import { quartOut } from 'svelte/easing';
  * @property {number} [grow] how much the page left behind grows, per level crossed (2.6)
  * @property {number} [seed] the size the next page emerges at, per level crossed (0.38)
  * @property {number} [blur] px of blur on a page at the far end of a move (10)
+ * @property {number} [cap] the most a page grows past the screen, however many levels a move
+ *   crosses (4): bigger, it is faint, blurred and mostly off screen, and no one can tell its size
  */
 
 /**
@@ -45,12 +47,12 @@ const style = (tx, ty, s, op, blur) => ({
 
 /**
  * A move at eased progress e, as [outgoing, incoming] styles. Every value is linear in e.
- * @param {Pick<Move, 'dir' | 'steps' | 'origin' | 'centre' | 'reduce' | 'grow' | 'seed' | 'blur'>} move
+ * @param {Pick<Move, 'dir' | 'steps' | 'origin' | 'centre' | 'reduce' | 'grow' | 'seed' | 'blur' | 'cap'>} move
  * @param {number} e eased progress, 0-1
  */
 export function zoomFrames(move, e) {
 	const { reduce } = move;
-	const grow = reduce ? 1 : Math.pow(move.grow ?? 2.6, move.steps);
+	const grow = reduce ? 1 : Math.min(move.cap ?? 4, Math.pow(move.grow ?? 2.6, move.steps));
 	const seed = reduce ? 1 : Math.pow(move.seed ?? 0.38, move.steps);
 	const blur = reduce ? 0 : (move.blur ?? 10);
 	const dx = move.origin.x - move.centre.x;
@@ -103,9 +105,9 @@ const css = (s) => `transform: ${s.transform}; opacity: ${s.opacity}; filter: ${
  * Chrome draws a layer afresh at each new scale as it grows or shrinks. Told its transform will
  * change, it keeps the drawing it starts with instead, so a hinted page must start at rest: drawn
  * once at the size it is sharp at, then only scaled. The page that grows past the camera (zooming
- * in) is at rest when it starts. The page that comes in from past it (zooming out) would start many
- * times its size (2.6 to the power of the levels crossed), and a drawing that large stalled three
- * levels up for a third of a second on an M2; so it spends its first frame at rest, where it is
+ * in) is at rest when it starts. The page that comes in from past it (zooming out) would start up to
+ * four times its size (the cap), and a drawing that large (once 17.6 times, three levels up) stalled
+ * for a third of a second on an M2; so it spends its first frame at rest, where it is
  * invisible anyway (see zoomIn), and is drawn at the size it lands at. Either way the large page is
  * also blurred and faint, so its scaled-up drawing passes for sharp. The page that emerges small is
  * left alone, or it would land blurred.

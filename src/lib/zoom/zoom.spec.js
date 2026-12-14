@@ -49,11 +49,19 @@ describe('zoomFrames', () => {
 		expect(inn.opacity).toBe(0);
 	});
 
-	it('zooming in, the old page grows past the camera, more per level crossed', () => {
-		const [one] = zoomFrames({ dir: 1, steps: 1, origin, centre, reduce: false }, 1);
-		const [two] = zoomFrames({ dir: 1, steps: 2, origin, centre, reduce: false }, 1);
-		expect(one.transform).toMatch(/scale\(2\.6000\)$/);
-		expect(two.transform).toMatch(/scale\(6\.7600\)$/);
+	it('zooming in, the old page grows past the camera, more per level crossed, up to the cap', () => {
+		const at = (steps, extra = {}) =>
+			zoomFrames({ dir: 1, steps, origin, centre, reduce: false, ...extra }, 1)[0].transform;
+		expect(at(1)).toMatch(/scale\(2\.6000\)$/);
+		expect(at(2)).toMatch(/scale\(4\.0000\)$/);
+		expect(at(2, { cap: Infinity })).toMatch(/scale\(6\.7600\)$/);
+	});
+
+	it('zooming out, the page coming back starts at most four times the screen', () => {
+		const at = (steps) => zoomFrames({ dir: -1, steps, origin, centre, reduce: false }, 0)[1];
+		expect(at(1).transform).toMatch(/scale\(2\.6000\)$/);
+		expect(at(3).transform).toBe('translate(-600.00px, 300.00px) scale(4.0000)');
+		expect(zoomFrames({ dir: -1, steps: 3, origin, centre, reduce: false }, 1)[1]).toEqual(rest);
 	});
 
 	it('takes its growth, seed size and blur from the move', () => {
