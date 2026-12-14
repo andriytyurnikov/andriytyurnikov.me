@@ -97,14 +97,14 @@
 				In from {arrival.from}, outside the docs: the navbar shell's Glowing Ice played that one.
 			{:else}
 				<span class="said-line">{arrival.line}</span>
-				{#if live.rule}<span class="said-how"
-						>{demoRules.find((rule) => rule.name === live.rule)?.how}</span
-					>{/if}
+				{#if live.rule}<span class="said-how">
+						{demoRules.find((rule) => rule.name === live.rule)?.how}
+					</span>{/if}
 			{/if}
 			{#if reducedMotion.current}
-				<span class="said-still"
-					>Less motion is on: pages swap at once, and the rules still match.</span
-				>
+				<span class="said-still">
+					Less motion is on: pages swap at once, and the rules still match.
+				</span>
 			{/if}
 		</p>
 	</section>

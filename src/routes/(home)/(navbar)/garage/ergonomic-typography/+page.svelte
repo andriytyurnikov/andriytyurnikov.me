@@ -350,9 +350,9 @@
 					<tr class="border">
 						<th scope="col" class="w-4/12 px-2 border text-left">Device</th>
 						<th scope="col" class="w-4/12 px-2 border text-right">OS font size, px</th>
-						<th scope="col" class="w-4/12 px-2 border text-right"
-							>CSS <span class="whitespace-wrap break-keep">font-size</span>, px</th
-						>
+						<th scope="col" class="w-4/12 px-2 border text-right">
+							CSS <span class="whitespace-wrap break-keep">font-size</span>, px
+						</th>
 					</tr>
 					{#each Object.entries(devices) as [key, properties] (key)}
 						<tr class="border">

@@ -99,9 +99,9 @@
 	<div class={['frame', depth === player && 'frame--plays', depth < player && 'frame--aside']}>
 		<p class="frame-head">
 			<span class="frame-name">{level.name}</span>
-			<code class="frame-scope"
-				>{level.scope === '/' ? 'no scope' : level.scope.replace(GARAGE, '…')}</code
-			>
+			<code class="frame-scope">
+				{level.scope === '/' ? 'no scope' : level.scope.replace(GARAGE, '…')}
+			</code>
 			<span class="frame-state">{stateOf(depth)}</span>
 		</p>
 		{#if level.chrome.length}

@@ -33,9 +33,9 @@
 <svelte:window onkeydown={step} />
 
 {#snippet arrow(/** @type {'left' | 'right'} */ way)}
-	<svg class="arrow arrow--{way}" viewBox="0 0 24 24" aria-hidden="true"
-		><path d="M4 12H19M13 6L19 12L13 18" /></svg
-	>
+	<svg class="arrow arrow--{way}" viewBox="0 0 24 24" aria-hidden="true">
+		<path d="M4 12H19M13 6L19 12L13 18" />
+	</svg>
 {/snippet}
 
 <article class="stage">
@@ -43,9 +43,9 @@
 
 	<div class="stage-body">
 		<a class="all" href={field}>
-			<svg class="grid-mark" viewBox="0 0 24 24" aria-hidden="true"
-				><path d="M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z" /></svg
-			>All five
+			<svg class="grid-mark" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z" />
+			</svg>All five
 		</a>
 
 		<h1 class="stage-name">{stage.name}</h1>

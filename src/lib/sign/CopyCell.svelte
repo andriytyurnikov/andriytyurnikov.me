@@ -95,11 +95,11 @@
 	<svg viewBox="0 0 24 24" aria-hidden="true">
 		<path d={copied ? COPIED_GLYPH : COPY_GLYPH} />
 	</svg>
-	{#if !refused}<span class="tip" aria-hidden="true"
-			>{copied ? 'Copied' : tip}{#if copied}<svg class="tip-check" viewBox="0 0 24 24"
-					><path d={COPIED_GLYPH} /></svg
-				>{/if}</span
-		>{/if}
+	{#if !refused}<span class="tip" aria-hidden="true">
+			{copied ? 'Copied' : tip}{#if copied}<svg class="tip-check" viewBox="0 0 24 24">
+					<path d={COPIED_GLYPH} />
+				</svg>{/if}
+		</span>{/if}
 </button>
 {#if refused}
 	<input

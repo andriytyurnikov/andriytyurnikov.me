@@ -49,9 +49,9 @@
 			{#each fields as field (field.label)}
 				<li class="row">
 					<h2 class="badge">
-						<svg class="badge-arrow" viewBox="12 12 76 76" aria-hidden="true"
-							><path d={OUT_ARROW} /></svg
-						>
+						<svg class="badge-arrow" viewBox="12 12 76 76" aria-hidden="true">
+							<path d={OUT_ARROW} />
+						</svg>
 						<span class="badge-label">{field.label}</span>
 					</h2>
 					<ul class="people" class:crowded={field.people.length > 1}>
@@ -60,9 +60,9 @@
 								<a class="person" href={person.href} {...linkAttrs(person.href)}>
 									<span class="person-name">{person.name}</span>
 									{#if opensTab(person.href)}<span class="sr-only">(opens in a new tab)</span>{/if}
-									<svg class="person-arrow" viewBox="0 0 24 24" aria-hidden="true"
-										><path d={rowArrow(person.href)} /></svg
-									>
+									<svg class="person-arrow" viewBox="0 0 24 24" aria-hidden="true">
+										<path d={rowArrow(person.href)} />
+									</svg>
 								</a>
 							</li>
 						{/each}

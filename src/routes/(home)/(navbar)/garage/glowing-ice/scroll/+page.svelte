@@ -57,8 +57,10 @@
 		</p>
 		<p>
 			Try it here: scroll a little way down this page, open the <a
-				href={resolve('garage/glowing-ice/demo')}>demo</a
-			>, then press the browser's back button.
+				href={resolve('garage/glowing-ice/demo')}
+			>
+				demo
+			</a>, then press the browser's back button.
 		</p>
 
 		<h2>What changes when the stage scrolls</h2>
@@ -92,11 +94,11 @@
 			right here, while the next page starts at its top.
 		</p>
 		<p class="onward">
-			<a class="onward-link" href={resolve('garage/glowing-ice/demo')}
-				>On to the demo<svg viewBox="0 0 24 24" aria-hidden="true"
-					><path d="M4 12H19M13 6L19 12L13 18" /></svg
-				></a
-			>
+			<a class="onward-link" href={resolve('garage/glowing-ice/demo')}>
+				On to the demo<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M4 12H19M13 6L19 12L13 18" />
+				</svg>
+			</a>
 		</p>
 	</div>
 </article>

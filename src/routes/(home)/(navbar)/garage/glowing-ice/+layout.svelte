@@ -39,9 +39,9 @@
 			<ul class="ice-sections">
 				{#each sections as section (section.href)}
 					<li>
-						<a class="ice-section" href={section.href} aria-current={current(section)}
-							>{section.label}</a
-						>
+						<a class="ice-section" href={section.href} aria-current={current(section)}>
+							{section.label}
+						</a>
 					</li>
 				{/each}
 			</ul>

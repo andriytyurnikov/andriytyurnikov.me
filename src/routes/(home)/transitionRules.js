@@ -16,14 +16,16 @@ export default [
 			function: fly,
 			params: { duration: 450, easing: linear, y: '-100%', opacity: 1 }
 		},
-		onintrostart: (/** @type {Event} */ e) =>
-			(/** @type {HTMLElement} */ (e.target).style.zIndex = '100'),
+		onintrostart: (/** @type {Event} */ e) => {
+			/** @type {HTMLElement} */ (e.target).style.zIndex = '100';
+		},
 		outro: {
 			function: fade,
 			params: { duration: 450, easing: linear, opacity: 1 }
 		},
-		onoutrostart: (/** @type {Event} */ e) =>
-			(/** @type {HTMLElement} */ (e.target).style.zIndex = '10')
+		onoutrostart: (/** @type {Event} */ e) => {
+			/** @type {HTMLElement} */ (e.target).style.zIndex = '10';
+		}
 	},
 	{
 		withType: WAYS,
@@ -33,8 +35,9 @@ export default [
 			function: fly,
 			params: { duration: 450, easing: linear, y: '-100%', opacity: 1 }
 		},
-		onoutrostart: (/** @type {Event} */ e) =>
-			(/** @type {HTMLElement} */ (e.target).style.zIndex = '100'),
+		onoutrostart: (/** @type {Event} */ e) => {
+			/** @type {HTMLElement} */ (e.target).style.zIndex = '100';
+		},
 		intro: {
 			function: fade,
 			params: { duration: 450, easing: linear }

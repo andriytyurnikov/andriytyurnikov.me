@@ -38,9 +38,9 @@
 
 {#snippet code(
 	/** @type {string} */ text
-)}{#each highlight(text) as token, index (index)}{#if token.kind}<span class="tk-{token.kind}"
-				>{token.text}</span
-			>{:else}{token.text}{/if}{/each}{/snippet}
+)}{#each highlight(text) as token, index (index)}{#if token.kind}<span class="tk-{token.kind}">
+				{token.text}
+			</span>{:else}{token.text}{/if}{/each}{/snippet}
 
 {#snippet line(
 	/** @type {string} */ text,
@@ -90,9 +90,9 @@
 				{/if}
 			</p>
 			<button class="again" type="button" data-cuelume-tap onclick={() => (run += 1)}>
-				<svg viewBox="0 0 24 24" aria-hidden="true"
-					><path d="M4 12A8 8 0 1 0 6.5 6.2M4 4V9H9" /></svg
-				>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M4 12A8 8 0 1 0 6.5 6.2M4 4V9H9" />
+				</svg>
 				Play again
 			</button>
 		</div>

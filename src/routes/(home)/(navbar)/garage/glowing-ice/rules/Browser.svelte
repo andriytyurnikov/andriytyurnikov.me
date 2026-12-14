@@ -69,9 +69,9 @@
 
 <div class="browser">
 	<p class="address">
-		<svg viewBox="0 0 24 24" aria-hidden="true"
-			><path d="M7 11V8A5 5 0 0 1 17 8V11M5 11H19V20H5Z" /></svg
-		>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M7 11V8A5 5 0 0 1 17 8V11M5 11H19V20H5Z" />
+		</svg>
 		<span>journal.example<b>{view.target.url.pathname}</b></span>
 	</p>
 	<div class="viewport" aria-hidden="true">

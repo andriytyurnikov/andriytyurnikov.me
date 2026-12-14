@@ -32,9 +32,9 @@
 </script>
 
 {#snippet arrow()}
-	<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"
-		><path d="M4 12H19M13 6L19 12L13 18" /></svg
-	>
+	<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+		<path d="M4 12H19M13 6L19 12L13 18" />
+	</svg>
 {/snippet}
 
 <div class="guide">
@@ -46,12 +46,12 @@
 				share the screen for one transition, and your rules say which one plays.
 			</p>
 			<p class="actions">
-				<a class="action action--deep" href={resolve('garage/glowing-ice/demo')}
-					>See it move{@render arrow()}</a
-				>
-				<a class="action" href={resolve('garage/glowing-ice/rules')}
-					>Rules, by example{@render arrow()}</a
-				>
+				<a class="action action--deep" href={resolve('garage/glowing-ice/demo')}>
+					See it move{@render arrow()}
+				</a>
+				<a class="action" href={resolve('garage/glowing-ice/rules')}>
+					Rules, by example{@render arrow()}
+				</a>
 			</p>
 		</div>
 	</header>
@@ -85,9 +85,9 @@
 			</p>
 			<Code file="src/routes/docs/+layout.svelte" code={NESTED} />
 			<p>
-				This site nests four, down to the demo. <a href={resolve('garage/glowing-ice/scope')}
-					>Scope</a
-				> maps them, and shows which one plays which navigation.
+				This site nests four, down to the demo. <a href={resolve('garage/glowing-ice/scope')}>
+					Scope
+				</a> maps them, and shows which one plays which navigation.
 			</p>
 
 			<h2>Pages that scroll</h2>

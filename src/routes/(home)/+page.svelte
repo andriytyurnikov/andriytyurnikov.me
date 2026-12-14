@@ -144,9 +144,9 @@
 <!-- Each tile is a larger pointer target for its direction's first row (Email; the Garage).
      The row is the named link, so the keyboard and screen readers skip the tile. -->
 {#snippet tile(/** @type {string} */ href, /** @type {boolean} */ out)}
-	<a class="tile" {href} {...linkAttrs(href)} tabindex="-1" aria-hidden="true"
-		>{@render signArrow(out)}</a
-	>
+	<a class="tile" {href} {...linkAttrs(href)} tabindex="-1" aria-hidden="true">
+		{@render signArrow(out)}
+	</a>
 {/snippet}
 
 <!-- Every link says where it goes (the Leaving Rule): → stays on the site, ↗ leaves it. -->
@@ -185,9 +185,9 @@
 			<div class="run run--offer">
 				<p class="parts">
 					<span class="part p-job-title">Full-stack product developer</span>
-					<span class="part part--dash"
-						><span class="p-locality">Kyiv</span>, <span class="p-country-name">Ukraine</span></span
-					>
+					<span class="part part--dash">
+						<span class="p-locality">Kyiv</span>, <span class="p-country-name">Ukraine</span>
+					</span>
 				</p>
 			</div>
 		</div>

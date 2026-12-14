@@ -62,14 +62,14 @@
 			{#each exits as exit, index (exit.href)}
 				<li>
 					<a class={['exit', exit.copy && 'exit--copy']} href={exit.href} {...linkAttrs(exit.href)}>
-						<span class="exit-tile" aria-hidden="true"
-							><span class="exit-figure">{index + 1}</span></span
-						>
+						<span class="exit-tile" aria-hidden="true">
+							<span class="exit-figure">{index + 1}</span>
+						</span>
 						<span class="exit-label">{exit.label}</span>
 						{#if opensTab(exit.href)}<span class="sr-only">(opens in a new tab)</span>{/if}
-						<svg class="exit-arrow" viewBox="0 0 24 24" aria-hidden="true"
-							><path d={rowArrow(exit.href)} /></svg
-						>
+						<svg class="exit-arrow" viewBox="0 0 24 24" aria-hidden="true">
+							<path d={rowArrow(exit.href)} />
+						</svg>
 					</a>
 					{#if exit.copy}<CopyCell {...exit.copy} />{/if}
 				</li>

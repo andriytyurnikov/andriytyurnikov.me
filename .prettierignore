@@ -5,3 +5,6 @@ yarn.lock
 
 # Local config
 .claude/
+
+# Written by the impeccable design plugin in its own format
+.impeccable/
