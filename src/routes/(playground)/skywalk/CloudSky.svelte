@@ -1,12 +1,15 @@
 <!--
 	The sky the panels float in: mrdoob's clouds (clouds.js), flown at a depth. A change of depth is
-	one ease-out quart, however many levels it crosses, and the camera dives as it goes; between
-	changes it drifts, faster the deeper it is.
+	one ease-out quart, however many levels it crosses, and the camera turns toward the picked spot as
+	it goes; between changes it drifts, faster the deeper it is.
+
+	One frame loop on one clock: each frame's timestamp, the time the pages' zoom animations run on
+	too, so sky and panels move as one. It asks for frames only while something moves: under
+	prefers-reduced-motion a still sky draws nothing until the depth, the size or the texture changes.
 -->
 <script>
-	import { onMount } from 'svelte';
+	import { untrack } from 'svelte';
 	import { quartOut } from 'svelte/easing';
-	import { Tween } from 'svelte/motion';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { asset } from '$app/paths';
 
@@ -19,53 +22,102 @@
 	/**
 	 * @type {{
 	 *   depth: number,
+	 *   duration?: number,
 	 *   view: { cam: number[] },
 	 *   onerror: (message: string) => void,
 	 *   [attribute: string]: unknown
 	 * }}
-	 * view.cam is the camera's steer toward the picked spot. It changes every frame during a move,
-	 * so it is a plain object read by the frame loop rather than state.
+	 * view.cam is where the camera steers at the depth it is heading for; the sky turns to it over the
+	 * move. A plain object, read when the depth changes. duration is the pages' move, in ms, so sky
+	 * and pages take the same time; without one, a change of depth takes 500 (250 with reduced motion).
 	 */
-	let { depth, view, onerror, ...rest } = $props();
+	let { depth, duration, view, onerror, ...rest } = $props();
 
 	const reduce = new MediaQuery('prefers-reduced-motion: reduce');
-	const z = Tween.of(() => depth, {
-		duration: () => (reduce.current ? 250 : 500),
-		easing: quartOut
-	});
 
-	/** @type {HTMLCanvasElement} */
-	let canvas;
+	/** @type {ReturnType<typeof createClouds>} */
+	let clouds = null;
 
-	onMount(() => {
-		const clouds = createClouds(canvas, asset('images/skywalk/clouds.png'), onerror);
-		if (!clouds) return;
-		/** @type {number | null} */
-		let last = null;
-		let dist = 0;
-		let zPrev = z.current;
-		let raf = 0;
-		/** @param {number} now */
-		const frame = (now) => {
-			const dt = Math.min(0.1, Math.max(0, (now - (last ?? now)) / 1000));
-			last = now;
-			const zv = z.current;
-			if (!reduce.current) dist += (zv - zPrev) * DIVE + dt * DRIFT * look(zv).pace;
-			zPrev = zv;
-			if (!document.hidden) clouds.paint(zv, dist, view.cam);
-			raf = requestAnimationFrame(frame);
-		};
-		raf = requestAnimationFrame(frame);
+	// The loop's own state: plain variables, so a frame costs no reactivity.
+	let z = untrack(() => depth);
+	let cam = untrack(() => view.cam.slice());
+	let dist = 0;
+	/** @type {number | null} */
+	let last = null;
+	let raf = 0;
+	/** @type {{ t0: number | null, ms: number, z0: number, z1: number, c0: number[], c1: number[] } | null} */
+	let glide = null;
+
+	/** @param {number} now */
+	const frame = (now) => {
+		raf = 0;
+		const dt = Math.min(0.1, Math.max(0, (now - (last ?? now)) / 1000));
+		last = now;
+		const z0 = z;
+		if (glide) {
+			glide.t0 ??= now;
+			const p = Math.min(1, (now - glide.t0) / glide.ms);
+			const e = quartOut(p);
+			const { z0: a, z1: b, c0, c1 } = glide;
+			z = a + (b - a) * e;
+			cam = [c0[0] + (c1[0] - c0[0]) * e, c0[1] + (c1[1] - c0[1]) * e];
+			if (p === 1) glide = null;
+		}
+		const drifting = !reduce.current;
+		if (drifting) dist += (z - z0) * DIVE + dt * DRIFT * look(z).pace;
+		clouds?.paint(z, dist, cam);
+		if (glide || drifting) wake();
+		else last = null;
+	};
+
+	/** Ask for a frame, unless one is already coming. */
+	const wake = () => {
+		if (!raf && clouds) raf = requestAnimationFrame(frame);
+	};
+
+	/**
+	 * The canvas, attached: the scene starts with it and ends with it.
+	 * @param {HTMLCanvasElement} canvas
+	 */
+	const sky = (canvas) => {
+		clouds = untrack(() =>
+			createClouds(canvas, asset('images/skywalk/clouds.png'), onerror, { invalidate: wake })
+		);
+		wake();
 		return () => {
 			cancelAnimationFrame(raf);
-			clouds.destroy();
+			raf = 0;
+			clouds?.destroy();
+			clouds = null;
 		};
+	};
+
+	// A new depth: glide there, starting on the next frame, as the pages' animations do.
+	$effect(() => {
+		const to = depth;
+		untrack(() => {
+			if ((glide?.z1 ?? z) === to) return;
+			glide = {
+				t0: null,
+				ms: duration ?? (reduce.current ? 250 : 500),
+				z0: z,
+				z1: to,
+				c0: cam,
+				c1: view.cam.slice()
+			};
+			wake();
+		});
+	});
+
+	// Motion allowed again: the drift resumes.
+	$effect(() => {
+		if (!reduce.current) untrack(wake);
 	});
 </script>
 
 <canvas
 	class="scene"
-	bind:this={canvas}
+	{@attach sky}
 	aria-label="Clouds. Scroll, drag up or down, or use the arrow keys to change depth."
 	{...rest}
 ></canvas>

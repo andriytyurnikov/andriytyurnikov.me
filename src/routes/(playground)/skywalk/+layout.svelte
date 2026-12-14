@@ -13,26 +13,23 @@
 	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { MediaQuery } from 'svelte/reactivity';
+	import { dragSteps, wheelSteps } from '#lib/steps/steps.js';
+	import { ZoomNavigation } from '#lib/zoom/navigation.svelte.js';
+	import { zoomIn, zoomOut } from '#lib/zoom/zoom.js';
 
 	import { findGenus, slugOf } from './atlas.js';
 	import { LEVELS } from './clouds.js';
 	import { setSkywalk } from './context.js';
-	import { zoomIn, zoomOut } from './zoom.js';
 	import CloudSky from './CloudSky.svelte';
 	import LogDialog from './LogDialog.svelte';
 
 	let { children } = $props();
 
-	// A zoom takes 500 ms, however many levels it crosses. The tour dives to the field note and back
-	// up, holding each level for 2.6 s.
-	const TW_MS = 500;
+	// The tour dives to the field note and back up, holding each level for 2.6 s.
 	const TOUR = [1, 2, 3, 2, 1, 0];
 	const TOUR_HOLD = 2600;
 	// How far the camera turns toward the picked spot, in world units per screen width.
 	const CAM_STEER = 120;
-
-	/** @typedef {{ x: number, y: number }} Point */
 
 	// ---------- where we are ----------
 	/** @type {Record<string, number>} */
@@ -42,9 +39,8 @@
 		'/(playground)/skywalk/[genus]/[species]': 2,
 		'/(playground)/skywalk/[genus]/[species]/note': 3
 	};
-	/** @param {string | null | undefined} id */
+	/** @param {string | null} id */
 	const depthOf = (id) => DEPTHS[id ?? ''] ?? -1;
-	const depth = $derived(Math.max(0, depthOf(page.route.id)));
 
 	// The trail the rails, keys and wheel dive along: the current genus and species, or the last
 	// ones visited (first genus, first species to begin with).
@@ -66,94 +62,46 @@
 		][Math.max(0, Math.min(3, i))];
 
 	// ---------- the zoom ----------
-	const reduce = new MediaQuery('prefers-reduced-motion: reduce');
-	/** @type {HTMLElement} */
-	let stage;
-	/** The camera's steer, read by the sky every frame. */
+	/** Where the camera steers at the depth the sky is heading for: toward where each level was picked. */
 	const view = { cam: [0, 0] };
-	/** @type {(Point | null)[]} where each level was picked, to zoom back out toward it */
-	const origins = [null, null, null, null];
 	const camOff = [
 		[0, 0],
 		[0, 0],
 		[0, 0],
 		[0, 0]
 	];
-	/** @type {Point | null} the centre of the link that started the navigation */
-	let picked = null;
-	/** @type {import('./zoom.js').Move | null} */
-	let move = $state.raw(null);
-	let moving = false;
+	const zoom = new ZoomNavigation({
+		levelOf: depthOf,
+		// The camera turns toward the picked spot; the sky eases it there with the depth.
+		onmove: (move) => {
+			if (move.dir > 0) {
+				const W = innerWidth || 1;
+				const H = innerHeight || 1;
+				const dx = ((move.origin.x - move.centre.x) / W) * CAM_STEER;
+				const dy = ((move.origin.y - move.centre.y) / H) * CAM_STEER * 0.4;
+				for (let k = move.from + 1; k <= move.to; k++) {
+					const first = k === move.from + 1;
+					camOff[k] = [camOff[k - 1][0] + (first ? dx : 0), camOff[k - 1][1] - (first ? dy : 0)];
+				}
+			}
+			view.cam = camOff[move.to].slice();
+		},
+		// Landed: go on touring, or bring focus to the level's title.
+		onland: (level) => {
+			if (tour) scheduleTour();
+			else document.getElementById(`sw-title-${level}`)?.focus({ preventScroll: true });
+		}
+	});
+	const depth = $derived(zoom.level);
 
-	/**
-	 * @param {Element} el
-	 * @returns {Point}
-	 */
-	const centreOf = (el) => {
-		const r = el.getBoundingClientRect();
-		return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-	};
-
-	/** @param {MouseEvent} e */
-	const pick = (e) => {
-		const link = /** @type {Element} */ (e.target).closest('a[href]');
-		if (link) picked = centreOf(link);
-	};
-
-	onNavigate((nav) => {
-		const from = depthOf(nav.from?.route.id);
-		const to = depthOf(nav.to?.route.id);
-		const O = picked;
-		picked = null;
+	onNavigate(() => {
 		if (!tourDriven && tour) setTour(false);
 		tourDriven = false;
-		if (from < 0 || to < 0 || from === to) {
-			move = null;
-			return;
-		}
-		const C = centreOf(stage);
-		const W = innerWidth || 1;
-		const H = innerHeight || 1;
-		if (to > from) {
-			const o = O || C;
-			for (let k = from + 1; k <= to; k++) {
-				const first = k === from + 1;
-				origins[k] = first ? o : C;
-				camOff[k] = [
-					camOff[k - 1][0] + (first ? ((o.x - C.x) / W) * CAM_STEER : 0),
-					camOff[k - 1][1] - (first ? ((o.y - C.y) / H) * CAM_STEER * 0.4 : 0)
-				];
-			}
-		}
-		const cam0 = view.cam.slice();
-		const cam1 = camOff[to].slice();
-		moving = true;
-		move = {
-			dir: to > from ? 1 : -1,
-			steps: Math.abs(to - from),
-			O: to > from ? O || C : origins[to + 1] || C,
-			C,
-			duration: TW_MS * (reduce.current ? 0.5 : 1),
-			reduce: reduce.current,
-			// The camera follows the incoming panel's eased progress.
-			onProgress: (e) => {
-				view.cam = [cam0[0] + (cam1[0] - cam0[0]) * e, cam0[1] + (cam1[1] - cam0[1]) * e];
-			}
-		};
 	});
 
 	afterNavigate(() => {
 		last = { genus: trailGenus, species: trailSpecies };
-		if (!move) landed();
 	});
-
-	/** The incoming panel is in place: settle the camera, then focus the title or go on touring. */
-	const landed = () => {
-		moving = false;
-		view.cam = camOff[depth].slice();
-		if (tour) scheduleTour();
-		else stage?.querySelector('h1')?.focus({ preventScroll: true });
-	};
 
 	/** @param {number} d levels, +1 deeper or -1 up */
 	const step = (d) => {
@@ -192,38 +140,9 @@
 
 	// ---------- input ----------
 	let logOpen = $state(false);
-	// Scroll and drag move one level per gesture step; a short hold stops trackpad momentum from
-	// skipping levels.
-	let wheelAcc = 0;
-	let wheelHold = 0;
-	/** @param {WheelEvent} e */
-	const onWheel = (e) => {
-		if (e.ctrlKey || logOpen) return;
-		const sc = /** @type {Element | null} */ (e.target)?.closest?.('.panel');
-		if (sc && sc.scrollHeight > sc.clientHeight + 1) {
-			const atTop = sc.scrollTop <= 0;
-			const atEnd = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
-			if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atEnd)) return;
-		}
-		e.preventDefault();
-		const t = performance.now();
-		if (moving || t < wheelHold) {
-			wheelAcc = 0;
-			return;
-		}
-		wheelAcc += e.deltaY;
-		if (Math.abs(wheelAcc) > 60) {
-			const d = Math.sign(wheelAcc);
-			wheelAcc = 0;
-			wheelHold = t + 650;
-			step(d);
-		}
-	};
-	// Svelte's onwheel would be passive at window level, and this one has to cancel scrolling.
-	$effect(() => {
-		addEventListener('wheel', onWheel, { passive: false });
-		return () => removeEventListener('wheel', onWheel);
-	});
+	// Scrolling and dragging go a level per gesture step, once the zoom under way has landed.
+	const wheel = wheelSteps({ onstep: step, off: () => logOpen, busy: () => zoom.moving });
+	const drag = dragSteps({ onstep: step, busy: () => zoom.moving });
 	/** @param {KeyboardEvent} e */
 	const onKey = (e) => {
 		if (e.altKey || e.ctrlKey || e.metaKey || logOpen) return;
@@ -235,27 +154,6 @@
 			step(-1);
 		} else if (e.key >= '1' && e.key <= '4') goto(hrefAt(Number(e.key) - 1));
 	};
-	/** @type {number | null} */
-	let dragY = null;
-	/** @param {PointerEvent & { currentTarget: HTMLElement }} e */
-	const dragStart = (e) => {
-		if (!e.isPrimary) return;
-		dragY = e.clientY;
-		e.currentTarget.setPointerCapture(e.pointerId);
-	};
-	/** @param {PointerEvent} e */
-	const dragMove = (e) => {
-		if (dragY === null || !e.isPrimary || moving) return;
-		const d = dragY - e.clientY;
-		if (Math.abs(d) > 60) {
-			dragY = e.clientY;
-			step(Math.sign(d));
-		}
-	};
-	const dragEnd = () => {
-		dragY = null;
-	};
-
 	// ---------- sightings (kept for this visit only) ----------
 	/** @type {{ genus: string, species: string, where: string, when: string, notes: string }[]} */
 	const sightings = $state([]);
@@ -298,27 +196,25 @@
 
 <!-- Every level's code is tiny, so it loads as soon as a link to it shows: a zoom by tap, key or
      tour then starts as promptly as one by a hovered click. -->
-<div class="skywalk" data-sveltekit-preload-code="eager">
+<div class="skywalk" data-sveltekit-preload-code="eager" {@attach wheel}>
 	<CloudSky
 		{depth}
+		duration={zoom.move?.duration}
 		{view}
 		onerror={(m) => (error = m)}
-		onpointerdown={dragStart}
-		onpointermove={dragMove}
-		onpointerup={dragEnd}
-		onpointercancel={dragEnd}
+		{@attach drag}
 	/>
 
-	<main class="stage" bind:this={stage} onclickcapture={pick}>
+	<main class="stage" {@attach zoom.stage}>
 		{#key page.url.pathname}
 			<section
-				class="panel frost"
+				class="panel frost ui-squircle"
 				class:narrow={depth === 2}
 				class:read={depth === 3}
 				aria-labelledby="sw-title-{depth}"
-				in:zoomIn={move}
-				out:zoomOut={move}
-				onintroend={landed}
+				in:zoomIn={zoom.move}
+				out:zoomOut={zoom.move}
+				onintroend={zoom.landed}
 			>
 				{@render children()}
 			</section>
@@ -326,16 +222,16 @@
 	</main>
 
 	<div class="rails">
-		<nav class="rail frost" aria-label="Depth">
+		<nav class="rail frost ui-squircle" aria-label="Depth">
 			{#each LEVELS as name, i (name)}
-				<a class="lv" href={hrefAt(i)} aria-current={depth === i ? 'page' : undefined}>
+				<a class="lv ui-squircle" href={hrefAt(i)} aria-current={depth === i ? 'page' : undefined}>
 					<span>{name}</span>
 				</a>
 			{/each}
 			<span class="sep" aria-hidden="true"></span>
 			<button
 				type="button"
-				class="tour"
+				class="tour ui-squircle"
 				aria-pressed={tour}
 				aria-label={tour ? 'Pause tour' : 'Play tour'}
 				title={tour ? 'Pause tour' : 'Play tour'}
@@ -369,10 +265,15 @@
 	/>
 
 	<!-- Lab-only switch for comparing cancel animations. -->
-	<div class="lab-switch frost" role="group" aria-label="Cancel animation">
+	<div class="lab-switch frost ui-squircle" role="group" aria-label="Cancel animation">
 		<span class="lab-label">Cancel</span>
 		{#each [['back', 'Back to opener'], ['cancel', 'Into Cancel']] as [key, label] (key)}
-			<button type="button" aria-pressed={cancelStyle === key} onclick={() => (cancelStyle = key)}>
+			<button
+				type="button"
+				class="ui-squircle"
+				aria-pressed={cancelStyle === key}
+				onclick={() => (cancelStyle = key)}
+			>
 				{label}
 			</button>
 		{/each}
@@ -466,7 +367,8 @@
 		overflow: auto;
 		box-sizing: border-box;
 		padding: 28px 32px 30px;
-		border-radius: 24px;
+		--round: 24px;
+		--squircle: 48px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -511,14 +413,16 @@
 		display: flex;
 		gap: 4px;
 		padding: 4px;
-		border-radius: 14px;
+		--round: 14px;
+		--squircle: 26px;
 		box-shadow: 0 12px 32px -16px var(--shadow);
 	}
 	.rail a,
 	.rail button {
 		height: 44px;
 		border: 0;
-		border-radius: 10px;
+		--round: 10px;
+		--squircle: 22px;
 		background: transparent;
 		color: var(--ink);
 		font: 400 13px/1 var(--font-ui);
@@ -572,7 +476,8 @@
 		align-items: center;
 		gap: 2px;
 		padding: 4px;
-		border-radius: 14px;
+		--round: 14px;
+		--squircle: 22px;
 	}
 	.lab-label {
 		padding: 0 8px;
@@ -585,7 +490,8 @@
 		height: 36px;
 		padding: 0 10px;
 		border: 0;
-		border-radius: 10px;
+		--round: 10px;
+		--squircle: 16px;
 		background: transparent;
 		color: var(--ink);
 		font: 400 12px/1 var(--font-ui);
@@ -630,30 +536,6 @@
 			min-width: 0;
 			padding: 0 8px;
 			font-size: 13px;
-		}
-	}
-	/* Squircle corners where the browser supports corner-shape; a squircle needs a larger radius to read the same size. */
-	@supports (corner-shape: squircle) {
-		.panel {
-			border-radius: 48px;
-			corner-shape: squircle;
-		}
-		.lab-switch {
-			border-radius: 22px;
-			corner-shape: squircle;
-		}
-		.lab-switch button {
-			border-radius: 16px;
-			corner-shape: squircle;
-		}
-		.rail {
-			border-radius: 26px;
-			corner-shape: squircle;
-		}
-		.rail a,
-		.rail button {
-			border-radius: 22px;
-			corner-shape: squircle;
 		}
 	}
 </style>

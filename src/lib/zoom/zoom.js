@@ -1,0 +1,176 @@
+/*
+ * ZOOM
+ * ====
+ *
+ * Zoom-like navigation between levels. Going deeper, the page left behind grows past the camera
+ * around the spot that was picked while the next one emerges from that spot; going up runs the same
+ * motion backwards, toward the spot the level was picked from.
+ *
+ * These are the transitions, for Svelte's in: and out: directives on a {#key} of the page;
+ * navigation.svelte.js turns route changes into moves for them. One ease-out quart, however many
+ * levels a move crosses, and Svelte plays the keyframes on the browser's animation engine, so
+ * transform, opacity and blur stay on the compositor.
+ */
+import { quartOut } from 'svelte/easing';
+
+/**
+ * @typedef {{ x: number, y: number }} Point
+ * @typedef {object} Move
+ * @property {1 | -1} dir 1 zooms in, -1 zooms out
+ * @property {number} from the level left
+ * @property {number} to the level arrived at
+ * @property {number} steps levels crossed
+ * @property {Point} origin the picked spot (in), or the spot the level was picked from (out), in px
+ * @property {Point} centre the stage's centre, in px
+ * @property {number} duration ms
+ * @property {boolean} reduce prefers-reduced-motion: a plain cross-fade, no growth, no blur
+ * @property {number} [grow] how much the page left behind grows, per level crossed (2.6)
+ * @property {number} [seed] the size the next page emerges at, per level crossed (0.38)
+ * @property {number} [blur] px of blur on a page at the far end of a move (10)
+ */
+
+/**
+ * @param {number} tx
+ * @param {number} ty
+ * @param {number} s
+ * @param {number} op
+ * @param {number} blur
+ */
+const style = (tx, ty, s, op, blur) => ({
+	transform:
+		'translate(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')',
+	opacity: op,
+	filter: 'blur(' + blur.toFixed(2) + 'px)'
+});
+
+/**
+ * A move at eased progress e, as [outgoing, incoming] styles. Every value is linear in e.
+ * @param {Pick<Move, 'dir' | 'steps' | 'origin' | 'centre' | 'reduce' | 'grow' | 'seed' | 'blur'>} move
+ * @param {number} e eased progress, 0-1
+ */
+export function zoomFrames(move, e) {
+	const { reduce } = move;
+	const grow = reduce ? 1 : Math.pow(move.grow ?? 2.6, move.steps);
+	const seed = reduce ? 1 : Math.pow(move.seed ?? 0.38, move.steps);
+	const blur = reduce ? 0 : (move.blur ?? 10);
+	const dx = move.origin.x - move.centre.x;
+	const dy = move.origin.y - move.centre.y;
+	if (move.dir > 0) {
+		const so = 1 + (grow - 1) * e;
+		const si = seed + (1 - seed) * e;
+		return [
+			style(dx * (1 - so), dy * (1 - so), so, 1 - e, blur * e),
+			style(dx * (1 - e), dy * (1 - e), si, e, blur * 0.8 * (1 - e))
+		];
+	}
+	const so = 1 + (seed - 1) * e;
+	const si = grow + (1 - grow) * e;
+	return [
+		style(dx * e, dy * e, so, 1 - e, blur * 0.8 * e),
+		style(dx * (1 - si), dy * (1 - si), si, e, blur * (1 - e))
+	];
+}
+
+/**
+ * Where a move between levels zooms around. Deeper, the picked spot (the centre without one), and
+ * each level it opens remembers where: the first at that spot, any it passes through at the centre.
+ * Up, the spot the level above the destination was opened at.
+ *
+ * @param {number} from
+ * @param {number} to
+ * @param {Point | null} picked
+ * @param {Point} centre
+ * @param {(Point | null | undefined)[]} opened where each level was opened, updated going deeper
+ * @returns {Point}
+ */
+export function originOf(from, to, picked, centre, opened) {
+	if (to > from) {
+		const spot = picked ?? centre;
+		for (let level = from + 1; level <= to; level++) {
+			opened[level] = level === from + 1 ? spot : centre;
+		}
+		return spot;
+	}
+	return opened[to + 1] ?? centre;
+}
+
+/** @param {{ transform: string, opacity: number, filter: string }} s */
+const AT_REST = 'translate(0.00px, 0.00px) scale(1.0000)';
+
+const css = (s) => `transform: ${s.transform}; opacity: ${s.opacity}; filter: ${s.filter};`;
+
+/**
+ * Chrome draws a layer afresh at each new scale as it grows or shrinks. Told its transform will
+ * change, it keeps the drawing it starts with instead, so a hinted page must start at rest: drawn
+ * once at the size it is sharp at, then only scaled. The page that grows past the camera (zooming
+ * in) is at rest when it starts. The page that comes in from past it (zooming out) would start many
+ * times its size (2.6 to the power of the levels crossed), and a drawing that large stalled three
+ * levels up for a third of a second on an M2; so it spends its first frame at rest, where it is
+ * invisible anyway (see zoomIn), and is drawn at the size it lands at. Either way the large page is
+ * also blurred and faint, so its scaled-up drawing passes for sharp. The page that emerges small is
+ * left alone, or it would land blurred.
+ * @param {Element} node
+ * @param {Move} move
+ * @param {1 | -1} dir the direction in which this page is the one to hint
+ */
+const hint = (node, move, dir) => {
+	if (move.reduce || move.dir !== dir) return false;
+	/** @type {HTMLElement} */ (node).style.willChange = 'transform';
+	return true;
+};
+
+/**
+ * The deeper page stands above the other, whichever way the move goes: it lives inside a link of the
+ * shallower one, grows out of it on the way in and shrinks back into it on the way out. (Stacking by
+ * arrival would put a page coming back up over the page shrinking into it.) Pages that share a place
+ * on the stage stack by z-index; each needs a position, or to be a grid or flex item.
+ * @param {Element} node
+ * @param {boolean} deeper
+ */
+const stack = (node, deeper) => {
+	/** @type {HTMLElement} */ (node).style.zIndex = deeper ? '1' : '0';
+};
+
+/**
+ * The incoming page. Without a move (a first render, or a page outside the zoom) it just appears.
+ * @param {Element} node
+ * @param {Move | null} move
+ */
+export function zoomIn(node, move) {
+	if (!move) return { duration: 0 };
+	stack(node, move.dir > 0);
+	const hinted = hint(node, move, -1);
+	if (hinted) {
+		// Landed: drawn afresh at rest, sharp.
+		const el = /** @type {HTMLElement} */ (node);
+		el.addEventListener('introend', () => (el.style.willChange = ''), { once: true });
+	}
+	// CSS only, no tick: the animation runs off the main thread, and a scene that moves with it
+	// can follow on the same clock, the frame's timestamp, from its own frame loop.
+	return {
+		duration: move.duration,
+		easing: quartOut,
+		// Svelte hands an intro t = eased progress. A hinted page's first frame is at rest, unseen.
+		css: (/** @type {number} */ t) => {
+			const frame = zoomFrames(move, t)[1];
+			return css(hinted && t === 0 ? { ...frame, transform: AT_REST } : frame);
+		}
+	};
+}
+
+/**
+ * The outgoing page.
+ * @param {Element} node
+ * @param {Move | null} move
+ */
+export function zoomOut(node, move) {
+	if (!move) return { duration: 0 };
+	stack(node, move.dir < 0);
+	hint(node, move, 1);
+	return {
+		duration: move.duration,
+		easing: quartOut,
+		// Svelte runs an outro from t = 1 to 0, so u = 1 - t is the eased progress.
+		css: (/** @type {number} */ t, /** @type {number} */ u) => css(zoomFrames(move, u)[0])
+	};
+}
