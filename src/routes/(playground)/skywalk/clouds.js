@@ -1,5 +1,12 @@
 // The scene: mrdoob's WebGL clouds (https://mrdoob.com/lab/javascript/webgl/clouds/), flown at four
-// depths. Plain WebGL, no three.js: one sky triangle, then 16 000 camera-facing sprites in two strips.
+// depths. Plain WebGL 2, no three.js: one sky triangle, then 16 000 camera-facing sprites in two
+// strips, drawn far to near.
+//
+// It draws what mrdoob's drew, to within rounding (one level of 255, on a pixel or two in a
+// thousand), for a fraction of the work. Each frame draws only the sprites that can show
+// (spriteDepths), each sprite only where its puff can show (the trimmed outline in VS), and
+// mrdoob's fog and fade, which read gl_FragCoord.z, once per sprite instead of once per pixel:
+// every sprite faces the camera, so its depth is the same all over.
 
 export const LEVELS = ['Cloud', 'Mist', 'Haze', 'Fog'];
 
@@ -13,13 +20,16 @@ const KEYS = [
 ];
 
 const LOOP = 8000;
-const FAR = 4000;
 const CAP = -8;
 const CELL = 1500;
 const NEAR_FAR = [600, 2000];
 const SWELL = 3;
 const DIP = 300;
 const COUNT = 8000;
+// Perspective: fov 30°, clipped at NEAR and FAR.
+const FOCAL = 1 / Math.tan((15 * Math.PI) / 180);
+const NEAR = 1;
+const FAR = 4000;
 
 /**
  * The scene at a fractional depth: heights and colours blend linearly between keys,
@@ -46,96 +56,208 @@ export const look = (zv) => {
 	};
 };
 
-const VS_SKY = 'attribute vec2 aPos;\nvoid main() { gl_Position = vec4(aPos, 0.0, 1.0); }\n';
-const FS_SKY = `precision mediump float;
+/**
+ * The depths at which a sprite can change a pixel, for a fog distance. mrdoob's shader reads the
+ * window depth zw of a sprite d ahead, zw = FAR (1 - NEAR / d) / (FAR - NEAR), twice:
+ * - Fog: it blends to the sky's colour by smoothstep(-100, far, zw d). At 1 the sprite is the colour
+ *   of the sky behind it, over sky or over sprites as fogged as it, and changes nothing.
+ * - Fade: alpha is multiplied by zw^20. Below 1/510 no colour moves by half a level of 255.
+ * @param {number} far fog distance
+ */
+export const spriteDepths = (far) => ({
+	near: NEAR / (1 - (Math.pow(510, -1 / 20) * (FAR - NEAR)) / FAR) - 0.25,
+	far: Math.min(FAR, (far * (FAR - NEAR)) / FAR + NEAR) + 1
+});
+
+/**
+ * The first index whose value is at least v, in an ascending array.
+ * @param {ArrayLike<number>} sorted
+ * @param {number} v
+ */
+export const lowerBound = (sorted, v) => {
+	let lo = 0;
+	let hi = sorted.length;
+	while (lo < hi) {
+		const mid = (lo + hi) >>> 1;
+		if (sorted[mid] < v) lo = mid + 1;
+		else hi = mid;
+	}
+	return lo;
+};
+
+/**
+ * How far from its cell's centre a puff of a 2x2 atlas reaches, as a share of the cell's
+ * half-width: beyond it, every texel is clear.
+ * @param {ArrayLike<number>} rgba
+ * @param {number} width
+ * @param {number} height
+ */
+export const reachOf = (rgba, width, height) => {
+	const cw = width / 2;
+	const ch = height / 2;
+	let r2 = 0;
+	for (let y = 0; y < height; y++) {
+		for (let x = 0; x < width; x++) {
+			if (!rgba[(y * width + x) * 4 + 3]) continue;
+			// The texel's corner farthest from the centre.
+			const dx = Math.max(
+				Math.abs((x % cw) / (cw / 2) - 1),
+				Math.abs(((x % cw) + 1) / (cw / 2) - 1)
+			);
+			const dy = Math.max(
+				Math.abs((y % ch) / (ch / 2) - 1),
+				Math.abs(((y % ch) + 1) / (ch / 2) - 1)
+			);
+			r2 = Math.max(r2, dx * dx + dy * dy);
+		}
+	}
+	return Math.sqrt(r2);
+};
+
+const VS_SKY = `#version 300 es
+const vec2 SCREEN[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+void main() {
+  gl_Position = vec4(SCREEN[gl_VertexID], 0.0, 1.0);
+}`;
+const FS_SKY = `#version 300 es
+precision mediump float;
 uniform vec2 uRes;
 uniform vec3 uTop;
 uniform vec3 uHor;
+out vec4 color;
 void main() {
   float v = gl_FragCoord.y / uRes.y;
-  gl_FragColor = vec4(mix(uHor, uTop, clamp((v - 0.5) * 2.0, 0.0, 1.0)), 1.0);
+  color = vec4(mix(uHor, uTop, clamp((v - 0.5) * 2.0, 0.0, 1.0)), 1.0);
 }`;
-// Near the camera this is mrdoob's layout; far away, puffs on high ground grow
-// and those in low ground sink. Every top stays below uMacro.z.
-const VS = `attribute vec3 aCenter;
-attribute vec4 aCorner;
-attribute vec2 aInfo;
+// Near the camera this is mrdoob's layout; far away, puffs on high ground grow and those in low
+// ground sink. Every top stays below uMacro.z.
+//
+// The outline: mrdoob drew each sprite as a square, but its puff fills a circle of radius uCell.x
+// (in half-widths), and the rest of the square blends nothing. So the square is cut to the octagon
+// around that circle, widened by how far sampling blurs alpha outward: bilinear at mip level L reads
+// texels up to 1.5 * 2^L away on each axis, 2.12 * 2^L across, and the widening is 3 * 2^L. L is the
+// level the GPU samples at most: its estimate (up to half a level high), rounded up, plus one for
+// trilinear. Big sprites lose almost half their square, small ones, sampled from blurrier levels,
+// keep it whole. Texture coordinates are mrdoob's, so every pixel inside comes out the same.
+const VS = `#version 300 es
+in vec4 aSprite;
+in vec3 aLook;
 uniform mat4 uProj;
 uniform vec3 uCam;
 uniform float uOffset;
 uniform vec2 uFar;
 uniform vec3 uMacro;
-varying vec2 vUv;
+uniform vec2 uRes;
+uniform vec2 uCell;
+uniform float uFogNear;
+uniform float uFogFar;
+out vec2 vUv;
+flat out float vFade;
+flat out float vFog;
+// The octagon's points (±a, ±b) and (±b, ±a) as a * xy + b * zw, in triangle-strip order
+// zigzagging across. a = b = 1 is the square.
+const vec4 OUTLINE[8] = vec4[8](vec4(1, 0, 0, -1), vec4(1, 0, 0, 1), vec4(0, -1, 1, 0),
+  vec4(0, 1, 1, 0), vec4(0, -1, -1, 0), vec4(0, 1, -1, 0), vec4(-1, 0, 0, -1), vec4(-1, 0, 0, 1));
 void main() {
-  vec3 c = aCenter + vec3(0.0, 0.0, uOffset);
+  vec3 c = aSprite.xyz + vec3(0.0, 0.0, uOffset);
   float w = smoothstep(uFar.x, uFar.y, uCam.z - c.z);
-  float m = aInfo.y;
-  float s0 = aCorner.w;
+  float m = aLook.z;
+  float s0 = aLook.x;
   float s = s0 * (1.0 + m * uMacro.x * w);
   float top = min(c.y + 30.0 * s0, uMacro.z);
   c.y = mix(top - 30.0 * s0, top - 30.0 * s - (1.0 - m) * uMacro.y, w);
-  float cr = cos(aCorner.z), sr = sin(aCorner.z);
-  vec2 off = vec2(cr * aCorner.x - sr * aCorner.y, sr * aCorner.x + cr * aCorner.y) * 32.0 * s;
-  vUv = (aCorner.xy * 0.5 + 0.5 + vec2(mod(aInfo.x, 2.0), floor(aInfo.x / 2.0))) * 0.5;
+
+  float cellPx = 32.0 * s * uProj[1][1] * uRes.y / (uCam.z - c.z);
+  float level = max(0.0, ceil(log2(2.0 * uCell.y / cellPx)) + 1.0);
+  float r = uCell.x + 3.0 * exp2(level) / uCell.y;
+  // The square cut by the circle's tangents: |x|, |y| <= min(r, 1) and |x| + |y| <= r * sqrt(2).
+  float a = min(r, 1.0);
+  float b = min(r * 1.4142136 - a, 1.0);
+  vec4 o = OUTLINE[gl_VertexID];
+  vec2 corner = o.xy * a + o.zw * b;
+
+  float cr = cos(aSprite.w), sr = sin(aSprite.w);
+  vec2 off = vec2(cr * corner.x - sr * corner.y, sr * corner.x + cr * corner.y) * 32.0 * s;
+  vUv = (corner * 0.5 + 0.5 + vec2(mod(aLook.y, 2.0), floor(aLook.y / 2.0))) * 0.5;
   gl_Position = uProj * vec4(c + vec3(off, 0.0) - uCam, 1.0);
+
+  // mrdoob's fog and near fade, from what gl_FragCoord.z and .w will be all over this sprite.
+  float zw = gl_Position.z / gl_Position.w * 0.5 + 0.5;
+  vFog = smoothstep(uFogNear, uFogFar, zw * gl_Position.w);
+  vFade = pow(zw, 20.0);
 }`;
 // mrdoob's fragment shader; the fog colour is the sky colour in that direction.
-const FS = `precision highp float;
+const FS = `#version 300 es
+precision highp float;
 uniform sampler2D uMap;
 uniform vec2 uRes;
 uniform vec3 uTop;
 uniform vec3 uHor;
-uniform float uFogNear;
-uniform float uFogFar;
-varying vec2 vUv;
+in vec2 vUv;
+flat in float vFade;
+flat in float vFog;
+out vec4 color;
 void main() {
-  float depth = gl_FragCoord.z / gl_FragCoord.w;
-  float fogFactor = smoothstep(uFogNear, uFogFar, depth);
   vec3 fogColor = mix(uHor, uTop, clamp((gl_FragCoord.y / uRes.y - 0.5) * 2.0, 0.0, 1.0));
-  gl_FragColor = texture2D(uMap, vUv);
-  gl_FragColor.w *= pow(gl_FragCoord.z, 20.0);
-  gl_FragColor = mix(gl_FragColor, vec4(fogColor, gl_FragColor.w), fogFactor);
+  color = texture(uMap, vUv);
+  color.w *= vFade;
+  color = mix(color, vec4(fogColor, color.w), vFog);
 }`;
+
+/**
+ * A lattice point's hash, 0-1.
+ * @param {number} i
+ * @param {number} j
+ */
+const hash = (i, j) => {
+	const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
+	return v - Math.floor(v);
+};
+
+/**
+ * Value noise on a lattice that repeats every p cells along z.
+ * @param {number} px
+ * @param {number} pz
+ * @param {number} p
+ */
+const noise = (px, pz, p) => {
+	const xi = Math.floor(px);
+	const zi = Math.floor(pz);
+	const fx = px - xi;
+	const fz = pz - zi;
+	const sx = fx * fx * (3 - 2 * fx);
+	const sz = fz * fz * (3 - 2 * fz);
+	const z0 = ((zi % p) + p) % p;
+	const z1 = (((zi + 1) % p) + p) % p;
+	const a = hash(xi, z0);
+	const b = hash(xi + 1, z0);
+	const c = hash(xi, z1);
+	const d = hash(xi + 1, z1);
+	return a + (b - a) * sx + (c - a) * sz + (a - b - c + d) * sx * sz;
+};
+
+const PERIOD = Math.round(LOOP / CELL);
 
 /**
  * Large-scale value noise, periodic along z so the loop stays seamless.
  * @param {number} x
- * @param {number} zz
+ * @param {number} z
  */
-const field = (x, zz) => {
-	const per = Math.round(LOOP / CELL);
-	/** @param {number} i @param {number} j */
-	const h = (i, j) => {
-		const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
-		return v - Math.floor(v);
-	};
-	/** @param {number} px @param {number} pz @param {number} p */
-	const vn = (px, pz, p) => {
-		const xi = Math.floor(px);
-		const zi = Math.floor(pz);
-		const fx = px - xi;
-		const fz = pz - zi;
-		const sx = fx * fx * (3 - 2 * fx);
-		const sz = fz * fz * (3 - 2 * fz);
-		/** @param {number} j */
-		const wz = (j) => ((j % p) + p) % p;
-		const a = h(xi, wz(zi));
-		const b = h(xi + 1, wz(zi));
-		const c = h(xi, wz(zi + 1));
-		const d = h(xi + 1, wz(zi + 1));
-		return a + (b - a) * sx + (c - a) * sz + (a - b - c + d) * sx * sz;
-	};
+const field = (x, z) => {
 	const v =
-		0.65 * vn(x / CELL, zz / CELL, per) +
-		0.35 * vn((x / CELL) * 2 + 17.3, (zz / CELL) * 2, per * 2);
+		0.65 * noise(x / CELL, z / CELL, PERIOD) +
+		0.35 * noise((x / CELL) * 2 + 17.3, (z / CELL) * 2, PERIOD * 2);
 	const t = Math.min(1, Math.max(0, (v - 0.4) / 0.2));
 	return t * t * (3 - 2 * t);
 };
 
+// Seven floats per sprite: centre x, y, z and roll (aSprite), scale, atlas cell, macro field (aLook).
+const STRIDE = 7 * 4;
+
 /**
  * mrdoob's layout: x in ±500, y = -rand*rand*200 - 15, one plane per z step, random roll,
  * scale rand*rand*1.5 + 0.5 on a 64-unit plane. A wider band (±1500) is only seen far away.
- * Nine floats per vertex: centre (3), corner x, y, roll, scale (4), atlas cell, macro field (2).
+ * Sorted far to near, with each sprite's z alongside, to find the ones in range.
  */
 function layout() {
 	let seed = 12345;
@@ -167,38 +289,28 @@ function layout() {
 		]);
 	}
 	P.sort((a, b) => a[2] - b[2]);
-	const cs = [
-		[-1, -1],
-		[1, -1],
-		[1, 1],
-		[-1, -1],
-		[1, 1],
-		[-1, 1]
-	];
-	const data = new Float32Array(P.length * 6 * 9);
-	for (let i = 0; i < P.length; i++) {
-		const p = P[i];
-		const m = field(p[0], p[2]);
-		for (let k = 0; k < 6; k++) {
-			data.set([p[0], p[1], p[2], cs[k][0], cs[k][1], p[3], p[4], p[5], m], (i * 6 + k) * 9);
-		}
-	}
-	return { data, planes: P.length };
+	const data = new Float32Array(P.length * 7);
+	const zs = new Float32Array(P.length);
+	P.forEach(([x, y, z, roll, scale, cell], i) => {
+		data.set([x, y, z, roll, scale, cell, field(x, z)], i * 7);
+		zs[i] = z;
+	});
+	return { data, zs };
 }
 
 /**
- * Starts the scene on a canvas. Returns null, after calling fail, when WebGL is off or the
- * shaders do not build.
+ * Starts the scene on a canvas, sized to its CSS pixels. Returns null, after calling fail, when
+ * WebGL 2 is off or the shaders do not build.
  *
  * @param {HTMLCanvasElement} canvas
- * @param {string} spriteUrl 2x2 atlas of four soft puffs, 256 px each
+ * @param {string} spriteUrl 2x2 atlas of four soft puffs
  * @param {(message: string) => void} fail
  */
 export function createClouds(canvas, spriteUrl, fail) {
-	/** @type {WebGLRenderingContext | null} */
+	/** @type {WebGL2RenderingContext | null} */
 	let gl;
 	try {
-		gl = canvas.getContext('webgl', {
+		gl = canvas.getContext('webgl2', {
 			alpha: true,
 			premultipliedAlpha: true,
 			antialias: false,
@@ -245,8 +357,8 @@ export function createClouds(canvas, spriteUrl, fail) {
 	/** @type {WebGLProgram} */
 	let sprPr;
 	try {
-		skyPr = program(VS_SKY, FS_SKY, ['aPos']);
-		sprPr = program(VS, FS, ['aCenter', 'aCorner', 'aInfo']);
+		skyPr = program(VS_SKY, FS_SKY, []);
+		sprPr = program(VS, FS, ['aSprite', 'aLook']);
 	} catch (e) {
 		fail('The cloud shaders failed on this device: ' + /** @type {Error} */ (e).message);
 		return null;
@@ -261,27 +373,53 @@ export function createClouds(canvas, spriteUrl, fail) {
 		'uOffset',
 		'uFar',
 		'uMacro',
-		'uMap',
 		'uRes',
+		'uCell',
+		'uMap',
 		'uTop',
 		'uHor',
 		'uFogNear',
 		'uFogFar'
 	]);
 
-	const skyBuf = g.createBuffer();
-	g.bindBuffer(g.ARRAY_BUFFER, skyBuf);
-	g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
-
-	const sprBuf = g.createBuffer();
-	const { data, planes } = layout();
-	g.bindBuffer(g.ARRAY_BUFFER, sprBuf);
+	// The sprites: one instance each, eight outline points from gl_VertexID.
+	const { data, zs } = layout();
+	const sprites = g.createVertexArray();
+	const spriteBuf = g.createBuffer();
+	g.bindVertexArray(sprites);
+	g.bindBuffer(g.ARRAY_BUFFER, spriteBuf);
 	g.bufferData(g.ARRAY_BUFFER, data, g.STATIC_DRAW);
+	g.enableVertexAttribArray(0);
+	g.vertexAttribDivisor(0, 1);
+	g.enableVertexAttribArray(1);
+	g.vertexAttribDivisor(1, 1);
+	g.bindVertexArray(null);
+
+	// The projection and the constants of mrdoob's look.
+	g.useProgram(sprPr);
+	g.uniform1i(u.uMap, 0);
+	g.uniform1f(u.uFogNear, -100);
+	g.uniform2f(u.uFar, NEAR_FAR[0], NEAR_FAR[1]);
+	g.uniform3f(u.uMacro, SWELL, DIP, CAP);
+	g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA);
 
 	/** @type {WebGLTexture | null} */
 	let tex = null;
 	const img = new Image();
 	img.onload = () => {
+		const scan = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+		if (!scan) return fail('The cloud texture could not be read. Reload the page to try again.');
+		scan.canvas.width = img.naturalWidth;
+		scan.canvas.height = img.naturalHeight;
+		scan.drawImage(img, 0, 0);
+		const pixels = scan.getImageData(0, 0, img.naturalWidth, img.naturalHeight).data;
+		g.useProgram(sprPr);
+		g.uniform2f(
+			u.uCell,
+			reachOf(pixels, img.naturalWidth, img.naturalHeight),
+			img.naturalWidth / 4
+		);
+
 		tex = g.createTexture();
 		g.activeTexture(g.TEXTURE0);
 		g.bindTexture(g.TEXTURE_2D, tex);
@@ -296,6 +434,18 @@ export function createClouds(canvas, spriteUrl, fail) {
 	img.onerror = () => fail('The cloud texture failed to load. Reload the page to try again.');
 	img.src = spriteUrl;
 
+	// The canvas follows its CSS size, reported when it changes rather than read every frame, which
+	// could force a layout. Nothing is drawn before the first report.
+	let width = 0;
+	let height = 0;
+	const resize = new ResizeObserver(([entry]) => {
+		width = Math.max(2, Math.round(entry.contentRect.width));
+		height = Math.max(2, Math.round(entry.contentRect.height));
+	});
+	resize.observe(canvas);
+
+	// What the last frame drew, so a still scene is not drawn again.
+	const last = new Float64Array(7).fill(NaN);
 	let aspect = 0;
 
 	/**
@@ -305,8 +455,13 @@ export function createClouds(canvas, spriteUrl, fail) {
 	 * @param {number[]} cam camera offset [x, y], steered toward the picked spot
 	 */
 	const paint = (z, dist, cam) => {
-		const w = Math.max(2, Math.round(canvas.clientWidth));
-		const h = Math.max(2, Math.round(canvas.clientHeight));
+		const w = width;
+		const h = height;
+		if (!w) return;
+		const now = [w, h, z, dist, cam[0], cam[1], tex ? 1 : 0];
+		if (now.every((v, i) => v === last[i])) return;
+		last.set(now);
+
 		if (canvas.width !== w || canvas.height !== h) {
 			canvas.width = w;
 			canvas.height = h;
@@ -318,11 +473,6 @@ export function createClouds(canvas, spriteUrl, fail) {
 		// Sky: the horizon colour is always the fog colour, as in the original.
 		g.disable(g.BLEND);
 		g.useProgram(skyPr);
-		g.bindBuffer(g.ARRAY_BUFFER, skyBuf);
-		g.enableVertexAttribArray(0);
-		g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
-		g.disableVertexAttribArray(1);
-		g.disableVertexAttribArray(2);
 		g.uniform2f(us.uRes, w, h);
 		g.uniform3f(us.uTop, lk.top[0], lk.top[1], lk.top[2]);
 		g.uniform3f(us.uHor, lk.fog[0], lk.fog[1], lk.fog[2]);
@@ -330,64 +480,43 @@ export function createClouds(canvas, spriteUrl, fail) {
 		if (!tex) return;
 
 		g.enable(g.BLEND);
-		g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA);
 		g.useProgram(sprPr);
-		g.bindBuffer(g.ARRAY_BUFFER, sprBuf);
-		g.enableVertexAttribArray(0);
-		g.vertexAttribPointer(0, 3, g.FLOAT, false, 36, 0);
-		g.enableVertexAttribArray(1);
-		g.vertexAttribPointer(1, 4, g.FLOAT, false, 36, 12);
-		g.enableVertexAttribArray(2);
-		g.vertexAttribPointer(2, 2, g.FLOAT, false, 36, 28);
-		g.activeTexture(g.TEXTURE0);
-		g.bindTexture(g.TEXTURE_2D, tex);
-		g.uniform1i(u.uMap, 0);
+		g.bindVertexArray(sprites);
+		g.bindBuffer(g.ARRAY_BUFFER, spriteBuf);
 		if (aspect !== w / h) {
 			aspect = w / h;
-			// Perspective: fov 30, near 1, far 4000.
-			const f = 1 / Math.tan((15 * Math.PI) / 180);
-			const nr = 1;
-			const fr = FAR;
-			g.uniformMatrix4fv(
-				u.uProj,
-				false,
-				new Float32Array([
-					f / aspect,
-					0,
-					0,
-					0,
-					0,
-					f,
-					0,
-					0,
-					0,
-					0,
-					(fr + nr) / (nr - fr),
-					-1,
-					0,
-					0,
-					(2 * fr * nr) / (nr - fr),
-					0
-				])
-			);
+			// prettier-ignore
+			g.uniformMatrix4fv(u.uProj, false, [
+				FOCAL / aspect, 0, 0, 0,
+				0, FOCAL, 0, 0,
+				0, 0, (FAR + NEAR) / (NEAR - FAR), -1,
+				0, 0, (2 * FAR * NEAR) / (NEAR - FAR), 0
+			]);
 		}
 		g.uniform2f(u.uRes, w, h);
 		g.uniform3f(u.uTop, lk.top[0], lk.top[1], lk.top[2]);
 		g.uniform3f(u.uHor, lk.fog[0], lk.fog[1], lk.fog[2]);
-		g.uniform1f(u.uFogNear, -100);
 		g.uniform1f(u.uFogFar, lk.far);
-		g.uniform2f(u.uFar, NEAR_FAR[0], NEAR_FAR[1]);
-		g.uniform3f(u.uMacro, SWELL, DIP, CAP);
 		g.uniform3f(u.uCam, cam[0], lk.y + cam[1], cz);
-		// Second strip sits one loop behind; draw it first so order stays far to near.
-		g.uniform1f(u.uOffset, -LOOP);
-		g.drawArrays(g.TRIANGLES, 0, planes * 6);
-		g.uniform1f(u.uOffset, 0);
-		g.drawArrays(g.TRIANGLES, 0, planes * 6);
+
+		// The second strip sits one loop behind, so it goes first, keeping the order far to near.
+		// Of each, only the run of sprites at depths that can show (sorted by z, so one range).
+		const depths = spriteDepths(lk.far);
+		for (const offset of [-LOOP, 0]) {
+			const from = lowerBound(zs, cz - offset - depths.far);
+			const to = lowerBound(zs, cz - offset - depths.near);
+			if (to <= from) continue;
+			g.uniform1f(u.uOffset, offset);
+			g.vertexAttribPointer(0, 4, g.FLOAT, false, STRIDE, from * STRIDE);
+			g.vertexAttribPointer(1, 3, g.FLOAT, false, STRIDE, from * STRIDE + 16);
+			g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 8, to - from);
+		}
+		g.bindVertexArray(null);
 	};
 
 	// Leaving the page: stop the texture load and hand the GPU memory back now, not at GC.
 	const destroy = () => {
+		resize.disconnect();
 		img.onload = null;
 		img.onerror = null;
 		g.getExtension('WEBGL_lose_context')?.loseContext();
