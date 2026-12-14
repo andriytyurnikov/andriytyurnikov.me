@@ -25,31 +25,35 @@
 	import { zoomIn, zoomOut } from '#lib/zoom/zoom.js';
 
 	import { findGenus, generaOf, pathOf, slugOf } from './atlas.js';
-	import { LEVELS } from './clouds.js';
+	import { FOV, LEVELS } from './clouds.js';
 	import { setSkywalk } from './context.js';
 	import CloudSky from './CloudSky.svelte';
 	import LogDialog from './LogDialog.svelte';
 
 	let { children } = $props();
 
-	// The tour dives to the field note and back up, holding each level for 2.6 s.
-	const TOUR = [1, 2, 3, 4, 3, 2, 1, 0];
-	const DEEPEST = LEVELS.length - 1;
+	// The tour crosses to the atlas, dives to the field note and comes back, holding each stop 2.6 s.
+	const TOUR = [1, 2, 3, 4, 5, 4, 3, 2, 1, 0];
 	const TOUR_HOLD = 2600;
 	// How far the camera turns toward the picked spot, in world units per screen width.
 	const CAM_STEER = 120;
 
 	// ---------- where we are ----------
-	/** @type {Record<string, number>} */
-	const DEPTHS = {
-		'/(playground)/skywalk': 0,
-		'/(playground)/skywalk/[etage]': 1,
-		'/(playground)/skywalk/[etage]/[genus]': 2,
-		'/(playground)/skywalk/[etage]/[genus]/[species]': 3,
-		'/(playground)/skywalk/[etage]/[genus]/[species]/note': 4
-	};
+	// The stops on the way down, in order. The front page and the atlas share the top depth, side
+	// by side: between them the camera turns; everywhere else it zooms.
+	const STOPS = [
+		{ id: '/(playground)/skywalk', depth: 0, label: 'Skywalk' },
+		{ id: '/(playground)/skywalk/atlas', depth: 0, label: 'Atlas' },
+		{ id: '/(playground)/skywalk/[etage]', depth: 1 },
+		{ id: '/(playground)/skywalk/[etage]/[genus]', depth: 2 },
+		{ id: '/(playground)/skywalk/[etage]/[genus]/[species]', depth: 3 },
+		{ id: '/(playground)/skywalk/[etage]/[genus]/[species]/note', depth: 4 }
+	];
+	const LAST = STOPS.length - 1;
 	/** @param {string | null} id */
-	const depthOf = (id) => DEPTHS[id ?? ''] ?? -1;
+	const stopOf = (id) => STOPS.findIndex((s) => s.id === id);
+	/** @param {string | null} id */
+	const depthOf = (id) => STOPS[stopOf(id)]?.depth ?? -1;
 
 	// The trail the rails, keys and wheel dive along: the current étage, genus and species, or the
 	// last ones visited (low clouds, cumulus, humilis to begin with); a genus outside the étage in
@@ -68,17 +72,17 @@
 				? last.species
 				: (findGenus(trailGenus)?.species[0].name ?? last.species))
 	);
-	/** @param {number} i depth */
+	/** @param {number} i stop */
 	const hrefAt = (i) => {
+		const at = Math.max(0, Math.min(LAST, i));
 		const genus = findGenus(trailGenus);
-		if (!genus) return resolve('skywalk');
+		if (!genus || at < 2) return at ? resolve('skywalk/atlas') : resolve('skywalk');
 		return [
-			resolve('skywalk'),
 			resolve(`skywalk/${genus.etage}`),
 			resolve(pathOf(genus)),
 			resolve(pathOf(genus, trailSpecies)),
 			resolve(pathOf(genus, trailSpecies, true))
-		][Math.max(0, Math.min(DEEPEST, i))];
+		][at - 2];
 	};
 
 	// ---------- the zoom ----------
@@ -87,6 +91,8 @@
 	const camOff = LEVELS.map(() => [0, 0]);
 	const zoom = new ZoomNavigation({
 		levelOf: depthOf,
+		fov: FOV,
+		sideOf: stopOf,
 		// The camera turns toward the picked spot; the sky eases it there with the depth.
 		onmove: (move) => {
 			if (move.dir > 0) {
@@ -108,6 +114,7 @@
 		}
 	});
 	const depth = $derived(zoom.level);
+	const stop = $derived(Math.max(0, zoom.side));
 
 	onNavigate(() => {
 		if (!tourDriven && tour) setTour(false);
@@ -122,25 +129,27 @@
 		};
 	});
 
-	/** @param {number} d levels, +1 deeper or -1 up */
+	/** @param {number} d stops, +1 on (across to the atlas, then deeper) or -1 back */
 	const step = (d) => {
-		const target = Math.max(0, Math.min(DEEPEST, depth + d));
-		if (target !== depth) goto(hrefAt(target));
+		const target = Math.max(0, Math.min(LAST, stop + d));
+		if (target !== stop) goto(hrefAt(target));
 	};
 
 	/**
-	 * The zoom's whoosh: rising deeper, falling back up, stronger for a jump of levels, softer when
-	 * the tour moves. Anything that is not a zoom keeps cuelume's own cue.
+	 * The zoom's whoosh: rising on (deeper, or across to the atlas), falling back, stronger for a
+	 * jump of levels, softer when the tour moves. Anything that is not a zoom or a pan keeps
+	 * cuelume's own cue.
 	 * @param {import('@sveltejs/kit').BeforeNavigate} nav
 	 * @returns {import('cuelume').PlayOptions | null}
 	 */
 	const zoomCue = (nav) => {
 		const cue = navigationCue(nav);
 		if (!cue) return null;
-		const from = depthOf(nav.from?.route.id ?? null);
-		const to = depthOf(nav.to?.route.id ?? null);
+		const from = stopOf(nav.from?.route.id ?? null);
+		const to = stopOf(nav.to?.route.id ?? null);
 		if (from < 0 || to < 0 || from === to) return cue;
-		const emphasis = tourDriven ? 'subtle' : Math.abs(to - from) > 1 ? 'strong' : 'normal';
+		const levels = Math.abs(STOPS[to].depth - STOPS[from].depth);
+		const emphasis = tourDriven ? 'subtle' : levels > 1 ? 'strong' : 'normal';
 		return { direction: to > from ? 'forward' : 'back', emphasis };
 	};
 
@@ -153,9 +162,9 @@
 	const scheduleTour = () => {
 		clearTimeout(tourTimer);
 		tourTimer = setTimeout(() => {
-			// A step to the level already in view is skipped, as before.
+			// A step to the stop already in view is skipped, as before.
 			let target = TOUR[tourStep % TOUR.length];
-			for (let i = 0; target === depth && i < TOUR.length; i++) {
+			for (let i = 0; target === stop && i < TOUR.length; i++) {
 				tourStep += 1;
 				target = TOUR[tourStep % TOUR.length];
 			}
@@ -187,7 +196,7 @@
 		} else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Escape') {
 			e.preventDefault();
 			step(-1);
-		} else if (e.key >= '1' && e.key <= String(LEVELS.length)) goto(hrefAt(Number(e.key) - 1));
+		} else if (e.key >= '1' && e.key <= String(STOPS.length)) goto(hrefAt(Number(e.key) - 1));
 	};
 	// ---------- sightings (kept for this visit only) ----------
 	/** @type {{ genus: string, species: string, where: string, when: string, notes: string }[]} */
@@ -234,7 +243,8 @@
 <div class="skywalk" data-sveltekit-preload-code="eager" {@attach wheel}>
 	<CloudSky
 		{depth}
-		duration={zoom.move?.duration}
+		side={stop}
+		move={zoom.move}
 		{view}
 		onerror={(m) => (error = m)}
 		{@attach drag}
@@ -258,9 +268,9 @@
 
 	<div class="rails">
 		<nav class="rail frost ui-squircle" aria-label="Depth">
-			{#each LEVELS as name, i (name)}
-				<a class="lv ui-squircle" href={hrefAt(i)} aria-current={depth === i ? 'page' : undefined}>
-					<span>{name}</span>
+			{#each STOPS as s, i (s.id)}
+				<a class="lv ui-squircle" href={hrefAt(i)} aria-current={stop === i ? 'page' : undefined}>
+					<span>{LEVELS[s.depth]}</span>{#if s.label}<span class="sr-only">: {s.label}</span>{/if}
 				</a>
 			{/each}
 			<span class="sep" aria-hidden="true"></span>

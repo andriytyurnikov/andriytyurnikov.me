@@ -7,7 +7,7 @@
 	let { items, two = false } = $props();
 </script>
 
-<div class="tiles" class:two>
+<div class="tiles" class:two class:one={items.length === 1}>
 	{#each items as item (item.href)}
 		<a class="tile ui-nest ui-squircle" href={item.href}>
 			<span class="ui-nest-body"><b>{item.title}</b><span class="sub">{item.sub}</span></span>
@@ -25,6 +25,11 @@
 	}
 	.tiles.two {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	/* A lone tile keeps a tile's width, centred. */
+	.tiles.one {
+		grid-template-columns: minmax(0, 260px);
+		justify-content: center;
 	}
 	.tile {
 		--round: 16px;

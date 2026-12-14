@@ -1,23 +1,20 @@
-<!-- The first depth: the atlas, by étage. -->
+<!-- The front page: what Skywalk is, and the way across to the atlas, at the same depth. -->
 <script>
 	import { resolve } from '$app/paths';
 
-	import { ETAGES, generaOf } from './atlas.js';
+	import { ATLAS, ETAGES } from './atlas.js';
 	import { getSkywalk } from './context.js';
 	import PanelHead from './PanelHead.svelte';
 	import Tiles from './Tiles.svelte';
 
 	const sky = getSkywalk();
-	const tiles = ETAGES.map((e) => ({
-		href: resolve(`skywalk/${e.slug}`),
-		title: e.name,
-		sub:
-			e.range +
-			' · ' +
-			generaOf(e.slug)
-				.map((g) => g.abbr)
-				.join(', ')
-	}));
+	const tiles = [
+		{
+			href: resolve('skywalk/atlas'),
+			title: 'The atlas',
+			sub: `${ATLAS.length} genera at ${ETAGES.length} heights`
+		}
+	];
 </script>
 
 <PanelHead depth={0} eyebrow="Working copy" title="Skywalk" />
@@ -29,7 +26,7 @@
 		rel="noopener"
 	>
 		WebGL clouds
-	</a>. Pick a height.
+	</a>.
 </p>
 <Tiles items={tiles} />
 <p class="error" role="alert" hidden={!sky.error()}>{sky.error()}</p>

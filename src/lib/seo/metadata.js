@@ -129,6 +129,11 @@ export const METADATA = {
 			'A zoom-like UI flown through clouds: each level of a cloud atlas is a step down from cloud to fog, and a HUD-style dialog grows out of the button that opens it.'
 	},
 	// An error page keeps its route id but has none of the route's data: no entry, the defaults.
+	'/(playground)/skywalk/atlas': {
+		title: 'Atlas — Skywalk',
+		description:
+			'The cloud atlas by height: high, middle and low clouds, the WMO’s three étages, and the ten genera in them.'
+	},
 	'/(playground)/skywalk/[etage]': ({ etage }) =>
 		etage && {
 			title: `${etage.name} — Skywalk`,

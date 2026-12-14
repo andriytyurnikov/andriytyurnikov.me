@@ -12,26 +12,33 @@
 	import { quartOut } from 'svelte/easing';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { asset } from '$app/paths';
+	import { panEase, passCamera } from '#lib/zoom/zoom.js';
 
 	import { createClouds, look } from './clouds.js';
 
 	// Travel: drift per second (times the level's pace), and distance flown per level of depth.
 	const DRIFT = 2;
 	const DIVE = 160;
+	// How far ahead a page stands in the sky, in world units: the scale of a pass's swerve in it.
+	const PAGE = 200;
 
 	/**
 	 * @type {{
 	 *   depth: number,
-	 *   duration?: number,
+	 *   side?: number,
+	 *   move?: import('#lib/zoom/zoom.js').Move | null,
 	 *   view: { cam: number[] },
 	 *   onerror: (message: string) => void,
 	 *   [attribute: string]: unknown
 	 * }}
 	 * view.cam is where the camera steers at the depth it is heading for; the sky turns to it over the
-	 * move. A plain object, read when the depth changes. duration is the pages' move, in ms, so sky
-	 * and pages take the same time; without one, a change of depth takes 600 (300 with reduced motion).
+	 * move. A plain object, read when the depth or the side changes. side is where the page sits along
+	 * its depth: between two pages at one depth the camera swerves across to the page beside, as the
+	 * pages' camera does (see passCamera). move is the pages' move, read as a glide
+	 * starts, so sky and pages take the same time; without one, a glide takes 600 ms (300 with
+	 * reduced motion).
 	 */
-	let { depth, duration, view, onerror, ...rest } = $props();
+	let { depth, side = 0, move = null, view, onerror, ...rest } = $props();
 
 	const reduce = new MediaQuery('prefers-reduced-motion: reduce');
 
@@ -45,7 +52,14 @@
 	/** @type {number | null} */
 	let last = null;
 	let raf = 0;
-	/** @type {{ t0: number | null, ms: number, z0: number, z1: number, c0: number[], c1: number[] } | null} */
+	/** The camera's turn, [yaw, roll]: level but for a pass. */
+	let turn = [0, 0];
+	/**
+	 * pan: the pages' pass, when the glide is one, with k, world units per px of it; flown: how far
+	 * forward it has flown so far, in world units.
+	 * @type {{ t0: number | null, ms: number, z0: number, z1: number, c0: number[], c1: number[],
+	 *   pan: import('#lib/zoom/zoom.js').Move | null, k: number, flown: number } | null}
+	 */
 	let glide = null;
 
 	/** @param {number} now */
@@ -57,15 +71,27 @@
 		if (glide) {
 			glide.t0 ??= now;
 			const p = Math.min(1, (now - glide.t0) / glide.ms);
-			const e = quartOut(p);
+			// The pages' own curve: a zoom eases out; a pass shapes its own swerve.
+			const e = glide.pan ? panEase(p) : quartOut(p);
 			const { z0: a, z1: b, c0, c1 } = glide;
 			z = a + (b - a) * e;
 			cam = [c0[0] + (c1[0] - c0[0]) * e, c0[1] + (c1[1] - c0[1]) * e];
-			if (p === 1) glide = null;
+			if (glide.pan) {
+				// The pages' camera, in the sky's units: it swerves across, heading and banking.
+				const pose = passCamera(glide.pan, e);
+				dist += pose.z * glide.k - glide.flown;
+				glide.flown = pose.z * glide.k;
+				cam = [c0[0] + pose.x * glide.k, c0[1]];
+				turn = [pose.yaw, pose.roll];
+			}
+			if (p === 1) {
+				glide = null;
+				turn = [0, 0];
+			}
 		}
 		const drifting = !reduce.current;
 		if (drifting) dist += (z - z0) * DIVE + dt * DRIFT * look(z).pace;
-		clouds?.paint(z, dist, cam);
+		clouds?.paint(z, dist, cam, turn);
 		if (glide || drifting) wake();
 		else last = null;
 	};
@@ -92,19 +118,30 @@
 		};
 	};
 
-	// A new depth: glide there, starting on the next frame, as the pages' animations do.
+	// Where the sky was last sent: a new depth or side glides there, starting on the next frame, as
+	// the pages' animations do.
+	let aim = untrack(() => [depth, side]);
 	$effect(() => {
 		const to = depth;
+		const at = side;
 		untrack(() => {
-			if ((glide?.z1 ?? z) === to) return;
+			if (aim[0] === to && aim[1] === at) return;
+			aim = [to, at];
+			const pan = move && !move.dir && !move.reduce && move.focal ? move : null;
+			const k = pan ? PAGE / (pan.focal ?? 1) : 0;
 			glide = {
 				t0: null,
-				ms: duration ?? (reduce.current ? 300 : 600),
+				ms: move?.duration ?? (reduce.current ? 300 : 600),
 				z0: z,
 				z1: to,
 				c0: cam,
-				c1: view.cam.slice()
+				// A pass ends where its swerve does; anything else steers where the page says.
+				c1: pan ? [cam[0] + passCamera(pan, 1).x * k, cam[1]] : view.cam.slice(),
+				pan,
+				k,
+				flown: 0
 			};
+			turn = [0, 0];
 			wake();
 		});
 	});

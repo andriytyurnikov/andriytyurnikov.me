@@ -17,7 +17,7 @@
 
 <PanelHead
 	depth={1}
-	back={{ href: resolve('skywalk'), label: 'Atlas' }}
+	back={{ href: resolve('skywalk/atlas'), label: 'Atlas' }}
 	eyebrow="Étage · {etage.range}"
 	title={etage.name}
 />

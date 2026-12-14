@@ -22,14 +22,18 @@ const KEYS = [
 ];
 
 const LOOP = 8000;
+// A camera neither turned nor banked.
+const LEVEL = [0, 0];
 const CAP = -8;
 const CELL = 1500;
 const NEAR_FAR = [600, 2000];
 const SWELL = 3;
 const DIP = 300;
 const COUNT = 8000;
-// Perspective: fov 30°, clipped at NEAR and FAR.
-const FOCAL = 1 / Math.tan((15 * Math.PI) / 180);
+/** Degrees the camera sees from the top of the canvas to the bottom. */
+export const FOV = 30;
+// Perspective: FOV, clipped at NEAR and FAR.
+const FOCAL = 1 / Math.tan((FOV * Math.PI) / 360);
 const NEAR = 1;
 const FAR = 4000;
 
@@ -126,9 +130,12 @@ precision mediump float;
 uniform vec2 uRes;
 uniform vec3 uTop;
 uniform vec3 uHor;
+uniform float uRoll;
 out vec4 color;
 void main() {
-  float v = gl_FragCoord.y / uRes.y;
+  // Height above the middle, square to the horizon as the camera banks.
+  vec2 p = gl_FragCoord.xy - 0.5 * uRes;
+  float v = (cos(uRoll) * p.y - sin(uRoll) * p.x) / uRes.y + 0.5;
   color = vec4(mix(uHor, uTop, clamp((v - 0.5) * 2.0, 0.0, 1.0)), 1.0);
 }`;
 // Near the camera this is mrdoob's layout; far away, puffs on high ground grow and those in low
@@ -146,6 +153,7 @@ in vec4 aSprite;
 in vec3 aLook;
 uniform mat4 uProj;
 uniform vec3 uCam;
+uniform vec2 uTurn;
 uniform float uOffset;
 uniform vec2 uFar;
 uniform vec3 uMacro;
@@ -181,7 +189,13 @@ void main() {
   float cr = cos(aSprite.w), sr = sin(aSprite.w);
   vec2 off = vec2(cr * corner.x - sr * corner.y, sr * corner.x + cr * corner.y) * 32.0 * s;
   vUv = (corner * 0.5 + 0.5 + vec2(mod(aLook.y, 2.0), floor(aLook.y / 2.0))) * 0.5;
-  gl_Position = uProj * vec4(c + vec3(off, 0.0) - uCam, 1.0);
+  // The sprite's centre as the camera sees it, turned (yaw, toward +x) and banked (roll); the puff
+  // itself stays square to the view.
+  vec3 v = c - uCam;
+  float cy = cos(uTurn.x), sy = sin(uTurn.x), cb = cos(uTurn.y), sb = sin(uTurn.y);
+  v = vec3(cy * v.x + sy * v.z, v.y, cy * v.z - sy * v.x);
+  v.xy = vec2(cb * v.x - sb * v.y, sb * v.x + cb * v.y);
+  gl_Position = uProj * vec4(v + vec3(off, 0.0), 1.0);
 
   // mrdoob's fog and near fade, from what gl_FragCoord.z and .w will be all over this sprite.
   float zw = gl_Position.z / gl_Position.w * 0.5 + 0.5;
@@ -195,12 +209,15 @@ uniform sampler2D uMap;
 uniform vec2 uRes;
 uniform vec3 uTop;
 uniform vec3 uHor;
+uniform float uRoll;
 in vec2 vUv;
 flat in float vFade;
 flat in float vFog;
 out vec4 color;
 void main() {
-  vec3 fogColor = mix(uHor, uTop, clamp((gl_FragCoord.y / uRes.y - 0.5) * 2.0, 0.0, 1.0));
+  vec2 p = gl_FragCoord.xy - 0.5 * uRes;
+  float v = (cos(uRoll) * p.y - sin(uRoll) * p.x) / uRes.y + 0.5;
+  vec3 fogColor = mix(uHor, uTop, clamp((v - 0.5) * 2.0, 0.0, 1.0));
   color = texture(uMap, vUv);
   color.w *= vFade;
   color = mix(color, vec4(fogColor, color.w), vFog);
@@ -397,10 +414,12 @@ export function createClouds(canvas, spriteUrl, fail, { invalidate, maxPixels = 
 	/** @param {WebGLProgram} pr @param {string[]} names */
 	const uniforms = (pr, names) =>
 		Object.fromEntries(names.map((n) => [n, g.getUniformLocation(pr, n)]));
-	const us = uniforms(skyPr, ['uRes', 'uTop', 'uHor']);
+	const us = uniforms(skyPr, ['uRes', 'uTop', 'uHor', 'uRoll']);
 	const u = uniforms(sprPr, [
 		'uProj',
 		'uCam',
+		'uTurn',
+		'uRoll',
 		'uOffset',
 		'uFar',
 		'uMacro',
@@ -487,20 +506,21 @@ export function createClouds(canvas, spriteUrl, fail, { invalidate, maxPixels = 
 	}
 
 	// What the last frame drew, so a still scene is not drawn again.
-	const last = new Float64Array(7).fill(NaN);
+	const last = new Float64Array(9).fill(NaN);
 	let aspect = 0;
 
 	/**
 	 * Draws one frame.
-	 * @param {number} z depth, 0-3
+	 * @param {number} z depth, 0-4
 	 * @param {number} dist distance flown
 	 * @param {number[]} cam camera offset [x, y], steered toward the picked spot
+	 * @param {number[]} [turn] [yaw, roll] in radians: turned toward +x, banked the same way
 	 */
-	const paint = (z, dist, cam) => {
+	const paint = (z, dist, cam, turn = LEVEL) => {
 		const w = width;
 		const h = height;
 		if (!w) return;
-		const now = [w, h, z, dist, cam[0], cam[1], tex ? 1 : 0];
+		const now = [w, h, z, dist, cam[0], cam[1], turn[0], turn[1], tex ? 1 : 0];
 		if (now.every((v, i) => v === last[i])) return;
 		last.set(now);
 
@@ -518,6 +538,7 @@ export function createClouds(canvas, spriteUrl, fail, { invalidate, maxPixels = 
 		g.uniform2f(us.uRes, w, h);
 		g.uniform3f(us.uTop, lk.top[0], lk.top[1], lk.top[2]);
 		g.uniform3f(us.uHor, lk.fog[0], lk.fog[1], lk.fog[2]);
+		g.uniform1f(us.uRoll, turn[1]);
 		g.drawArrays(g.TRIANGLES, 0, 3);
 		if (!tex) return;
 
@@ -540,6 +561,8 @@ export function createClouds(canvas, spriteUrl, fail, { invalidate, maxPixels = 
 		g.uniform3f(u.uHor, lk.fog[0], lk.fog[1], lk.fog[2]);
 		g.uniform1f(u.uFogFar, lk.far);
 		g.uniform3f(u.uCam, cam[0], lk.y + cam[1], cz);
+		g.uniform2f(u.uTurn, turn[0], turn[1]);
+		g.uniform1f(u.uRoll, turn[1]);
 
 		// The second strip sits one loop behind, so it goes first, keeping the order far to near.
 		// Of each, only the run of sprites at depths that can show (sorted by z, so one range).

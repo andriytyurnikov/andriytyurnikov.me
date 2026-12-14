@@ -5,9 +5,11 @@
  * Levels as routes. A layout holds the stage, each level is a page under it, and every navigation
  * between levels is a zoom (zoom.js): deeper, into the link that was clicked; up, back toward the
  * spot the level was first opened from, so a round trip retraces itself. Back and forward, deep
- * links and keys are ordinary navigations, and zoom like any other. When the browser has animated a
- * move itself (a swipe back or forward, which slides the pages for you), the page just appears,
- * rather than moving twice.
+ * links and keys are ordinary navigations, and zoom like any other. A level may hold several pages
+ * side by side (sideOf): between them there is no zoom, the camera swerves across from one to the
+ * next (passCamera in zoom.js), at the zoom's pace. When the
+ * browser has animated a move itself (a swipe back or forward, which slides the pages for you), the
+ * page just appears, rather than moving twice.
  *
  *   const zoom = new ZoomNavigation({ levelOf: (routeId) => LEVELS[routeId] ?? -1 });
  *
@@ -48,6 +50,7 @@ export class ZoomNavigation {
 	move = $state.raw(/** @type {Move | null} */ (null));
 
 	#levelOf;
+	#sideOf;
 	#onland;
 	#reduce = new MediaQuery('prefers-reduced-motion: reduce');
 	/** @type {HTMLElement | undefined} */
@@ -63,12 +66,27 @@ export class ZoomNavigation {
 	/**
 	 * @param {object} options
 	 * @param {(routeId: string | null) => number} options.levelOf a route's level, -1 outside the zoom
+	 * @param {(routeId: string | null) => number} [options.sideOf] where a route sits among the
+	 *   pages of its level, left to right (all at 0 without it)
+	 * @param {number} [options.fov] degrees a pass's camera sees from the top of the window to the
+	 *   bottom (30); a scene drawn behind the pages should see as much
 	 * @param {number} [options.duration] ms a move takes (600)
-	 * @param {(move: Move) => void} [options.onmove] a move begins, before the pages swap
+	 * @param {number} [options.passDuration] ms a pass between pages at one level takes (duration)
+	 * @param {(move: Move, nav: import('@sveltejs/kit').OnNavigate) => void} [options.onmove] a move
+	 *   begins, before the pages swap
 	 * @param {(level: number) => void} [options.onland] a page has landed, after its move or at once
 	 */
-	constructor({ levelOf, duration = 600, onmove, onland }) {
+	constructor({
+		levelOf,
+		sideOf = () => 0,
+		fov = 30,
+		duration = 600,
+		passDuration = duration,
+		onmove,
+		onland
+	}) {
 		this.#levelOf = levelOf;
+		this.#sideOf = sideOf;
 		this.#onland = onland;
 
 		// Heard before SvelteKit's own listener, which starts the navigation.
@@ -87,28 +105,48 @@ export class ZoomNavigation {
 		onNavigate((nav) => {
 			const swiped = this.#swiped && nav.type === 'popstate';
 			this.#swiped = false;
-			const from = levelOf(nav.from?.route.id ?? null);
-			const to = levelOf(nav.to?.route.id ?? null);
+			const fromId = nav.from?.route.id ?? null;
+			const toId = nav.to?.route.id ?? null;
+			const from = levelOf(fromId);
+			const to = levelOf(toId);
 			const picked = this.#picked;
 			this.#picked = null;
-			if (swiped || from < 0 || to < 0 || from === to || !this.#stage) {
+			const side = from === to ? Math.sign(sideOf(toId) - sideOf(fromId)) : 0;
+			if (swiped || from < 0 || to < 0 || (from === to && !side) || !this.#stage) {
 				this.move = null;
 				return;
 			}
 			const centre = centreOf(this.#stage);
 			const reduce = this.#reduce.current;
+			const ms = (from === to ? passDuration : duration) / (reduce ? 2 : 1);
 			/** @type {Move} */
-			const move = {
-				dir: to > from ? 1 : -1,
-				from,
-				to,
-				steps: Math.abs(to - from),
-				origin: originOf(from, to, picked, centre, this.#opened),
-				centre,
-				duration: reduce ? duration / 2 : duration,
-				reduce
-			};
-			onmove?.(move);
+			const move =
+				from === to
+					? {
+							dir: 0,
+							side: side > 0 ? 1 : -1,
+							span: innerWidth,
+							width: this.#stage.firstElementChild?.getBoundingClientRect().width || innerWidth,
+							focal: innerHeight / 2 / Math.tan((fov * Math.PI) / 360),
+							from,
+							to,
+							steps: 0,
+							origin: centre,
+							centre,
+							duration: ms,
+							reduce
+						}
+					: {
+							dir: to > from ? 1 : -1,
+							from,
+							to,
+							steps: Math.abs(to - from),
+							origin: originOf(from, to, picked, centre, this.#opened),
+							centre,
+							duration: ms,
+							reduce
+						};
+			onmove?.(move, nav);
 			this.#moving = true;
 			this.move = move;
 		});
@@ -121,6 +159,11 @@ export class ZoomNavigation {
 	/** The level on screen. */
 	get level() {
 		return Math.max(0, this.#levelOf(page.route.id));
+	}
+
+	/** Where the page on screen sits among the pages of its level. */
+	get side() {
+		return this.#sideOf(page.route.id);
 	}
 
 	/** Whether a move is under way, so gestures can wait for it. */

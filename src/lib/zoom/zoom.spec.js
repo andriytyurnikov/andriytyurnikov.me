@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { fadedAt, originOf, zoomFrames, zoomIn, zoomOut } from './zoom.js';
+import {
+	fadedAt,
+	originOf,
+	panEase,
+	panFrames,
+	passCamera,
+	zoomFrames,
+	zoomIn,
+	zoomOut
+} from './zoom.js';
 import { quartOut } from 'svelte/easing';
 
 const centre = { x: 500, y: 400 };
@@ -14,7 +23,7 @@ const fakeNode = () => {
 	/** @type {Record<string, () => void>} */
 	const on = {};
 	const el = {
-		style: { willChange: '', zIndex: '' },
+		style: { willChange: '', zIndex: '', visibility: '' },
 		/** @param {string} type @param {() => void} f */
 		addEventListener: (type, f) => (on[type] = f),
 		/** @param {string} type */
@@ -245,5 +254,161 @@ describe('fade-through', () => {
 		expect(fadedAt({ reduce: false })).toBe(0.35);
 		expect(fadedAt({ reduce: false, handover: 0.5 })).toBe(0.5);
 		expect(fadedAt({ reduce: true })).toBe(1);
+	});
+});
+
+describe('a pass between pages at one level', () => {
+	/** @type {import('./zoom.js').Move} */
+	const right = {
+		dir: 0,
+		side: 1,
+		span: 1500,
+		width: 1000,
+		focal: 2000,
+		from: 0,
+		to: 0,
+		steps: 0,
+		origin: centre,
+		centre,
+		duration: 600,
+		reduce: false
+	};
+	const left = { ...right, side: /** @type {-1} */ (-1) };
+	const as = (/** @type {unknown} */ n) => /** @type {Element} */ (n);
+	const REST =
+		'perspective(2000.00px) rotate(0.00000rad) translate3d(0.00px, 0px, 0.00px) rotateY(0.00000rad)';
+	/** @param {string} transform */
+	const parts = (transform) => {
+		const n = [...transform.matchAll(/-?\d+\.\d+/g)].map((m) => Number(m[0]));
+		return { roll: -n[1], x: n[2], z: n[3], yaw: n[4] };
+	};
+
+	/** Where a page's middle and its edges fall on screen, px from the middle. @param {string} transform */
+	const onScreen = (transform) => {
+		const p = parts(transform);
+		const k = 2000 / (2000 - p.z);
+		return { mid: p.x * k, k };
+	};
+
+	it('the camera starts and ends level and at rest, aside and a little ahead', () => {
+		const start = passCamera(right, 0);
+		expect([start.x, start.z, start.yaw, start.roll]).toEqual([0, 0, 0, 0]);
+		const end = passCamera(right, 1);
+		// Half the view, seen a quarter of a focal farther off, plus half the page and a margin.
+		expect(end.x).toBeCloseTo(750 * 1.25 + 500 + 75);
+		expect(end.z).toBeCloseTo(500);
+		expect(end.yaw).toBeCloseTo(0, 10);
+		expect(end.roll).toBeCloseTo(0, 10);
+	});
+
+	it('heads toward the next page, never past it', () => {
+		const end = passCamera(right, 1);
+		for (let t = 0.05; t < 1; t += 0.05) {
+			const c = passCamera(right, t);
+			const bearing = Math.atan2(end.x - c.x, end.z + 2000 - c.z);
+			expect(c.yaw).toBeGreaterThan(0);
+			expect(c.yaw).toBeLessThan(bearing);
+		}
+	});
+
+	it('banks in a swell: from level, deepest at 35%, level again, never the other way', () => {
+		const DEG = Math.PI / 180;
+		const roll = (/** @type {number} */ t) => passCamera(right, t).roll;
+		expect(roll(0.35)).toBeCloseTo(4.5 * DEG);
+		for (let t = 0.01; t < 1; t += 0.01) {
+			expect(roll(t)).toBeGreaterThan(0);
+			expect(roll(t)).toBeLessThanOrEqual(4.5 * DEG + 1e-12);
+		}
+		// It eases in and out: the first and the last frames barely move.
+		const frame = 1 / 36;
+		expect(roll(frame) - roll(0)).toBeLessThan(0.02 * DEG);
+		expect(roll(1 - frame) - roll(1)).toBeLessThan(0.02 * DEG);
+		// And rounds over the top: a frame either side is all but as deep.
+		expect(roll(0.35) - roll(0.35 + frame)).toBeLessThan(0.01 * DEG);
+	});
+
+	it('brings the next page to the middle from its own side, never slipping across and back', () => {
+		let last = Infinity;
+		for (let t = 0; t <= 1.0001; t += 1 / 36) {
+			const { mid } = onScreen(panFrames(right, t)[1].transform);
+			expect(mid).toBeGreaterThanOrEqual(-0.01);
+			expect(mid).toBeLessThanOrEqual(last + 0.01);
+			last = mid;
+		}
+	});
+
+	it('mirrors going left', () => {
+		for (const t of [0.2, 0.5, 1]) {
+			const [r, l] = [passCamera(right, t), passCamera(left, t)];
+			expect(l.x).toBeCloseTo(-r.x);
+			expect(l.yaw).toBeCloseTo(-r.yaw);
+			expect(l.roll).toBeCloseTo(-r.roll);
+			expect(l.z).toBeCloseTo(r.z);
+		}
+	});
+
+	it('the page left starts at rest, the next page ends at rest', () => {
+		expect(panFrames(right, 0)[0].transform).toBe(REST);
+		expect(panFrames(right, 1)[1].transform).toBe(REST);
+	});
+
+	it('the next page starts wholly off screen beside, the page left ends so', () => {
+		// The view is 1500 wide; the pages 1000.
+		const inn = onScreen(panFrames(right, 0)[1].transform);
+		expect(inn.mid - 500 * inn.k).toBeGreaterThan(750);
+		const out = onScreen(panFrames(right, 1)[0].transform);
+		expect(out.mid + 500 * out.k).toBeLessThan(-750);
+	});
+
+	it('keeps both pages near their size while on screen, whole and sharp, and hands one to the other', () => {
+		let both = false;
+		for (let t = 0; t <= 1.0001; t += 0.05) {
+			const seen = panFrames(right, t).map((f) => {
+				const { mid, k } = onScreen(f.transform);
+				const on = mid + 500 * k > -750 && mid - 500 * k < 750;
+				if (on) {
+					expect(k).toBeGreaterThan(0.7);
+					expect(k).toBeLessThan(1.3);
+				}
+				expect([f.opacity, f.filter]).toEqual([1, 'none']);
+				return on;
+			});
+			both ||= seen[0] && seen[1];
+		}
+		expect(both).toBe(true);
+	});
+
+	it('under reduced motion, cross-fades in place, evenly', () => {
+		const [out, inn] = panFrames({ ...right, reduce: true }, 0.25);
+		expect([out.transform, inn.transform]).toEqual(['none', 'none']);
+		expect([out.opacity, inn.opacity]).toEqual([0.75, 0.25]);
+	});
+
+	it('runs for as long as a zoom, in CSS alone, on plain time: the swerve shapes itself', () => {
+		const t = zoomIn(as(fakeNode()), right);
+		expect(t.duration).toBe(600);
+		expect(t.easing).toBe(panEase);
+		expect(panEase(0.25)).toBe(0.25);
+		expect(zoomOut(as(fakeNode()), right).easing).toBe(panEase);
+		expect(t).not.toHaveProperty('tick');
+	});
+
+	it('keeps the page left above the next page, and hints both', () => {
+		const [leaving, arriving] = [fakeNode(), fakeNode()];
+		zoomOut(as(leaving), right);
+		zoomIn(as(arriving), right);
+		expect([leaving.style.zIndex, arriving.style.zIndex]).toEqual(['1', '0']);
+		expect([leaving.style.willChange, arriving.style.willChange]).toEqual([
+			'transform',
+			'transform'
+		]);
+		arriving.fire('introend');
+		expect(arriving.style.willChange).toBe('');
+	});
+
+	it('hints nothing under reduced motion', () => {
+		const page = fakeNode();
+		zoomIn(as(page), { ...right, reduce: true });
+		expect(page.style.willChange ?? '').toBe('');
 	});
 });
