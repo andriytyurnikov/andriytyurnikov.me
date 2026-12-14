@@ -471,10 +471,11 @@ export function createClouds(canvas, spriteUrl, fail, { invalidate, maxPixels = 
 	let width = 0;
 	let height = 0;
 	const resize = new ResizeObserver(([entry]) => {
+		// The ratio from devicePixelRatio, not the device-pixel box: on a real screen they agree, but
+		// an emulated one (a test browser's 2x) reports the box at CSS size. The box is observed so a
+		// change of ratio alone (a move to another screen, a zoom) still calls this.
 		const { width: w, height: h } = entry.contentRect;
-		const device = entry.devicePixelContentBoxSize?.[0];
-		const dpr = device && w ? device.inlineSize / w : devicePixelRatio;
-		({ width, height } = drawingSize(w, h, dpr, maxPixels));
+		({ width, height } = drawingSize(w, h, devicePixelRatio || 1, maxPixels));
 		invalidate?.();
 	});
 	try {
