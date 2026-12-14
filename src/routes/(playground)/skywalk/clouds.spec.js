@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { look, lowerBound, reachOf, spriteDepths } from './clouds.js';
+import { drawingSize, look, lowerBound, reachOf, spriteDepths } from './clouds.js';
 
 describe('look', () => {
 	it('at a whole depth, is that level’s key', () => {
@@ -102,5 +102,33 @@ describe('reachOf', () => {
 			)
 		).toBeCloseTo(Math.hypot(1, 0.5));
 		expect(reachOf(atlas([[0, 0]]), 8, 8)).toBeCloseTo(Math.SQRT2);
+	});
+});
+
+describe('drawingSize', () => {
+	it('on a 2x screen up to Full HD, draws one pixel per CSS pixel', () => {
+		expect(drawingSize(1512, 982, 2)).toEqual({ width: 1512, height: 982 });
+		expect(drawingSize(1920, 1080, 2)).toEqual({ width: 1920, height: 1080 });
+	});
+
+	it('on a 1x screen, draws a quarter of its pixels, half each way', () => {
+		expect(drawingSize(1280, 720, 1)).toEqual({ width: 640, height: 360 });
+		expect(drawingSize(1280, 720, 1.5)).toEqual({ width: 960, height: 540 });
+	});
+
+	it('on a 3x phone, still one pixel per CSS pixel, no more', () => {
+		expect(drawingSize(390, 844, 3)).toEqual({ width: 390, height: 844 });
+	});
+
+	it('on a larger screen, draws at most Full HD’s pixels, the same shape', () => {
+		const six = drawingSize(3008, 1692, 2);
+		expect(six.width * six.height).toBeLessThanOrEqual(1920 * 1080 + 3008);
+		expect(six.width / six.height).toBeCloseTo(3008 / 1692, 2);
+		expect(six.width).toBe(Math.round(3008 * Math.sqrt((1920 * 1080) / (3008 * 1692))));
+	});
+
+	it('takes another budget, and never goes below 2 × 2', () => {
+		expect(drawingSize(2000, 1000, 2, 500_000)).toEqual({ width: 1000, height: 500 });
+		expect(drawingSize(0, 0)).toEqual({ width: 2, height: 2 });
 	});
 });

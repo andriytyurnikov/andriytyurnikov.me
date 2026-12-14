@@ -299,14 +299,43 @@ function layout() {
 }
 
 /**
- * Starts the scene on a canvas, sized to its CSS pixels. Returns null, after calling fail, when
- * WebGL 2 is off or the shaders do not build.
+ * The most pixels a frame draws, whatever the screen: one Full HD frame. A frame's cost grows with
+ * its pixels (on an M2 at Cloud, about 7 ms at a 14-inch MacBook's 1.5 million CSS pixels, 19 ms at
+ * a 6K display's default 5.1 million, 47 ms at 5120×2880).
+ */
+export const MAX_PIXELS = 1920 * 1080;
+
+/**
+ * The canvas's drawing size: at most one pixel per CSS pixel, at most a quarter of the screen's own
+ * pixels (half its resolution each way, which a 2x screen gets at one per CSS pixel and a 1x screen
+ * at half), and at most maxPixels; the same shape, scaled up by the browser to fill the canvas. Soft
+ * puffs in fog, mostly under frosted glass, keep the upscale out of sight.
+ * @param {number} cssWidth
+ * @param {number} cssHeight
+ * @param {number} [dpr] screen pixels per CSS pixel
+ * @param {number} [maxPixels]
+ */
+export const drawingSize = (cssWidth, cssHeight, dpr = 2, maxPixels = MAX_PIXELS) => {
+	const k = Math.min(1, dpr / 2, Math.sqrt(maxPixels / Math.max(1, cssWidth * cssHeight)));
+	return {
+		width: Math.max(2, Math.round(cssWidth * k)),
+		height: Math.max(2, Math.round(cssHeight * k))
+	};
+};
+
+/**
+ * Starts the scene on a canvas, drawn at the size drawingSize gives it. Returns null, after calling
+ * fail, when WebGL 2 is off or the shaders do not build.
  *
  * @param {HTMLCanvasElement} canvas
  * @param {string} spriteUrl 2x2 atlas of four soft puffs
  * @param {(message: string) => void} fail
+ * @param {object} [options]
+ * @param {() => void} [options.invalidate] the scene needs drawing again: it has a new size, or its
+ *   texture has arrived. For a caller that stops asking for frames while nothing moves.
+ * @param {number} [options.maxPixels] the most pixels a frame draws (MAX_PIXELS)
  */
-export function createClouds(canvas, spriteUrl, fail) {
+export function createClouds(canvas, spriteUrl, fail, { invalidate, maxPixels = MAX_PIXELS } = {}) {
 	/** @type {WebGL2RenderingContext | null} */
 	let gl;
 	try {
@@ -430,19 +459,29 @@ export function createClouds(canvas, spriteUrl, fail) {
 		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
 		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
 		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+		invalidate?.();
 	};
 	img.onerror = () => fail('The cloud texture failed to load. Reload the page to try again.');
 	img.src = spriteUrl;
 
-	// The canvas follows its CSS size, reported when it changes rather than read every frame, which
-	// could force a layout. Nothing is drawn before the first report.
+	// The canvas follows its size, reported when it changes rather than read every frame, which could
+	// force a layout. Nothing is drawn before the first report. The screen's own pixels come from the
+	// device-pixel box, which is also reported when the window moves to another screen; where it is
+	// not (Safari), from devicePixelRatio.
 	let width = 0;
 	let height = 0;
 	const resize = new ResizeObserver(([entry]) => {
-		width = Math.max(2, Math.round(entry.contentRect.width));
-		height = Math.max(2, Math.round(entry.contentRect.height));
+		const { width: w, height: h } = entry.contentRect;
+		const device = entry.devicePixelContentBoxSize?.[0];
+		const dpr = device && w ? device.inlineSize / w : devicePixelRatio;
+		({ width, height } = drawingSize(w, h, dpr, maxPixels));
+		invalidate?.();
 	});
-	resize.observe(canvas);
+	try {
+		resize.observe(canvas, { box: 'device-pixel-content-box' });
+	} catch {
+		resize.observe(canvas);
+	}
 
 	// What the last frame drew, so a still scene is not drawn again.
 	const last = new Float64Array(7).fill(NaN);
