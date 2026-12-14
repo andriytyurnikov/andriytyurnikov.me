@@ -1,17 +1,22 @@
-<!-- Cloud, the first depth: the atlas of genera. -->
+<!-- The first depth: the atlas, by étage. -->
 <script>
 	import { resolve } from '$app/paths';
 
-	import { ATLAS, slugOf } from './atlas.js';
+	import { ETAGES, generaOf } from './atlas.js';
 	import { getSkywalk } from './context.js';
 	import PanelHead from './PanelHead.svelte';
 	import Tiles from './Tiles.svelte';
 
 	const sky = getSkywalk();
-	const tiles = ATLAS.map((g) => ({
-		href: resolve(`skywalk/${slugOf(g)}`),
-		title: g.name,
-		sub: g.abbr + ' · ' + g.band
+	const tiles = ETAGES.map((e) => ({
+		href: resolve(`skywalk/${e.slug}`),
+		title: e.name,
+		sub:
+			e.range +
+			' · ' +
+			generaOf(e.slug)
+				.map((g) => g.abbr)
+				.join(', ')
 	}));
 </script>
 
@@ -24,7 +29,7 @@
 		rel="noopener"
 	>
 		WebGL clouds
-	</a>. Pick a genus.
+	</a>. Pick a height.
 </p>
 <Tiles items={tiles} />
 <p class="error" role="alert" hidden={!sky.error()}>{sky.error()}</p>

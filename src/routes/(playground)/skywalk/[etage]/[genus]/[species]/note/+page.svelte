@@ -2,10 +2,10 @@
 <script>
 	import { resolve } from '$app/paths';
 
-	import { slugOf } from '../../../atlas.js';
-	import { getSkywalk } from '../../../context.js';
-	import Act from '../../../Act.svelte';
-	import PanelHead from '../../../PanelHead.svelte';
+	import { pathOf, slugOf } from '../../../../atlas.js';
+	import { getSkywalk } from '../../../../context.js';
+	import Act from '../../../../Act.svelte';
+	import PanelHead from '../../../../PanelHead.svelte';
 
 	let { data } = $props();
 
@@ -19,8 +19,8 @@
 </script>
 
 <PanelHead
-	depth={3}
-	back={{ href: resolve(`skywalk/${slugOf(genus)}/${species.name}`), label: name }}
+	depth={4}
+	back={{ href: resolve(pathOf(genus, species.name)), label: name }}
 	eyebrow="Field note"
 	title={name}
 />

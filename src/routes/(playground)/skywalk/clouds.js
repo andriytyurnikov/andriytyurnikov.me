@@ -8,12 +8,14 @@
 // mrdoob's fog and fade, which read gl_FragCoord.z, once per sprite instead of once per pixel:
 // every sprite faces the camera, so its depth is the same all over.
 
-export const LEVELS = ['Cloud', 'Mist', 'Haze', 'Fog'];
+export const LEVELS = ['Cloud', 'Veil', 'Mist', 'Haze', 'Fog'];
 
 // One key per level. y: camera height (deck tops near -8, body to -215). far: fog distance.
-// fog: fog and horizon colour. top: sky colour at the top edge. pace: drift multiplier, doubling per level.
+// fog: fog and horizon colour. top: sky colour at the top edge. pace: drift multiplier, doubling per
+// level from Mist on. Veil is the sky halfway from Cloud to Mist, the one a zoom between them flew by.
 const KEYS = [
 	{ y: -15, far: 4000, fog: [69, 132, 180], top: [30, 72, 119], pace: 1 },
+	{ y: -30, far: 2530, fog: [90.5, 144, 188], top: [50, 92, 139.5], pace: Math.SQRT2 },
 	{ y: -45, far: 1600, fog: [112, 156, 196], top: [70, 112, 160], pace: 2 },
 	{ y: -110, far: 700, fog: [160, 186, 212], top: [150, 176, 204], pace: 4 },
 	{ y: -150, far: 320, fog: [200, 214, 228], top: [214, 224, 234], pace: 8 }
@@ -34,7 +36,7 @@ const FAR = 4000;
 /**
  * The scene at a fractional depth: heights and colours blend linearly between keys,
  * fog distance and pace blend geometrically, so each level feels an equal step.
- * @param {number} zv depth, 0-3
+ * @param {number} zv depth, 0-4
  */
 export const look = (zv) => {
 	const i = Math.max(0, Math.min(KEYS.length - 2, Math.floor(zv)));

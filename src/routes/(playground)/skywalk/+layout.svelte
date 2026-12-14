@@ -24,7 +24,7 @@
 	import { ZoomNavigation } from '#lib/zoom/navigation.svelte.js';
 	import { zoomIn, zoomOut } from '#lib/zoom/zoom.js';
 
-	import { findGenus, slugOf } from './atlas.js';
+	import { findGenus, generaOf, pathOf, slugOf } from './atlas.js';
 	import { LEVELS } from './clouds.js';
 	import { setSkywalk } from './context.js';
 	import CloudSky from './CloudSky.svelte';
@@ -33,7 +33,8 @@
 	let { children } = $props();
 
 	// The tour dives to the field note and back up, holding each level for 2.6 s.
-	const TOUR = [1, 2, 3, 2, 1, 0];
+	const TOUR = [1, 2, 3, 4, 3, 2, 1, 0];
+	const DEEPEST = LEVELS.length - 1;
 	const TOUR_HOLD = 2600;
 	// How far the camera turns toward the picked spot, in world units per screen width.
 	const CAM_STEER = 120;
@@ -42,17 +43,25 @@
 	/** @type {Record<string, number>} */
 	const DEPTHS = {
 		'/(playground)/skywalk': 0,
-		'/(playground)/skywalk/[genus]': 1,
-		'/(playground)/skywalk/[genus]/[species]': 2,
-		'/(playground)/skywalk/[genus]/[species]/note': 3
+		'/(playground)/skywalk/[etage]': 1,
+		'/(playground)/skywalk/[etage]/[genus]': 2,
+		'/(playground)/skywalk/[etage]/[genus]/[species]': 3,
+		'/(playground)/skywalk/[etage]/[genus]/[species]/note': 4
 	};
 	/** @param {string | null} id */
 	const depthOf = (id) => DEPTHS[id ?? ''] ?? -1;
 
-	// The trail the rails, keys and wheel dive along: the current genus and species, or the last
-	// ones visited (first genus, first species to begin with).
-	let last = $state({ genus: 'cumulus', species: 'humilis' });
-	const trailGenus = $derived(page.params.genus ?? last.genus);
+	// The trail the rails, keys and wheel dive along: the current étage, genus and species, or the
+	// last ones visited (low clouds, cumulus, humilis to begin with); a genus outside the étage in
+	// view gives way to the étage's first.
+	let last = $state({ etage: 'low', genus: 'cumulus', species: 'humilis' });
+	const trailEtage = $derived(page.params.etage ?? last.etage);
+	const trailGenus = $derived(
+		page.params.genus ??
+			(findGenus(last.genus)?.etage === trailEtage
+				? last.genus
+				: slugOf(generaOf(trailEtage)[0] ?? findGenus(last.genus)))
+	);
 	const trailSpecies = $derived(
 		page.params.species ??
 			(trailGenus === last.genus
@@ -60,23 +69,22 @@
 				: (findGenus(trailGenus)?.species[0].name ?? last.species))
 	);
 	/** @param {number} i depth */
-	const hrefAt = (i) =>
-		[
+	const hrefAt = (i) => {
+		const genus = findGenus(trailGenus);
+		if (!genus) return resolve('skywalk');
+		return [
 			resolve('skywalk'),
-			resolve(`skywalk/${trailGenus}`),
-			resolve(`skywalk/${trailGenus}/${trailSpecies}`),
-			resolve(`skywalk/${trailGenus}/${trailSpecies}/note`)
-		][Math.max(0, Math.min(3, i))];
+			resolve(`skywalk/${genus.etage}`),
+			resolve(pathOf(genus)),
+			resolve(pathOf(genus, trailSpecies)),
+			resolve(pathOf(genus, trailSpecies, true))
+		][Math.max(0, Math.min(DEEPEST, i))];
+	};
 
 	// ---------- the zoom ----------
 	/** Where the camera steers at the depth the sky is heading for: toward where each level was picked. */
 	const view = { cam: [0, 0] };
-	const camOff = [
-		[0, 0],
-		[0, 0],
-		[0, 0],
-		[0, 0]
-	];
+	const camOff = LEVELS.map(() => [0, 0]);
 	const zoom = new ZoomNavigation({
 		levelOf: depthOf,
 		// The camera turns toward the picked spot; the sky eases it there with the depth.
@@ -107,12 +115,16 @@
 	});
 
 	afterNavigate(() => {
-		last = { genus: trailGenus, species: trailSpecies };
+		last = {
+			etage: findGenus(trailGenus)?.etage ?? trailEtage,
+			genus: trailGenus,
+			species: trailSpecies
+		};
 	});
 
 	/** @param {number} d levels, +1 deeper or -1 up */
 	const step = (d) => {
-		const target = Math.max(0, Math.min(3, depth + d));
+		const target = Math.max(0, Math.min(DEEPEST, depth + d));
 		if (target !== depth) goto(hrefAt(target));
 	};
 
@@ -175,7 +187,7 @@
 		} else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Escape') {
 			e.preventDefault();
 			step(-1);
-		} else if (e.key >= '1' && e.key <= '4') goto(hrefAt(Number(e.key) - 1));
+		} else if (e.key >= '1' && e.key <= String(LEVELS.length)) goto(hrefAt(Number(e.key) - 1));
 	};
 	// ---------- sightings (kept for this visit only) ----------
 	/** @type {{ genus: string, species: string, where: string, when: string, notes: string }[]} */
@@ -232,8 +244,8 @@
 		{#key page.url.pathname}
 			<section
 				class="panel frost ui-squircle"
-				class:narrow={depth === 2}
-				class:read={depth === 3}
+				class:narrow={depth === 3}
+				class:read={depth === 4}
 				aria-labelledby="sw-title-{depth}"
 				in:zoomIn={zoom.move}
 				out:zoomOut={zoom.move}

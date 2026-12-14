@@ -9,7 +9,7 @@ describe('look', () => {
 		expect(cloud.pace).toBeCloseTo(1);
 		expect(cloud.fog).toEqual([69 / 255, 132 / 255, 180 / 255]);
 
-		const fog = look(3);
+		const fog = look(4);
 		expect(fog.y).toBe(-150);
 		expect(fog.far).toBeCloseTo(320);
 		expect(fog.pace).toBeCloseTo(8);
@@ -17,15 +17,25 @@ describe('look', () => {
 	});
 
 	it('blends height linearly, fog distance and pace geometrically', () => {
-		const half = look(0.5);
-		expect(half.y).toBe(-30);
-		expect(half.far).toBeCloseTo(Math.sqrt(4000 * 1600));
-		expect(half.pace).toBeCloseTo(Math.SQRT2);
+		const half = look(1.5);
+		expect(half.y).toBe(-37.5);
+		expect(half.far).toBeCloseTo(Math.sqrt(2530 * 1600));
+		expect(half.pace).toBeCloseTo(Math.sqrt(Math.SQRT2 * 2));
+	});
+
+	it('puts Veil where Cloud and Mist met before it: the sky halfway between them', () => {
+		const veil = look(1);
+		const [cloud, mist] = [look(0), look(2)];
+		expect(veil.y).toBe((cloud.y + mist.y) / 2);
+		expect(veil.far).toBeCloseTo(Math.sqrt(cloud.far * mist.far), 0);
+		expect(veil.pace).toBeCloseTo(Math.sqrt(cloud.pace * mist.pace));
+		veil.fog.forEach((c, i) => expect(c).toBeCloseTo((cloud.fog[i] + mist.fog[i]) / 2));
+		veil.top.forEach((c, i) => expect(c).toBeCloseTo((cloud.top[i] + mist.top[i]) / 2));
 	});
 
 	it('holds at the ends instead of extrapolating', () => {
 		expect(look(-1)).toEqual(look(0));
-		expect(look(4)).toEqual(look(3));
+		expect(look(5)).toEqual(look(4));
 	});
 });
 

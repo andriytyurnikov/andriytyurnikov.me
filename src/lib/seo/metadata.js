@@ -129,17 +129,22 @@ export const METADATA = {
 			'A zoom-like UI flown through clouds: each level of a cloud atlas is a step down from cloud to fog, and a HUD-style dialog grows out of the button that opens it.'
 	},
 	// An error page keeps its route id but has none of the route's data: no entry, the defaults.
-	'/(playground)/skywalk/[genus]': ({ genus }) =>
+	'/(playground)/skywalk/[etage]': ({ etage }) =>
+		etage && {
+			title: `${etage.name} — Skywalk`,
+			description: etage.story
+		},
+	'/(playground)/skywalk/[etage]/[genus]': ({ genus }) =>
 		genus && {
 			title: `${genus.name} — Skywalk`,
 			description: `${genus.look}. ${genus.story}`
 		},
-	'/(playground)/skywalk/[genus]/[species]': ({ genus, species }) =>
+	'/(playground)/skywalk/[etage]/[genus]/[species]': ({ genus, species }) =>
 		species && {
 			title: `${genus.name} ${species.name} — Skywalk`,
 			description: species.note
 		},
-	'/(playground)/skywalk/[genus]/[species]/note': ({ genus, species }) =>
+	'/(playground)/skywalk/[etage]/[genus]/[species]/note': ({ genus, species }) =>
 		species && {
 			title: `${genus.name} ${species.name}: Field Note — Skywalk`,
 			description: `${species.note} ${genus.story}`

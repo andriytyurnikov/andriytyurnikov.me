@@ -2,24 +2,23 @@
 <script>
 	import { resolve } from '$app/paths';
 
-	import { slugOf } from '../../atlas.js';
-	import { getSkywalk } from '../../context.js';
-	import Act from '../../Act.svelte';
-	import PanelHead from '../../PanelHead.svelte';
+	import { kindOf, pathOf, slugOf } from '../../../atlas.js';
+	import { getSkywalk } from '../../../context.js';
+	import Act from '../../../Act.svelte';
+	import PanelHead from '../../../PanelHead.svelte';
 
 	let { data } = $props();
 
 	const sky = getSkywalk();
 	const genus = $derived(data.genus);
 	const species = $derived(data.species);
-	const here = $derived(`skywalk/${slugOf(genus)}`);
 	const logged = $derived(sky.sightings(slugOf(genus), species.name));
 </script>
 
 <PanelHead
-	depth={2}
-	back={{ href: resolve(here), label: genus.name }}
-	eyebrow="{genus.name} · species"
+	depth={3}
+	back={{ href: resolve(pathOf(genus)), label: genus.name }}
+	eyebrow="{genus.name} · {kindOf(species)}"
 	title="{genus.name} {species.name}"
 />
 <p>{species.note}</p>
@@ -34,7 +33,7 @@
 	<dd>{genus.look}</dd>
 </dl>
 <div class="actions">
-	<Act href={resolve(`${here}/${species.name}/note`)}>Read the field note</Act>
+	<Act href={resolve(pathOf(genus, species.name, true))}>Read the field note</Act>
 	<Act
 		data-cuelume-open
 		data-cuelume-theme="mech"
