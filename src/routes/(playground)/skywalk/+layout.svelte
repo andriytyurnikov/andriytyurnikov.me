@@ -8,11 +8,18 @@
 	around the spot that was picked while the next emerges from it, and the camera dives and steers
 	on the incoming panel's own clock. Single look by choice: the scene is mrdoob's sky, so the glass
 	UI stays light in both themes.
+
+	Sound (cuelume): air for the zoom, a whoosh rising deeper and falling back up, stronger for a
+	jump of levels and softer on the tour; the HUD dialog in cuelume's dry mech material. The rail's
+	speaker mutes it, the same setting as the site's navbar.
 -->
 <script>
 	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import Cuelume from '#lib/cuelume/Cuelume.svelte';
+	import { navigationCue } from '#lib/cuelume/navigation.js';
+	import { sound } from '#lib/cuelume/sound.svelte.js';
 	import { dragSteps, wheelSteps } from '#lib/steps/steps.js';
 	import { ZoomNavigation } from '#lib/zoom/navigation.svelte.js';
 	import { zoomIn, zoomOut } from '#lib/zoom/zoom.js';
@@ -107,6 +114,22 @@
 	const step = (d) => {
 		const target = Math.max(0, Math.min(3, depth + d));
 		if (target !== depth) goto(hrefAt(target));
+	};
+
+	/**
+	 * The zoom's whoosh: rising deeper, falling back up, stronger for a jump of levels, softer when
+	 * the tour moves. Anything that is not a zoom keeps cuelume's own cue.
+	 * @param {import('@sveltejs/kit').BeforeNavigate} nav
+	 * @returns {import('cuelume').PlayOptions | null}
+	 */
+	const zoomCue = (nav) => {
+		const cue = navigationCue(nav);
+		if (!cue) return null;
+		const from = depthOf(nav.from?.route.id ?? null);
+		const to = depthOf(nav.to?.route.id ?? null);
+		if (from < 0 || to < 0 || from === to) return cue;
+		const emphasis = tourDriven ? 'subtle' : Math.abs(to - from) > 1 ? 'strong' : 'normal';
+		return { direction: to > from ? 'forward' : 'back', emphasis };
 	};
 
 	// ---------- the tour ----------
@@ -235,6 +258,7 @@
 				aria-pressed={tour}
 				aria-label={tour ? 'Pause tour' : 'Play tour'}
 				title={tour ? 'Pause tour' : 'Play tour'}
+				data-cuelume-toggle
 				onclick={() => setTour(!tour)}
 			>
 				<span class="ic">
@@ -250,6 +274,35 @@
 						aria-hidden="true"
 					>
 						{#if tour}<path d="M8 5v14M16 5v14"></path>{:else}<path d="M7 5l12 7-12 7z"></path>{/if}
+					</svg>
+				</span>
+			</button>
+			<!-- The site's one sound setting. Its state is the speaker's waves or slash, not the
+			     inversion a pressed rail button takes, which here means "you are here"; switched
+			     by <html data-sound="off">, set before the first paint, so it never flashes. -->
+			<button
+				type="button"
+				class="sound ui-squircle"
+				aria-pressed={sound.enabled}
+				aria-label="Sound"
+				title="Sound"
+				onclick={() => sound.toggle()}
+			>
+				<span class="ic">
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M11 5 6 9H3v6h3l5 4z"></path>
+						<path class="sound-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path>
+						<path class="sound-off" d="m16 9 6 6M22 9l-6 6"></path>
 					</svg>
 				</span>
 			</button>
@@ -272,6 +325,7 @@
 				type="button"
 				class="ui-squircle"
 				aria-pressed={cancelStyle === key}
+				data-cuelume-select
 				onclick={() => (cancelStyle = key)}
 			>
 				{label}
@@ -281,6 +335,8 @@
 
 	<p class="sr-only" aria-live="polite">{status}</p>
 </div>
+
+<Cuelume navigate={zoomCue} />
 
 <style>
 	.skywalk {
@@ -460,9 +516,21 @@
 		margin: 8px 2px;
 		background: var(--rule);
 	}
-	.rail .tour {
+	.rail .tour,
+	.rail .sound {
 		flex: none;
 		width: 44px;
+	}
+	.rail button.sound[aria-pressed='true'] {
+		background: transparent;
+		color: var(--ink);
+	}
+	.sound-off,
+	:global(html[data-sound='off']) .sound-on {
+		display: none;
+	}
+	:global(html[data-sound='off']) .sound-off {
+		display: inline;
 	}
 	.rail .ic {
 		display: flex;

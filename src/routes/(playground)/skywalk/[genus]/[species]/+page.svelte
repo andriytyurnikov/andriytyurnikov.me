@@ -36,6 +36,8 @@
 <div class="actions">
 	<Act href={resolve(`${here}/${species.name}/note`)}>Read the field note</Act>
 	<Act
+		data-cuelume-open
+		data-cuelume-theme="mech"
 		onclick={(/** @type {MouseEvent & { currentTarget: HTMLElement }} */ e) =>
 			sky.log(e.currentTarget)}
 	>

@@ -13,6 +13,7 @@
 -->
 <script>
 	import { MediaQuery } from 'svelte/reactivity';
+	import { play } from 'cuelume';
 	import { Morph, boxOf, onScreen } from '#lib/morph/morph.js';
 
 	import Act from './Act.svelte';
@@ -238,10 +239,21 @@
 		});
 	};
 
+	// A save the form refuses sounds once: the browser's validation stops the submit before it
+	// reaches save, firing `invalid` (which does not bubble) on each field it refuses.
+	let refusing = false;
+	const refused = () => {
+		if (refusing) return;
+		refusing = true;
+		queueMicrotask(() => (refusing = false));
+		play('error', { theme: 'mech', emphasis: 'subtle' });
+	};
+
 	/** @param {SubmitEvent} e */
 	const save = (e) => {
 		e.preventDefault();
 		if (!form.reportValidity()) return;
+		play('success', { theme: 'mech' });
 		onsave({
 			where: whereInput.value.trim(),
 			when: whenInput.value,
@@ -256,8 +268,10 @@
 	bind:this={dlg}
 	{@attach morphing}
 	aria-labelledby="sw-logtitle"
+	data-cuelume-theme="mech"
 	oncancel={(e) => {
 		e.preventDefault();
+		if (dlg.open && !closing) play('close', { theme: 'mech' });
 		close(cancelStyle);
 	}}
 	onclose={() => (open = false)}
@@ -266,7 +280,7 @@
 	<span class="dlg-layer dlg-shine" bind:this={layers.shine} aria-hidden="true"></span>
 	<span class="dlg-layer dlg-ink" bind:this={layers.ink} aria-hidden="true"></span>
 	<span class="dlg-layer dlg-edge" bind:this={layers.edge} aria-hidden="true"></span>
-	<form method="dialog" bind:this={form} onsubmit={save}>
+	<form method="dialog" bind:this={form} onsubmit={save} oninvalidcapture={refused}>
 		<span class="eyebrow">{title}</span>
 		<h2 id="sw-logtitle">Log a sighting</h2>
 		<label for="sw-where">Where</label>
@@ -278,6 +292,7 @@
 			autocomplete="off"
 			placeholder="City or coordinates"
 			required
+			data-cuelume-type
 			bind:this={whereInput}
 		/>
 		<label for="sw-when">When</label>
@@ -296,9 +311,12 @@
 			name="notes"
 			rows="3"
 			placeholder="Shape, height, light, anything that stood out"
+			data-cuelume-type
 			bind:this={notesInput}></textarea>
 		<div class="dlg-actions">
-			<Act hud ghost bind:ref={cancelBtn} onclick={() => close(cancelStyle)}>Cancel</Act>
+			<Act hud ghost bind:ref={cancelBtn} data-cuelume-close onclick={() => close(cancelStyle)}>
+				Cancel
+			</Act>
 			<Act hud type="submit">Save sighting</Act>
 		</div>
 	</form>

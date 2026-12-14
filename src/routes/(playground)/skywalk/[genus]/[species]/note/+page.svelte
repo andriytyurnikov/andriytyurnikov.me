@@ -33,6 +33,8 @@
 </div>
 <div class="actions">
 	<Act
+		data-cuelume-open
+		data-cuelume-theme="mech"
 		onclick={(/** @type {MouseEvent & { currentTarget: HTMLElement }} */ e) =>
 			sky.log(e.currentTarget)}
 	>

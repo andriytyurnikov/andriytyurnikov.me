@@ -19,6 +19,7 @@
 <p>
 	A cloud atlas you zoom into, flown over mrdoob's <a
 		href="https://mrdoob.com/lab/javascript/webgl/clouds/"
+		data-cuelume-tap
 		target="_blank"
 		rel="noopener"
 	>
