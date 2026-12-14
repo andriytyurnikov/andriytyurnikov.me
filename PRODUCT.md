@@ -27,7 +27,7 @@ Andriy's own research and the site that demonstrates it. The Garage publishes er
 The site has two halves, and each route group carries its own stylesheet and font subset:
 
 - **(home), the public site.** Home is a contact card. Then the Garage index and its articles: Field of View Map, Mobile-first Layouts and its layout demos, and Glowing Ice, plus ErgoUI, published elsewhere (ergoui.github.io), which overtakes and consolidates Ergonomic Typography; that calculator is hidden, reachable by URL only. Then About and Friends in Craft. Navbar pages share one shell with Glowing Ice page transitions. The public site has interaction sounds (cuelume), on until the visitor mutes them with the navbar's Sound setting (user, 2026-12-14); the home page, which has no navbar, follows the stored choice but has no setting of its own. The playground is silent.
-- **(playground), the lab.** Unlinked experiments, reachable by URL only: the 3D point of view (`/3d`, `/3d/depth-zones`, `/3d/matrix`), colour scales, display horizon, font scale, view transitions, zoned layouts.
+- **(playground), the lab.** Unlinked experiments, reachable by URL only: the 3D point of view (`/3d`), colour scales, display horizon, font scale, view transitions, zoned layouts. Its depth-zone scenes, `/3d/depth-zones` and `/3d/matrix`, are not on `main`: they wait on the unmerged `3d-depth-scenes` branch.
 
 Device tiers are inferred from screen size (turned to the window's orientation), so browser zoom enlarges the page instead of dropping a tier; without JavaScript they fall back to the window's size. Mobile below 507px on both axes, then tablet at 507px, laptop at 1200px, desktop at 1537px, and 4K at 2049px. Handheld tiers (phone, tablet) are judged by thumb reach. Desktop-class tiers are judged by viewing distance. The research notes are in `docs/ergonomic-web.md`.
 
@@ -53,7 +53,7 @@ Device tiers are inferred from screen size (turned to the window's orientation),
 - Friends in Craft: real people with links, grouped by field (radial and zoom UIs, mobile and AR/VR, Web3 and DeFi, Ruby on Rails).
 - Skills: the keyword list on About.
 - The working Garage articles and playground experiments themselves are the strongest evidence.
-- 3D model: `static/models/embody.glb` (Herman Miller Embody, pipeline in `scripts/embody/`). Andriy reports permission from Herman Miller to use and modify its product models. Whether that covers redistribution through a public repository is unconfirmed. Ask before adding other Herman Miller or MillerKnoll models.
+- 3D model, on the `3d-depth-scenes` branch only: `static/models/embody.glb` (Herman Miller Embody, the chair in `/3d/matrix`, pipeline in `scripts/embody/`). Andriy reports permission from Herman Miller to use and modify its product models. Whether that covers redistribution through a public repository is unconfirmed. Ask before adding other Herman Miller or MillerKnoll models.
 - **Absent, never fabricate:** testimonials, client names or logos, case studies, employment history, rates, availability, and usage or adoption numbers.
 
 ## Product Principles
