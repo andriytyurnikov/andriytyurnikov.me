@@ -29,7 +29,7 @@
 	 * }}
 	 * view.cam is where the camera steers at the depth it is heading for; the sky turns to it over the
 	 * move. A plain object, read when the depth changes. duration is the pages' move, in ms, so sky
-	 * and pages take the same time; without one, a change of depth takes 500 (250 with reduced motion).
+	 * and pages take the same time; without one, a change of depth takes 600 (300 with reduced motion).
 	 */
 	let { depth, duration, view, onerror, ...rest } = $props();
 
@@ -99,7 +99,7 @@
 			if ((glide?.z1 ?? z) === to) return;
 			glide = {
 				t0: null,
-				ms: duration ?? (reduce.current ? 250 : 500),
+				ms: duration ?? (reduce.current ? 300 : 600),
 				z0: z,
 				z1: to,
 				c0: cam,

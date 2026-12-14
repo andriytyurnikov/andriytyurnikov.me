@@ -58,11 +58,11 @@ export class ZoomNavigation {
 	/**
 	 * @param {object} options
 	 * @param {(routeId: string | null) => number} options.levelOf a route's level, -1 outside the zoom
-	 * @param {number} [options.duration] ms a move takes (500)
+	 * @param {number} [options.duration] ms a move takes (600)
 	 * @param {(move: Move) => void} [options.onmove] a move begins, before the pages swap
 	 * @param {(level: number) => void} [options.onland] a page has landed, after its move or at once
 	 */
-	constructor({ levelOf, duration = 500, onmove, onland }) {
+	constructor({ levelOf, duration = 600, onmove, onland }) {
 		this.#levelOf = levelOf;
 		this.#onland = onland;
 
