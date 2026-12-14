@@ -132,12 +132,13 @@ const stack = (node, deeper) => {
 };
 
 /**
- * The incoming page. Without a move (a first render, or a page outside the zoom) it just appears.
+ * The incoming page. Without a move (a first render, a page outside the zoom, a move between pages
+ * at the same depth) it just appears. Svelte hands a transition {} for a null parameter.
  * @param {Element} node
- * @param {Move | null} move
+ * @param {Move | null | Record<string, never>} move
  */
 export function zoomIn(node, move) {
-	if (!move) return { duration: 0 };
+	if (!move?.dir) return { duration: 0 };
 	stack(node, move.dir > 0);
 	const hinted = hint(node, move, -1);
 	if (hinted) {
@@ -159,12 +160,12 @@ export function zoomIn(node, move) {
 }
 
 /**
- * The outgoing page.
+ * The outgoing page; without a move, it just goes.
  * @param {Element} node
- * @param {Move | null} move
+ * @param {Move | null | Record<string, never>} move
  */
 export function zoomOut(node, move) {
-	if (!move) return { duration: 0 };
+	if (!move?.dir) return { duration: 0 };
 	stack(node, move.dir < 0);
 	hint(node, move, 1);
 	return {

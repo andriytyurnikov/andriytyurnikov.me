@@ -124,6 +124,9 @@ describe('zoomIn and zoomOut', () => {
 	it('without a move, the page just appears', () => {
 		expect(zoomIn(node, null)).toEqual({ duration: 0 });
 		expect(zoomOut(node, null)).toEqual({ duration: 0 });
+		// Svelte hands a transition {} when its parameter is null.
+		expect(zoomIn(node, {})).toEqual({ duration: 0 });
+		expect(zoomOut(node, {})).toEqual({ duration: 0 });
 	});
 
 	it('take the move’s duration and an ease-out quart', () => {
