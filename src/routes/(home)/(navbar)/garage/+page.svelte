@@ -4,15 +4,23 @@
 	import { GARAGE } from '#lib/sign/pictograms.js';
 
 	// Each line says what the experiment proves, in the words of its own description.
+	// Skywalk heads the board (user, 2026-12-14); it lives in the playground, at /skywalk.
+	// Mobile-first Layouts left it the same day: reachable by URL only, so vite.config.js
+	// prerenders it.
 	const departures = [
+		{
+			label: 'Skywalk Experiment',
+			claim: 'A zoom-like UI flown through clouds',
+			href: resolve('skywalk')
+		},
 		{
 			label: 'Glowing Ice',
 			claim: 'Rule-driven page transitions for SvelteKit',
 			href: resolve('garage/glowing-ice')
 		},
-		// ErgoUI, second from the top, overtakes Ergonomic Typography, the type calculator, and
-		// consolidates it; the calculator is hidden, reachable by URL only. ErgoUI is published
-		// elsewhere, so its row leaves the site and ends in ↗ (the Leaving Rule).
+		// ErgoUI overtakes Ergonomic Typography, the type calculator, and consolidates it; the
+		// calculator is hidden, reachable by URL only. ErgoUI is published elsewhere, so its row
+		// leaves the site and ends in ↗ (the Leaving Rule).
 		{
 			label: 'ErgoUI',
 			claim: 'Ergonomic UI for the real world',
@@ -22,16 +30,11 @@
 			label: 'Field of View Map',
 			claim: 'Composition zoned by visual acuity',
 			href: resolve('garage/fov-map')
-		},
-		{
-			label: 'Mobile-first Layouts',
-			claim: 'Layouts from device categories and finger reach',
-			href: resolve('garage/mobile-first-layouts')
 		}
 	];
 
-	// The longest claim's set width at 1.25rem (500), so claims stay on one line.
-	const claimLine = `--claim-line: ${(21.09 * 1.25).toFixed(3)}rem`;
+	// The longest claim's set width at 1.25rem (500), so claims stay on one line: Glowing Ice's, 17.89em.
+	const claimLine = `--claim-line: ${(17.89 * 1.25).toFixed(3)}rem`;
 </script>
 
 <div class="garage ui-sign" style={claimLine}>

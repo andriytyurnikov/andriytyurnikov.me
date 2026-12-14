@@ -22,6 +22,7 @@ export default defineConfig(({ command }) => ({
 					'*',
 					'/ergonomic-web',
 					'/garage/ergonomic-typography',
+					'/garage/mobile-first-layouts',
 					'/3d',
 					'/colors',
 					'/display-horizon',

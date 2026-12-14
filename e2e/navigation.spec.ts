@@ -17,10 +17,11 @@ test.describe('Navigation', () => {
 
 	test('garage page shows experiment links', async ({ page }) => {
 		await page.goto('/garage');
+		await expect(page.locator('text=Skywalk Experiment')).toBeVisible();
+		await expect(page.locator('text=Glowing Ice')).toBeVisible();
+		await expect(page.locator('text=ErgoUI')).toBeVisible();
 		await expect(page.locator('text=Field of View Map')).toBeVisible();
-		await expect(page.locator('text=Ergonomic Typography')).toBeVisible();
-		await expect(page.locator('text=Mobile-first Layouts')).toBeVisible();
-		await expect(page.locator('text=Glowing Ice Animations')).toBeVisible();
+		await expect(page.locator('text=Mobile-first Layouts')).toHaveCount(0);
 	});
 
 	test('garage to fov-map navigation', async ({ page }) => {
