@@ -9,7 +9,24 @@
  * These are the transitions, for Svelte's in: and out: directives on a {#key} of the page;
  * navigation.svelte.js turns route changes into moves for them. One ease-out quart, however many
  * levels a move crosses, and Svelte plays the keyframes on the browser's animation engine, so
- * transform, opacity and blur stay on the compositor.
+ * transform, opacity and blur stay on the compositor. *
+ * What measuring it taught, in Chrome on an M2 (production build, 1512x982 x2, 2026-12):
+ * - A page costs by its drawing, not its size on screen. Told its transform will change, Chrome
+ *   keeps the drawing a page starts with and only stretches it, for about a screen of pixels at
+ *   any scale; drawn once at 17.6x, a page stalled a move for up to 390 ms. So every page starts
+ *   at rest (see hint), and is never shown larger than four times the screen (the cap).
+ * - Only what is on screen is drawn: clipping the stage to the window changed nothing.
+ * - Drawing a page again on its way (at 4x, 2.8x, 2x, 1.4x) cost 2.3 times the GPU time and
+ *   missed frames, for no sharpness anyone could see: a blurred, moving page passes for sharp.
+ * - Without a backdrop-filter, Chrome does not keep the drawing of a page coming back in: it
+ *   draws it again as it shrinks (1,848 raster events against 335), and three levels up missed
+ *   22-26 frames of 36. The cap makes each of those drawings cheap; why a backdrop-filter keeps
+ *   the drawing is not known.
+ * - Effects add up rather than multiply: blur, grain, shadow and fade cost tens of ms of GPU time
+ *   per move each. Their radii matter little: a 448 px backdrop blur cost about 20 ms more per
+ *   move than a 28 px one, and a 5 to 20 px zoom blur showed no trend.
+ * - A page fading out is cheap at the end; the cost is where both pages are large and visible.
+ * - Layout and style take about 6 ms per move: reflows are not the cost.
  */
 import { quartOut } from 'svelte/easing';
 
