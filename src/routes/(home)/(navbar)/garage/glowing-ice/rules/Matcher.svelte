@@ -89,7 +89,7 @@
 					</span>
 				{/if}
 			</p>
-			<button class="again" type="button" onclick={() => (run += 1)}>
+			<button class="again" type="button" data-cuelume-tap onclick={() => (run += 1)}>
 				<svg viewBox="0 0 24 24" aria-hidden="true"
 					><path d="M4 12A8 8 0 1 0 6.5 6.2M4 4V9H9" /></svg
 				>

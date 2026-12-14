@@ -1,5 +1,7 @@
 <script>
 	import { onDestroy } from 'svelte';
+	import { play } from 'cuelume';
+	import { sound } from '#lib/cuelume/sound.svelte.js';
 
 	/*
 	 * The Copy Cell (DESIGN.md): a square as tall as its row, lying over the row's link just
@@ -32,10 +34,15 @@
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	let timer;
 
+	// A copy sounds when it lands, not as it is pressed (cuelume: copy to clipboard is a
+	// subtle success); a refusal, with the address left selected to copy by hand, is a
+	// subtle ready. Audio starts inside the click, since the cue plays after an await.
 	async function copy() {
 		clearTimeout(timer);
+		sound.prime();
 		try {
 			await navigator.clipboard.writeText(text);
+			play('success', { emphasis: 'subtle' });
 			refused = false;
 			copied = true;
 			status = `Copied the ${what}`;
@@ -44,6 +51,7 @@
 				status = '';
 			}, 1600);
 		} catch {
+			play('ready', { emphasis: 'subtle' });
 			copied = false;
 			refused = true;
 			status = `Couldn't copy the ${what}. It's selected in its row, to copy by hand.`;

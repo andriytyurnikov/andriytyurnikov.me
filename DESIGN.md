@@ -376,7 +376,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 - **Platform Legend** (700, 5.5rem max, line-height 1, -0.02em, nowrap): the Garage's visible heading ("My garage") beside its tile, the largest of fixed sizes 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5 or 5.5rem whose line fits its room beside the tile. Thresholds are "My garage"'s measured 4.681em × the size plus a hair: 9.55, 11.9, 14.3, 16.65, 19.05, 21.45, 23.8 and 26.2rem of room. Its 1.75rem floor stays above the compact row titles (1.375rem). The first exception to the Legend Height Rule.
 - **Row Title** (700, 1.625rem, -0.005em): departure-row titles on the Garage board; 1.375rem in the compact board.
 - **Row Claim** (500, 1.25rem, line-height 1.3, `text-wrap: pretty`): the one line on what an experiment proves; 1rem in the compact board.
-- **Nav Label** (600; 1rem in the bottom bar, 0.875rem in the side rail, 1.25rem in the top strip): navbar destinations. The rail's 0.875rem is the floor; nothing on the sign is set smaller.
+- **Nav Label** (600; 1rem in the bottom bar, 0.875rem in the side rail and in the bottom bar under 360px wide, 1.25rem in the top strip): navbar destinations and the Sound setting. The rail's 0.875rem is the floor; nothing on the sign is set smaller.
 - **Connections Legend** (700, 5.5rem max, line-height 1, -0.02em, nowrap): "Friends in Craft", the largest of fixed sizes 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5 or 5.5rem that fits its room beside the tile. Comp-measured; the second exception to the Legend Height Rule.
 - **Badge** (700, 1.5rem, -0.01em, nowrap; 1.25rem on phones): field labels inside the inverted field badges.
 - **Connection Name** (650, 1.5rem, letter-spacing normal; 1.375rem on phones): the people on the Friends board. In a crowded row they condense by whole eighths to share one line, never below 1.125rem.
@@ -425,7 +425,7 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 **About height budget.** The board needs the bar plus 37.75rem (`exit-board`). On a shorter landscape screen it gives way in order: (1) the spacing between the bands (up to 2.75rem); (2) the stack pitch, 2.125rem down to 1.825rem (`stack-row-min`); (3) the exits pitch, 4rem down to 2.75rem (`exit-row-min`), the tiles 2.875rem down to 2.125rem (`exit-tile-min`), their figures stepping with them; (4) the stack takes five columns instead of four (a step, not a slide). Past that the page scrolls. In portrait, or at 506px or less on either axis, the budget is off: the edge is 1.25rem, the top padding 1.5rem, and exit tiles 2.75rem (44px) with a 1rem gap. An exit's figure is part of its tile, but it is still lettering, so it steps rather than scales (the No Fluid Type Rule): 2rem in a tile of 2.7rem or more, 1.75rem from 2.4rem, else 1.5rem.
 
 **Navbar placements.** The shell places the bar where the ergonomic research puts it, and the sign world only sets its size and lettering:
-- *Portrait:* a bottom bar of equal columns, 4rem tall plus the bottom safe-area inset, a rule on top, inset 1.25rem from the sides.
+- *Portrait:* a bottom bar of equal columns, 4rem tall plus the bottom safe-area inset, a rule on top, inset 1.25rem from the sides. Under 360px wide the five cells don't fit at 1rem, so its labels step to the rail's 0.875rem (a breakpoint step, never fluid).
 - *Landscape under 1200px:* a right rail 4.5rem wide plus the right safe-area inset, destinations stacked at the bottom (1.25rem block padding), a rule on its left, cells 3.5rem tall.
 - *Landscape at 1200px and up:* a top strip 3.125rem tall with a rule beneath, inside the same margins as the board (`max(1.875rem, (100% − 80rem) / 2)`); cells 2.25rem tall with 0.75rem inline padding, 0.5rem apart, standing on the rule. The first cell is pulled out by its padding so its letters, not its cell, start on the page edge.
 
@@ -514,8 +514,9 @@ About's ways out: an ordered list in `<nav aria-label="Exits">`, full-width rule
 About's stack: a rule, the "Stack" label, then the items in CSS columns, read down each column (column-major), each Stack Item over its own short rule on a 2.125rem pitch. Four columns at any width, two below a 30rem board, five only as the budget's last stage. Static; nothing here is a link.
 
 ### Navbar
-The site's wayfinding strip on every page inside the shell: Home, My garage, Friends, About, in Nav Label type on enamel behind a thin rule. No icons. The Garage is labelled "My garage" wherever a visitor reads its name (navbar, home legend, About exit, page title), so its unfinished work isn't taken for a portfolio.
+The site's wayfinding strip on every page inside the shell: Home, My garage, Friends, About, then the Sound setting, in Nav Label type on enamel behind a thin rule. No icons. The Garage is labelled "My garage" wherever a visitor reads its name (navbar, home legend, About exit, page title), so its unfinished work isn't taken for a portfolio.
 - **Placement:** bottom bar, right rail or top strip (see Layout).
+- **Sound setting (user, 2026-12-14):** not a destination but the site's one setting, the last cell: the label "Sound", then its state as a word, "on" or "off", at 500 so the label leads. The label is never replaced; screen readers hear "Sound" with `aria-pressed`. Its state is never inversion, which already means pointed at and you are here; hover, press and focus invert it like any cell. In the bar and the rail it is the last column or cell, the state word breaking onto its own line as "My garage" does; on the strip it stands apart at the far end, pulled out by its padding so its letters, not its cell, end on the page edge. A muted visitor's "off" is painted before the first frame (`html[data-sound=off]`, set by `app.html`).
 - **Current destination:** an inverted paint cell. The destination's own page carries `aria-current="page"`; an article inside a section marks the section `aria-current="true"`. Home is never marked from inside the shell.
 - **Hover:** the cell inverts (0.12s ease-out), only where the device can hover (`@media (hover: hover)`); on touch it inverts while pressed (`:active`).
 - **Focus:** the cell inverts and adds an enamel `rule` (0.125rem) ring at −0.25rem offset inside it, so focus stays visible on the current cell and never reads as a second current page.
@@ -527,6 +528,14 @@ The site's wayfinding strip on every page inside the shell: Home, My garage, Fri
 - **Inset step:** row label and arrow translate 0.375rem (0.3s, same easing); on an exit row the numeral tile steps with the label.
 - **Up-right (Reach me, Friends):** a ↗ tile arrow arrives once along its diagonal (from −9% 9%, 0.9s, 0.15s delay, same easing). On the home page pointing at any Reach me row sends it out up-right and back in from the lower left. On Friends pointing at any name leans the tile arrow 6% up-right, and the row's badge arrow and the name's own arrow 8% up-right (0.3s, same easing).
 - All movement is gated on `prefers-reduced-motion: no-preference`; the colour inversions stay for everyone.
+
+### Sound
+Interaction sounds on the public site, synthesized by [cuelume](https://github.com/danielwh2/cuelume) in its default theme (glass, wood and air), through `src/lib/cuelume/`. On until the visitor mutes it with the navbar's Sound setting (user, 2026-12-14); the choice is kept in `localStorage` (`sound`: `off`). The playground stays silent. A sound answers a move the visitor made; nothing sounds on its own.
+- **Navigate:** every client-side move between pages, falling on Back. Not a link to the page already open, a form, or a link that leaves the site.
+- **Tap:** a link that leaves the site, as it is pressed (`linkAttrs`, beside the Leaving Rule's ↗ and new tab).
+- **Copy Cell:** a subtle success when the address lands on the clipboard; a subtle ready when the browser refuses and the address is left selected.
+- **Sound setting:** turning sound on answers with toggle; muting is silent at once.
+- **Glowing Ice controls:** select on a picked navigation, toggle on slow motion, tap on Play again and Scroll both down, navigate on the scroll lab's page swap.
 
 ### Named Rules
 **The One State Rule.** The sign has exactly one interactive state: inversion to the white panel. No underlines, no colour shifts, no scale, no glow.

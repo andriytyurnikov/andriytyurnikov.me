@@ -19,7 +19,7 @@
 	<legend>{legend}</legend>
 	{#each options as option (option.id)}
 		<label class="choice">
-			<input type="radio" {name} value={option.id} bind:group={value} />
+			<input type="radio" {name} value={option.id} bind:group={value} data-cuelume-select />
 			<span class="choice-box" aria-hidden="true"></span>
 			<span class="choice-label">{option.label}</span>
 			{#if option.note}<span class="choice-note">{option.note}</span>{/if}

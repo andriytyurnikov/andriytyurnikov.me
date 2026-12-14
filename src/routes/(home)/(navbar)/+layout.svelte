@@ -2,6 +2,7 @@
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import GlowingIce from '#lib/glowing-ice/GlowingIce.svelte';
+	import { sound } from '#lib/cuelume/sound.svelte.js';
 
 	let { children } = $props();
 
@@ -45,6 +46,24 @@
 					</a>
 				</li>
 			{/each}
+			<!-- Not a destination but the site's one setting: interaction sounds, on until muted.
+			     The label stays "Sound"; its state is a word after it (aria-pressed for screen
+			     readers), never inversion, which already means "pointed at" and "you are here". -->
+			<li class="signbar-setting">
+				<button
+					class="signbar-item sound"
+					type="button"
+					aria-pressed={sound.enabled}
+					onclick={() => sound.toggle()}
+				>
+					<!-- one run of text, so it wraps like "My garage" and never splits into grid rows -->
+					<span>
+						Sound <span class="sound-state" aria-hidden="true">
+							<span class="sound-on">on</span><span class="sound-off">off</span>
+						</span>
+					</span>
+				</button>
+			</li>
 		</ul>
 	</nav>
 
@@ -122,6 +141,34 @@
 		outline-offset: -0.25rem;
 	}
 
+	/* The Sound cell: the state word after the label, at 500 so the label leads, on its own
+	   line where cells are narrow (the bottom bar, the rail). <html data-sound="off"> (set
+	   before the first paint by app.html) shows "off" instead of "on". */
+	.sound {
+		width: 100%;
+	}
+
+	.sound-state {
+		font-weight: 500;
+	}
+
+	.sound-off,
+	:global(html[data-sound='off']) .sound-on {
+		display: none;
+	}
+
+	:global(html[data-sound='off']) .sound-off {
+		display: inline;
+	}
+
+	/* The narrowest phones (under 360px wide) can't fit five cells at 1rem: the bar steps to
+	   the rail's 0.875rem, the sign's floor. */
+	@media (max-width: 359px) {
+		.signbar-item {
+			font-size: 0.875rem;
+		}
+	}
+
 	/* Landscape handhelds: a rail on the right, destinations stacked from the bottom up. */
 	@media (orientation: landscape) and (max-width: 1199px) {
 		.shell {
@@ -181,6 +228,17 @@
 		/* The first label's letters, not its cell, start on the page edge. */
 		li:first-child .signbar-item {
 			margin-left: -0.75rem;
+		}
+
+		/* The setting stands apart at the strip's far end, its letters ending on the page
+		   edge, the speaker beside the label. */
+		.signbar-setting {
+			margin-left: auto;
+		}
+
+		.signbar-setting .signbar-item {
+			width: auto;
+			margin-right: -0.75rem;
 		}
 	}
 </style>

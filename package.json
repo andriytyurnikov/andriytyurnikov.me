@@ -44,11 +44,12 @@
 		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@tailwindcss/vite": "^4.3.5",
 		"@threlte/core": "^8.7.0",
-		"@threlte/extras": "^9.23.2",
+		"@threlte/extras": "^9.24.0",
 		"@threlte/studio": "^0.4.4",
 		"@types/three": "^0.187.0",
 		"@vercel/analytics": "2.1.0-canary.6",
 		"@vercel/speed-insights": "^2.1.1",
+		"cuelume": "^0.2.10",
 		"tailwindcss": "^4.3.5",
 		"three": "^0.187.0"
 	},

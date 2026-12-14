@@ -29,6 +29,14 @@
 				tier();
 				addEventListener('resize', tier);
 			})();
+
+			// A visitor who muted the site's sound (src/lib/cuelume/sound.svelte.js) sees the
+			// Sound cell muted from the first paint, not after hydration.
+			try {
+				if (localStorage.getItem('sound') === 'off') document.documentElement.dataset.sound = 'off';
+			} catch {
+				// storage refused: sound stays on
+			}
 		</script>
 
 		%sveltekit.head%

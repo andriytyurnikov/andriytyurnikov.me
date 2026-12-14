@@ -127,8 +127,10 @@
 	</div>
 
 	<p class="lab-controls">
-		<button class="lab-button" type="button" onclick={scrollDown}>Scroll both down</button>
-		<button class="lab-button lab-button--deep" type="button" onclick={swap}>
+		<button class="lab-button" type="button" data-cuelume-tap onclick={scrollDown}>
+			Scroll both down
+		</button>
+		<button class="lab-button lab-button--deep" type="button" data-cuelume-navigate onclick={swap}>
 			{page === 'log' ? 'Open the entry' : 'Back to the log'}
 		</button>
 	</p>

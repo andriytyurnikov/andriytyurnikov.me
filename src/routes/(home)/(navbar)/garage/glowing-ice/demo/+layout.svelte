@@ -76,7 +76,13 @@
 			{/each}
 		</ol>
 
-		<button class="slow" type="button" aria-pressed={slow} onclick={() => (slow = !slow)}>
+		<button
+			class="slow"
+			type="button"
+			aria-pressed={slow}
+			data-cuelume-toggle
+			onclick={() => (slow = !slow)}
+		>
 			<span class="slow-track" aria-hidden="true"><span class="slow-knob"></span></span>
 			Slow motion
 		</button>

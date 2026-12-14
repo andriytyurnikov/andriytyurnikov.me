@@ -10,6 +10,8 @@ Vercel as a fully prerendered static site.
 ```
 src/
   lib/
+    cuelume/       Cuelume (interaction sounds) for SvelteKit: a layout component that binds
+                   cues and sounds navigations, and the remembered Sound setting
     glowing-ice/   GlowingIce — page transitions chosen by rules (guide, rules, scope,
                    scroll and a demo at /garage/glowing-ice)
     orientation/   Screen Orientation API exposed to CSS as a class, data-attr and custom property
