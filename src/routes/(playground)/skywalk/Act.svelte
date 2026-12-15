@@ -3,6 +3,10 @@
 	shows: dark under the ink buttons on the panels, lit green under the HUD buttons in the dialog.
 
 	A link with `href`, a button without.
+
+	With the lab's Dialog on Quiet (DialKit's Skywalk lab panel, read from data-dialog on the
+	Skywalk root), a HUD button is not pressed into its nest but filled: lit green, dark type,
+	glowing.
 -->
 <script>
 	/**
@@ -122,5 +126,19 @@
 	}
 	.hud:active::after {
 		opacity: 1;
+	}
+
+	/* Filled, not pressed: the body stays its size, no nest shows, and it fills with lit green. */
+	:global(.skywalk[data-dialog='quiet']) .hud {
+		--nest-press: 1;
+		--nest-well: transparent;
+		--nest-well-line: transparent;
+		--nest-fill-pressed: var(--hud-nest-lit);
+		transition: color 90ms ease;
+	}
+	:global(.skywalk[data-dialog='quiet']) .hud:active {
+		--nest-line: var(--hud);
+		color: var(--hud-key-solid);
+		text-shadow: none;
 	}
 </style>

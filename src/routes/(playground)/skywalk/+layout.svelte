@@ -25,10 +25,13 @@
 	import { zoomIn, zoomOut } from '#lib/zoom/zoom.js';
 
 	import { findGenus, generaOf, pathOf, slugOf } from './atlas.js';
+	import { TUNING } from './blob.js';
 	import { FOV, LEVELS } from './clouds.js';
 	import { setSkywalk } from './context.js';
+	import { LAB_DEFAULTS } from './lab.js';
 	import CloudSky from './CloudSky.svelte';
 	import LogDialog from './LogDialog.svelte';
+	import Spotlight from './Spotlight.svelte';
 
 	let { children } = $props();
 
@@ -95,6 +98,7 @@
 		sideOf: stopOf,
 		// The camera turns toward the picked spot; the sky eases it there with the depth.
 		onmove: (move) => {
+			travel = move;
 			if (move.dir > 0) {
 				const W = innerWidth || 1;
 				const H = innerHeight || 1;
@@ -109,12 +113,43 @@
 		},
 		// Landed: go on touring, or bring focus to the level's title.
 		onland: (level) => {
+			travel = null;
 			if (tour) scheduleTour();
 			else document.getElementById(`sw-title-${level}`)?.focus({ preventScroll: true });
 		}
 	});
 	const depth = $derived(zoom.level);
 	const stop = $derived(Math.max(0, zoom.side));
+
+	// ---------- the lab ----------
+	// The experiment's choices (lab.js) and the Spring spotlight's tuning (blob.js), switched live
+	// in DialKit's panels, for visitors too. LabDials brings the panels in after the page has
+	// loaded; until then, the defaults.
+	/**
+	 * DialKit's live values, once LabDials has loaded.
+	 * @type {{ lab: object, spring: object } | undefined}
+	 */
+	let dials = $state.raw();
+	/** @param {object} values */
+	const plain = (values) => JSON.parse(JSON.stringify(values));
+	// Plain copies, not DialKit's live proxies: the blob reads its tuning every millisecond it steps.
+	/** @type {import('./lab.js').Lab} */
+	const lab = $derived(dials ? plain(dials.lab) : LAB_DEFAULTS);
+	/** @type {import('./blob.js').Tuning} */
+	const tune = $derived(dials ? plain(dials.spring) : TUNING);
+	const cancelStyle = $derived(lab.cancel);
+	const spotlight = $derived(lab.spotlight);
+	const hudLook = $derived(lab.hud);
+	const dialogLook = $derived(lab.dialog);
+
+	// ---------- the spotlights ----------
+	// Each rail's "you are here" is a thing of its own (Spotlight.svelte), moving with the zoom.
+	/** The move the spotlight travels on; null once landed, so a resize never animates it. */
+	let travel = $state.raw(/** @type {import('#lib/zoom/zoom.js').Move | null} */ (null));
+	// Whether each rail's spotlight has measured its stops: until then the rail lights its own.
+	let inkLit = $state(false);
+	let hudLit = $state(false);
+	const names = STOPS.map((s) => LEVELS[s.depth]);
 
 	onNavigate(() => {
 		if (!tourDriven && tour) setTour(false);
@@ -201,7 +236,6 @@
 	// ---------- sightings (kept for this visit only) ----------
 	/** @type {{ genus: string, species: string, where: string, when: string, notes: string }[]} */
 	const sightings = $state([]);
-	let cancelStyle = $state('back');
 	let error = $state('');
 	let status = $state('');
 	/** @type {LogDialog} */
@@ -240,7 +274,7 @@
 
 <!-- Every level's code is tiny, so it loads as soon as a link to it shows: a zoom by tap, key or
      tour then starts as promptly as one by a hovered click. -->
-<div class="skywalk" data-sveltekit-preload-code="eager" {@attach wheel}>
+<div class="skywalk" data-sveltekit-preload-code="eager" data-dialog={dialogLook} {@attach wheel}>
 	<CloudSky
 		{depth}
 		side={stop}
@@ -267,7 +301,25 @@
 	</main>
 
 	<div class="rails">
-		<nav class="rail frost ui-squircle" aria-label="Depth">
+		<!-- Lab-only: the same stops on HUD glass, to compare with the frosted rail under it. -->
+		<nav class="rail hud-rail ui-squircle" class:lit={hudLit} aria-label="Depth, HUD">
+			<Spotlight
+				at={stop}
+				{names}
+				{travel}
+				mode={spotlight}
+				look={hudLook}
+				{tune}
+				bind:placed={hudLit}
+			/>
+			{#each STOPS as s, i (s.id)}
+				<a class="lv ui-squircle" href={hrefAt(i)} aria-current={stop === i ? 'page' : undefined}>
+					<span>{LEVELS[s.depth]}</span>{#if s.label}<span class="sr-only">: {s.label}</span>{/if}
+				</a>
+			{/each}
+		</nav>
+		<nav class="rail frost ui-squircle" class:lit={inkLit} aria-label="Depth">
+			<Spotlight at={stop} {names} {travel} mode={spotlight} {tune} bind:placed={inkLit} />
 			{#each STOPS as s, i (s.id)}
 				<a class="lv ui-squircle" href={hrefAt(i)} aria-current={stop === i ? 'page' : undefined}>
 					<span>{LEVELS[s.depth]}</span>{#if s.label}<span class="sr-only">: {s.label}</span>{/if}
@@ -339,26 +391,15 @@
 		onsave={saved}
 	/>
 
-	<!-- Lab-only switch for comparing cancel animations. -->
-	<div class="lab-switch frost ui-squircle" role="group" aria-label="Cancel animation">
-		<span class="lab-label">Cancel</span>
-		{#each [['back', 'Back to opener'], ['cancel', 'Into Cancel']] as [key, label] (key)}
-			<button
-				type="button"
-				class="ui-squircle"
-				aria-pressed={cancelStyle === key}
-				data-cuelume-select
-				onclick={() => (cancelStyle = key)}
-			>
-				{label}
-			</button>
-		{/each}
-	</div>
-
 	<p class="sr-only" aria-live="polite">{status}</p>
 </div>
 
 <Cuelume navigate={zoomCue} />
+
+<!-- The lab's panels, loaded once the page is up, so DialKit never holds up its first view. -->
+{#await import('./LabDials.svelte') then { default: LabDials }}
+	<LabDials bind:dials />
+{/await}
 
 <style>
 	.skywalk {
@@ -384,9 +425,16 @@
 		--hud-line: rgba(60, 255, 100, 0.35);
 		--hud-fill: rgba(60, 255, 100, 0.14);
 		--hud-panel: rgba(4, 16, 10, 0.39);
+		/* The dialog's panel over its scrim, as one pane: HUD glass where no scrim dims the sky. */
+		--hud-glass: rgba(3, 13, 8, 0.7);
 		--hud-scrim: rgba(2, 10, 6, 0.5);
 		--hud-glow-soft: rgba(60, 255, 100, 0.18);
 		--hud-faint: rgba(60, 255, 100, 0.45);
+		/* Neutral glass in the HUD, for fields at rest in the quiet dialog. */
+		--hud-calm: rgba(228, 236, 232, 0.92);
+		--hud-calm-faint: rgba(228, 236, 232, 0.5);
+		--hud-calm-line: rgba(228, 236, 232, 0.22);
+		--hud-calm-fill: rgba(228, 236, 232, 0.06);
 		--font-ui: 'B612 Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 		--font-display: 'Signika', 'Trebuchet MS', ui-sans-serif, system-ui, sans-serif;
 		--tile: rgba(255, 255, 255, 0.17);
@@ -428,7 +476,7 @@
 		top: calc(16px + env(safe-area-inset-top, 0px));
 		left: calc(16px + env(safe-area-inset-left, 0px));
 		right: calc(16px + env(safe-area-inset-right, 0px));
-		bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+		bottom: calc(164px + env(safe-area-inset-bottom, 0px));
 		display: grid;
 		place-items: center;
 		pointer-events: none;
@@ -478,7 +526,8 @@
 		max-width: calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
 		display: flex;
 		flex-direction: column;
-		align-items: center;
+		/* Left-aligned, so the HUD rail's stops stand right over the frosted rail's. */
+		align-items: flex-start;
 		gap: 10px;
 	}
 	.rail {
@@ -518,15 +567,41 @@
 	.rail button:active {
 		transform: scale(0.94);
 	}
-	.rail a[aria-current='page'],
+	/* Until the spotlight is placed (before hydration, or without JavaScript) the stop lights itself. */
+	.rail.frost:not(.lit) a[aria-current='page'],
 	.rail button[aria-pressed='true'] {
 		background: var(--ink);
 		color: var(--on-ink);
+	}
+	/* HUD glass, as the dialog's: a dark green pane over a lighter blur, a thin green edge, the names
+	   a little dimmer than the ones the spotlight lights. It does not clip, so the spotlight's glow
+	   blooms past it. */
+	.rail.hud-rail {
+		border: 0.5px solid var(--hud-line);
+		background: var(--hud-glass);
+		color-scheme: dark;
+		-webkit-backdrop-filter: blur(16px);
+		backdrop-filter: blur(16px);
+	}
+	/* The names are labels, so they are lit as the dialog's labels are (--hud at 85%), not dimmed as
+	   its placeholders are: 4.9:1 on this glass over the brightest sky, where 45% read at 2.5:1. */
+	.rail.hud-rail a {
+		color: color-mix(in srgb, var(--hud) 85%, transparent);
+	}
+	.rail.hud-rail:not(.lit) a[aria-current='page'] {
+		color: var(--hud);
+		text-shadow: 0 0 6px var(--hud-glow);
+		box-shadow:
+			inset 0 0 0 1px var(--hud),
+			0 0 12px var(--hud-glow);
 	}
 	.rail a:focus-visible,
 	.rail button:focus-visible {
 		outline: 2px solid var(--focus);
 		outline-offset: 2px;
+	}
+	.rail.hud-rail a:focus-visible {
+		outline-color: var(--hud);
 	}
 	.rail .sep {
 		flex: none;
@@ -553,47 +628,6 @@
 	.rail .ic {
 		display: flex;
 	}
-	/* Lab-only switch for comparing cancel animations. */
-	.lab-switch {
-		position: fixed;
-		top: calc(16px + env(safe-area-inset-top, 0px));
-		right: calc(16px + env(safe-area-inset-right, 0px));
-		display: flex;
-		align-items: center;
-		gap: 2px;
-		padding: 4px;
-		--round: 14px;
-		--squircle: 22px;
-	}
-	.lab-label {
-		padding: 0 8px;
-		font-size: 11px;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--ink-mute);
-	}
-	.lab-switch button {
-		height: 36px;
-		padding: 0 10px;
-		border: 0;
-		--round: 10px;
-		--squircle: 16px;
-		background: transparent;
-		color: var(--ink);
-		font: 400 12px/1 var(--font-ui);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		white-space: nowrap;
-		cursor: pointer;
-	}
-	.lab-switch button[aria-pressed='true'] {
-		background: var(--ink);
-		color: var(--on-ink);
-	}
-	.lab-switch button:focus-visible {
-		outline: 2px solid var(--focus);
-		outline-offset: 2px;
-	}
 	.sr-only {
 		position: absolute;
 		width: 1px;
@@ -611,10 +645,6 @@
 		}
 		:where(.panel) :global(p) {
 			font-size: 18px;
-		}
-		/* On phones the panel would reach under the switch, so the panel area starts below it. */
-		.stage {
-			top: calc(70px + env(safe-area-inset-top, 0px));
 		}
 	}
 	@media (max-width: 420px) {

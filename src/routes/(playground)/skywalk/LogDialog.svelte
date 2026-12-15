@@ -1,12 +1,13 @@
 <!--
 	Log a sighting: the HUD dialog experiment. It grows out of the button that opened it: 0-250 ms
 	the shape travels to the dialog's place and goes dark, still with the button's ink outline;
-	250-500 ms the frame turns HUD green and glows while the content fades in. The overlay only dims
-	to its resting tint.
+	250-500 ms the outline fades away while the content fades in. The overlay only dims to its
+	resting tint. At rest the dialog is its dark glass alone, with no edge and no glow: the rails'
+	spotlights are what glows.
 
-	Ways out. Save files the dialog back into the button that opened it (green to ink, then home).
-	Cancel and Escape use `cancelStyle`:
-	  back:   the opening in reverse: glow off and edge to ink, content fades, then the frame travels
+	Ways out. Save files the dialog back into the button that opened it (its ink outline back, then
+	home). Cancel and Escape use `cancelStyle`:
+	  back:   the opening in reverse: the ink outline returns, content fades, then the frame travels
 	          back into the button that opened it (500 ms);
 	  cancel: the frame shrinks onto the Cancel button, which shines like a pressed HUD nest, then
 	          fades.
@@ -42,7 +43,7 @@
 	let notesInput;
 	/** @type {HTMLElement | undefined} */
 	let cancelBtn = $state();
-	/** Edge and glow layers: each one only ever fades, which the compositor does without repainting. */
+	/** The ink outline and the shine: each only ever fades, which the compositor does without repainting. */
 	/** @type {Record<string, HTMLElement>} */
 	const layers = {};
 
@@ -88,7 +89,7 @@
 		morph.stop();
 		closing = false;
 		opener = from;
-		dlg.classList.remove('inked', 'scrim-out', 'scrim-out-hold', 'scrim-out-back');
+		dlg.classList.remove('scrim-out', 'scrim-out-hold', 'scrim-out-back');
 		if (!reduce.current) dlg.classList.add('scrim-in');
 		dlg.showModal();
 		open = true;
@@ -100,52 +101,41 @@
 		const to = boxOf(dlg);
 		const start = boxOf(from);
 		const pad = getComputedStyle(dlg).padding;
-		dlg.classList.add('inked');
-		// Ink edge throughout; the green edge and its glow fade in over it in the second half.
-		const lightUp = [
-			{ opacity: 0 },
-			{ opacity: 0, offset: 0.5, easing: EASE_FILL },
-			{ opacity: 1 }
-		];
+		// The button's ink outline travels with it, and fades away in the second half.
+		const inkOut = [{ opacity: 1 }, { opacity: 1, offset: 0.5, easing: EASE_FILL }, { opacity: 0 }];
 		const contentIn = [
 			{ opacity: 0 },
 			{ opacity: 0, offset: 0.52, easing: EASE_FILL },
 			{ opacity: 1, offset: 0.85 },
 			{ opacity: 1 }
 		];
-		morph
-			.run(
-				[
-					{
-						...start,
-						padding: '0px',
-						backgroundColor: PANEL_CLEAR,
-						backdropFilter: 'blur(0px)',
-						easing: EASE_OUT
-					},
-					{
-						...to,
-						padding: pad,
-						backgroundColor: PANEL,
-						backdropFilter: 'blur(16px)',
-						offset: 0.5
-					},
-					{ ...to, padding: pad, backgroundColor: PANEL, backdropFilter: 'blur(16px)' }
-				],
-				500,
-				[...layered({ edge: lightUp, glow: lightUp }), [form, contentIn]]
-			)
-			.then((done) => {
-				// Cut short, the move that cut in keeps its own edge.
-				if (done) dlg.classList.remove('inked');
-			});
+		morph.run(
+			[
+				{
+					...start,
+					padding: '0px',
+					backgroundColor: PANEL_CLEAR,
+					backdropFilter: 'blur(0px)',
+					easing: EASE_OUT
+				},
+				{
+					...to,
+					padding: pad,
+					backgroundColor: PANEL,
+					backdropFilter: 'blur(16px)',
+					offset: 0.5
+				},
+				{ ...to, padding: pad, backgroundColor: PANEL, backdropFilter: 'blur(16px)' }
+			],
+			500,
+			[...layered({ ink: inkOut }), [form, contentIn]]
+		);
 	}
 
 	/** @param {string} mode home, back or cancel */
 	const close = (mode) => {
 		if (!dlg.open || closing) return;
 		morph.stop();
-		dlg.classList.remove('inked');
 		if (reduce.current) {
 			dlg.close();
 			return;
@@ -174,9 +164,10 @@
 				{ ...lit, offset: 0.4, easing: EASE_IN },
 				{ ...homeBox, ...flat, backgroundColor: PANEL_CLEAR }
 			];
-			const off = [{ opacity: 1, easing: EASE_FILL }, { opacity: 0, offset: 0.4 }, { opacity: 0 }];
-			layerFrames = { edge: off, glow: off };
-			dlg.classList.add('inked');
+			// The ink outline returns as it leaves, so it lands as the button.
+			layerFrames = {
+				ink: [{ opacity: 0, easing: EASE_FILL }, { opacity: 1, offset: 0.4 }, { opacity: 1 }]
+			};
 		} else if (mode === 'back') {
 			// Every keyframe, offset and easing of the opening, mirrored.
 			ms = 500;
@@ -187,13 +178,9 @@
 				{ ...lit, offset: 0.5, easing: EASE_BACK_TRAVEL },
 				{ ...homeBox, ...flat, backgroundColor: PANEL_CLEAR }
 			];
-			const off = [
-				{ opacity: 1, easing: EASE_BACK_FADE },
-				{ opacity: 0, offset: 0.5 },
-				{ opacity: 0 }
-			];
-			layerFrames = { edge: off, glow: off };
-			dlg.classList.add('inked');
+			layerFrames = {
+				ink: [{ opacity: 0, easing: EASE_BACK_FADE }, { opacity: 1, offset: 0.5 }, { opacity: 1 }]
+			};
 			fade = [
 				{ opacity: 1 },
 				{ opacity: 1, offset: 0.15, easing: EASE_BACK_FADE },
@@ -209,16 +196,8 @@
 				{ ...cancelBox, ...flat, backgroundColor: LIT, offset: 0.72, easing: EASE_FILL },
 				{ ...cancelBox, ...flat, backgroundColor: LIT_CLEAR }
 			];
-			// Green edge until the shine, then out; the glow hands over to the brighter shine as the
-			// frame lands.
+			// No outline on the way: the shine flashes up as the frame lands.
 			layerFrames = {
-				edge: [{ opacity: 1 }, { opacity: 1, offset: 0.72, easing: EASE_FILL }, { opacity: 0 }],
-				glow: [
-					{ opacity: 1 },
-					{ opacity: 1, offset: 0.6, easing: EASE_FILL },
-					{ opacity: 0, offset: 0.72 },
-					{ opacity: 0 }
-				],
 				shine: [
 					{ opacity: 0 },
 					{ opacity: 0, offset: 0.6, easing: EASE_FILL },
@@ -235,7 +214,7 @@
 			closing = false;
 			if (!done) return;
 			dlg.close();
-			dlg.classList.remove('inked', 'scrim-in', 'scrim-out', 'scrim-out-hold', 'scrim-out-back');
+			dlg.classList.remove('scrim-in', 'scrim-out', 'scrim-out-hold', 'scrim-out-back');
 		});
 	};
 
@@ -276,10 +255,8 @@
 	}}
 	onclose={() => (open = false)}
 >
-	<span class="dlg-layer dlg-glow" bind:this={layers.glow} aria-hidden="true"></span>
 	<span class="dlg-layer dlg-shine" bind:this={layers.shine} aria-hidden="true"></span>
 	<span class="dlg-layer dlg-ink" bind:this={layers.ink} aria-hidden="true"></span>
-	<span class="dlg-layer dlg-edge" bind:this={layers.edge} aria-hidden="true"></span>
 	<form method="dialog" bind:this={form} onsubmit={save} oninvalidcapture={refused}>
 		<span class="eyebrow">{title}</span>
 		<h2 id="sw-logtitle">Log a sighting</h2>
@@ -339,8 +316,8 @@
 		font-family: var(--font-ui);
 		-webkit-backdrop-filter: blur(16px);
 		backdrop-filter: blur(16px);
-		/* The edge and glow are drawn by the layers below, so they fade without repainting. The form scrolls instead of
-		   the dialog, so nothing clips the glow. */
+		/* The ink outline and the Cancel shine are drawn by the layers below, so they fade without repainting.
+		   The form scrolls instead of the dialog, so nothing clips the shine. */
 		overflow: visible;
 	}
 	.hud-dlg:global([open]) {
@@ -356,14 +333,6 @@
 		pointer-events: none;
 		z-index: 0;
 	}
-	/* Glowing frame: a tight bright halo, a wider soft one, and a faint inner glow along the edge. */
-	.dlg-glow {
-		box-shadow:
-			0 0 3px var(--hud),
-			0 0 14px var(--hud-glow),
-			0 0 40px var(--hud-glow-soft),
-			inset 0 0 12px var(--hud-glow-soft);
-	}
 	/* The flash when the frame lands on Cancel. */
 	.dlg-shine {
 		opacity: 0;
@@ -372,16 +341,10 @@
 			0 0 20px rgba(60, 255, 100, 0.6),
 			0 0 44px rgba(60, 255, 100, 0.3);
 	}
-	/* Ink edge under the green one: fading the green over it gives the same colour change as animating the border. */
+	/* The opener's ink outline, shown only while the dialog travels to or from its button. */
 	.dlg-ink {
 		opacity: 0;
 		border: 1px solid var(--ink);
-	}
-	.hud-dlg:global(.inked) .dlg-ink {
-		opacity: 1;
-	}
-	.dlg-edge {
-		border: 1px solid var(--hud);
 	}
 	/* The script toggles these classes, so they are global to survive Svelte's unused-selector pruning.
 	   Overlay fades run as CSS animations on ::backdrop (script cannot animate ::backdrop in every browser). */
@@ -505,6 +468,41 @@
 	input::-webkit-calendar-picker-indicator {
 		filter: invert(72%) sepia(90%) saturate(600%) hue-rotate(70deg);
 		cursor: pointer;
+	}
+	/* Quiet (the lab's Dialog choice, in DialKit's Skywalk lab panel): a field is neutral glass until
+	   it is focused, and turns HUD green there. The labels stay green: they are the HUD's symbology,
+	   the fields are where you act. */
+	:global(.skywalk[data-dialog='quiet']) input,
+	:global(.skywalk[data-dialog='quiet']) textarea {
+		border-color: var(--hud-calm-line);
+		background: var(--hud-calm-fill);
+		color: var(--hud-calm);
+		transition:
+			border-color 160ms ease,
+			background-color 160ms ease,
+			color 160ms ease;
+	}
+	:global(.skywalk[data-dialog='quiet']) input::placeholder,
+	:global(.skywalk[data-dialog='quiet']) textarea::placeholder {
+		color: var(--hud-calm-faint);
+		transition: color 160ms ease;
+	}
+	:global(.skywalk[data-dialog='quiet']) input::-webkit-calendar-picker-indicator {
+		filter: invert(88%);
+		transition: filter 160ms ease;
+	}
+	:global(.skywalk[data-dialog='quiet']) input:focus,
+	:global(.skywalk[data-dialog='quiet']) textarea:focus {
+		border-color: var(--hud-line);
+		background: var(--hud-fill);
+		color: var(--hud);
+	}
+	:global(.skywalk[data-dialog='quiet']) input:focus::placeholder,
+	:global(.skywalk[data-dialog='quiet']) textarea:focus::placeholder {
+		color: var(--hud-faint);
+	}
+	:global(.skywalk[data-dialog='quiet']) input:focus::-webkit-calendar-picker-indicator {
+		filter: invert(72%) sepia(90%) saturate(600%) hue-rotate(70deg);
 	}
 	.dlg-actions {
 		margin-top: 12px;
