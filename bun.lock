@@ -14,6 +14,7 @@
         "@vercel/analytics": "2.1.0-canary.6",
         "@vercel/speed-insights": "^2.1.1",
         "cuelume": "^0.2.10",
+        "dialkit": "3",
         "tailwindcss": "^4.3.5",
         "three": "^0.187.0",
       },
@@ -360,6 +361,7 @@
 
     "devalue": ["devalue@6.0.4", "", {}, "sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA=="],
 
+    "dialkit": ["dialkit@3.0.0", "", { "peerDependencies": { "lit": ">=3.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "solid-js": ">=1.6.0", "svelte": ">=5.8.0", "vite": "^5.4.12 || >=6.0.9", "vue": ">=3.3.0" }, "optionalPeers": ["lit", "react", "react-dom", "solid-js", "svelte", "vite", "vue"], "bin": { "dialkit": "dist/writer/cli.js" } }, "sha512-SrlN/yQDbC8ZPjbmd6xGKgmL2Z6D0zC2DgF/WNBR7uPqzvdF32lX3VFwzr1nZddD4v4jnbo7y3W3T95sDN9eyQ=="],
 
     "diet-sprite": ["diet-sprite@0.0.1", "", {}, "sha512-zSHI2WDAn1wJqJYxcmjWfJv3Iw8oL9reQIbEyx2x2/EZ4/qmUTIo8/5qOCurnAcq61EwtJJaZ0XTy2NRYqpB5A=="],
 

@@ -3,11 +3,14 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import adapter from '@sveltejs/adapter-vercel';
 import tailwindcss from '@tailwindcss/vite';
 import { threlteStudio } from '@threlte/studio/vite';
+import { dialkit } from 'dialkit/vite';
 
 export default defineConfig(({ command }) => ({
 	plugins: [
 		// The Studio plugin backs the in-browser editor, which only runs in dev.
 		...(command === 'serve' ? [threlteStudio()] : []),
+		// DialKit's Save: writes values tuned in its panel back to source. Dev only, like the panel.
+		...(command === 'serve' ? dialkit() : []),
 		tailwindcss(),
 		sveltekit({
 			adapter: adapter({

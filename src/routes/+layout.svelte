@@ -43,3 +43,13 @@
 </svelte:head>
 
 {@render children()}
+
+<!-- DialKit's panel, in dev only, imported on demand: it tunes, live, the values a page registers
+     with createDialKit, and takes no room on a page that registers none. Closed until asked for,
+     top right. Not on a page whose load data says it mounts its own (Skywalk, whose panels are for
+     visitors too). The condition stays in the markup, so a production build drops it whole. -->
+{#if import.meta.env.DEV && page.data.ownsDialRoot !== true}
+	{#await import('dialkit/svelte') then { DialRoot }}
+		<DialRoot position="top-right" defaultOpen={false} />
+	{/await}
+{/if}
