@@ -16,7 +16,7 @@ Peers who come for the Garage itself (developers and designers interested in the
 
 The personal site and public research notebook of Andriy Tyurnikov, web developer in Kyiv, Ukraine.
 
-Success means work: contracts, jobs or collaborations that come from people who found Andriy here. The work sought is **full-stack product development**: whole products across the stack (Rails, Node, SvelteKit, PostgreSQL and the rest of the list on About). The ergonomic-web research is the evidence of craft behind that offer, not the offer itself. Spreading the ideas, turning experiments into installable tools, and keeping a record of the research were offered as success measures and not selected. They may happen, but the site is not judged by them.
+Success means work: contracts, jobs or collaborations that come from people who found Andriy here. The work sought is **full-stack product development**: whole products across the stack (Rails, Node, SvelteKit, PostgreSQL). The ergonomic-web research is the evidence of craft behind that offer, not the offer itself. Spreading the ideas, turning experiments into installable tools, and keeping a record of the research were offered as success measures and not selected. They may happen, but the site is not judged by them.
 
 ## Positioning
 
@@ -51,7 +51,7 @@ Device tiers are inferred from screen size (turned to the window's orientation),
 - Article images in `static/images/`: `balance`, `center`, `garage`, `glowing-ice`.
 - Contact: email, phone, GitHub, LinkedIn, X and Telegram, all on the home page.
 - Friends in Craft: real people with links, grouped by field (radial and zoom UIs, mobile and AR/VR, Web3 and DeFi, Ruby on Rails).
-- Skills: the keyword list on About.
+- Skills: the home page's facts line, Rails · Node.js · SvelteKit · PostgreSQL. About's keyword list was removed as noise (user, 2026-12-17); don't bring it back.
 - The working Garage articles and playground experiments themselves are the strongest evidence.
 - 3D model, on the `3d-depth-scenes` branch only: `static/models/embody.glb` (Herman Miller Embody, the chair in `/3d/matrix`, pipeline in `scripts/embody/`). Andriy reports permission from Herman Miller to use and modify its product models. Whether that covers redistribution through a public repository is unconfirmed. Ask before adding other Herman Miller or MillerKnoll models.
 - **Absent, never fabricate:** testimonials, client names or logos, case studies, employment history, rates, availability, and usage or adoption numbers.

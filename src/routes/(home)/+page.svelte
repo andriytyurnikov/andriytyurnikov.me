@@ -9,7 +9,7 @@
 	// never fluid: legends are set at 4rem, as a sign standard fixes its legend height, and
 	// step down by whole steps only where their words would overrun their room.
 
-	// The stack as facts, the names About uses (PRODUCT.md: the work sought is full-stack).
+	// The stack as facts (PRODUCT.md: the work sought is full-stack).
 	const STACK = ['Rails', 'Node.js', 'SvelteKit', 'PostgreSQL'];
 
 	// Each way to reach him is named by its medium; the address itself is one copy away.

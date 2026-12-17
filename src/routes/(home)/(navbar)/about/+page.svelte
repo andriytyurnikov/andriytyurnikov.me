@@ -3,28 +3,6 @@
 	import { linkAttrs, opensTab, rowArrow } from '#lib/sign/links.js';
 	import CopyCell from '#lib/sign/CopyCell.svelte';
 
-	const stack = [
-		'Heroku',
-		'AWS',
-		'Docker',
-		'Rails',
-		'Node.js',
-		'SvelteKit',
-		'Svelte',
-		'React',
-		'Bootstrap',
-		'Tailwind',
-		'Ruby',
-		'JavaScript',
-		'TypeScript',
-		'MySQL',
-		'PostgreSQL',
-		'Redis',
-		'ElasticSearch',
-		'REST API',
-		'GraphQL'
-	];
-
 	// The ways out, numbered as a station's exits. Ways to reach him are named by their medium;
 	// the address itself is one copy away.
 	const exits = [
@@ -47,15 +25,6 @@
 
 	<p class="legend">Web enthusiast, generalist, tweaker.</p>
 	<p class="interests">Interested in web, typography, interfaces, systems.</p>
-
-	<section class="stack" aria-labelledby="stack-label">
-		<h2 class="stack-label" id="stack-label">Stack</h2>
-		<ul class="stack-list">
-			{#each stack as item (item)}
-				<li class="stack-item">{item}</li>
-			{/each}
-		</ul>
-	</section>
 
 	<nav class="exits" aria-label="Exits">
 		<ol>
@@ -80,8 +49,8 @@
 
 <style>
 	/*
-	 * About as a station exit board (DESIGN.md): the facts first, who he is, what interests
-	 * him and the whole stack, then numbered ways out to work together.
+	 * About as a station exit board (DESIGN.md): the facts first, who he is and what interests
+	 * him, then numbered ways out to work together.
 	 */
 	.about {
 		--edge: 1.875rem;
@@ -89,28 +58,24 @@
 		--exit-gap: 1.25rem;
 
 		/*
-		 * Height budget: the board stands 37.75rem to its closing rule plus air, under a top
+		 * Height budget: the board stands 22.75rem to its closing rule plus air, under a top
 		 * bar on laptops and up. On a shorter landscape screen it gives way in order, each
 		 * stage starting where the previous one ends: (1) the space between the bands (up to
-		 * 2.75rem); (2) the stack's pitch, 2.125rem down to 1.825rem; (3) the exits' pitch,
-		 * 4rem down to 2.75rem, their tiles to 2.125rem; (4) the stack takes five columns
-		 * instead of four. Past that the page scrolls. Lettering never shrinks to fit; an exit's
-		 * figure is part of its tile and keeps its proportion to it.
+		 * 2.125rem); (2) the exits' pitch, 4rem down to 2.75rem, their tiles to 2.125rem. Past
+		 * that the page scrolls. Lettering never shrinks to fit; an exit's figure is part of
+		 * its tile and keeps its proportion to it.
 		 */
 		--bar: 0rem;
-		--need: calc(var(--bar) + 37.75rem);
+		--need: calc(var(--bar) + 22.75rem);
 		--short: max(0rem, var(--need) - 100dvh);
-		--give-space: min(var(--short), 2.75rem);
-		--give-stack: clamp(0rem, var(--short) - 2.75rem, 1.5rem);
-		--give-exits: clamp(0rem, var(--short) - 4.25rem, 3.75rem);
-		/* Stage 4 narrows the columns by exactly what a fifth one needs (a step, not a slide). */
-		--give-columns: max(0rem, min((100cqi + 2rem) / 20, (var(--short) - 8rem) * 1000));
+		--give-space: min(var(--short), 2.125rem);
+		--give-exits: clamp(0rem, var(--short) - 2.125rem, 3.75rem);
 
 		container-type: inline-size;
 		flex: 1;
 		/* The left inset clears a landscape notch; on the right the rail already does. Below
 		   the board, the budget's air (but see room-below). */
-		padding: calc(2.25rem - var(--give-space) * 0.3636) max(var(--edge), (100% - 80rem) / 2)
+		padding: calc(2.25rem - var(--give-space) * 0.4706) max(var(--edge), (100% - 80rem) / 2)
 			1.125rem max(var(--edge), env(safe-area-inset-left), (100% - 80rem) / 2);
 		font-weight: 700;
 	}
@@ -137,8 +102,6 @@
 
 	.legend,
 	.interests,
-	.stack-label,
-	.stack-item,
 	.exit-figure,
 	.exit-label {
 		text-box: trim-both cap alphabetic;
@@ -159,7 +122,7 @@
 	}
 
 	.interests {
-		margin-top: calc(1.6875rem - var(--give-space) * 0.2045);
+		margin-top: calc(1.6875rem - var(--give-space) * 0.2647);
 		font-size: 1.25rem;
 		letter-spacing: -0.01em;
 		line-height: 1.2;
@@ -208,38 +171,6 @@
 		}
 	}
 
-	/* Stack: the nineteen names in ruled columns, read down each column */
-	.stack {
-		margin-top: calc(1.875rem - var(--give-space) * 0.2273);
-		padding-top: 0.8125rem;
-		border-top: var(--rule) solid var(--paint);
-	}
-
-	.stack-label {
-		font-size: 1.625rem;
-	}
-
-	/* Four columns at any width (five as the budget's last stage), two on a phone. */
-	.stack-list {
-		margin-top: 0.375rem;
-		columns: calc((100cqi - 6rem) / 4 - 0.5rem - var(--give-columns));
-		column-gap: 2rem;
-	}
-
-	@container (width < 30rem) {
-		.stack-list {
-			columns: calc((100cqi - 2rem) / 2 - 0.5rem);
-		}
-	}
-
-	.stack-item {
-		break-inside: avoid;
-		padding: calc(0.6875rem - var(--give-stack) / 5) 0 0.5rem;
-		border-bottom: var(--rule) solid var(--paint);
-		font-size: 1.125rem;
-		font-weight: 650;
-	}
-
 	/* Exits: numbered ruled rows. A way to reach him also carries a copy cell (CopyCell), a
 	   square as tall as the row, just before its arrow. */
 	.exits {
@@ -248,7 +179,7 @@
 		--copy-size: var(--exit-row);
 		--copy-end: calc(1.625rem + var(--exit-gap));
 
-		margin-top: calc(1.6875rem - var(--give-space) * 0.2045);
+		margin-top: calc(1.6875rem - var(--give-space) * 0.2647);
 		border-top: var(--rule) solid var(--paint);
 	}
 

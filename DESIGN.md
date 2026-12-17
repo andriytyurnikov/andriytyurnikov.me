@@ -125,18 +125,6 @@ typography:
     fontWeight: 650
     lineHeight: 1
     letterSpacing: 'normal'
-  stack-label:
-    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
-    fontSize: '1.625rem'
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: 'normal'
-  stack-item:
-    fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
-    fontSize: '1.125rem'
-    fontWeight: 650
-    lineHeight: 1
-    letterSpacing: 'normal'
   exit-label:
     fontFamily: "'Inter Tight', 'Inter Tight Fallback', sans-serif"
     fontSize: '1.625rem'
@@ -184,9 +172,7 @@ spacing:
   exit-row: '4rem'
   exit-row-min: '2.75rem'
   exit-tile-min: '2.125rem'
-  stack-row: '2.125rem'
-  stack-row-min: '1.825rem'
-  exit-board: '37.75rem'
+  exit-board: '22.75rem'
 components:
   destination-row:
     backgroundColor: '{colors.enamel}'
@@ -301,10 +287,6 @@ components:
   interests-line:
     textColor: '{colors.paint}'
     typography: '{typography.interests}'
-  stack-item:
-    textColor: '{colors.paint}'
-    typography: '{typography.stack-item}'
-    height: '{spacing.stack-row}'
   exit-row:
     backgroundColor: '{colors.enamel}'
     textColor: '{colors.paint}'
@@ -337,7 +319,7 @@ The density is low and the hierarchy blunt: a slim station band, then two direct
 
 The same sign carries on past the front door. The Garage is a platform departure board: the platform's name at sign scale beside its pictogram tile, then ruled departure rows that each say what the experiment proves. Every page inside the site wears a thin navbar in the same paint and rules, with the current destination as an inverted cell.
 
-Friends in Craft is an interchange's connections panel: each field of craft is a line, shown as an inverted badge, and the people in it are the destinations it reaches, every one of them off the site. About is a station's exit board: who he is at sign scale, what interests him, the whole stack in ruled columns, then numbered exits to work together.
+Friends in Craft is an interchange's connections panel: each field of craft is a line, shown as an inverted badge, and the people in it are the destinations it reaches, every one of them off the site. About is a station's exit board: who he is at sign scale, what interests him, then numbered exits to work together.
 
 **Key Characteristics:**
 
@@ -376,7 +358,7 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 - **Destination** (650, 1.5rem max, line-height 1, -0.005em): row labels. All rows on a panel share one fixed size, 1.5rem, stepping to 1.25rem below a 17.45rem column and 1.125rem below 14.9rem, where the longest, "Research, in progress", would no longer fit beside its arrow. (Connection names on Friends take this size and weight but may condense by fixed steps in a crowded row; see Name Cell.)
 - **Name** (700, 1.375rem, -0.01em): the station band's name.
 - **Offer** (500, 1.375rem): the band's role and place, at the name's size and lighter, on the name's line. Short of room it drops under the name, then splits at its dash, which is then dropped, never left hanging (user, 2026-10-11, from the critique: the offer had been the smallest text on the page).
-- **Facts** (500, 1.125rem): the stack under the offer, "Rails · Node.js · SvelteKit · PostgreSQL", the names About uses, between spaced middle dots.
+- **Facts** (500, 1.125rem): the stack under the offer, "Rails · Node.js · SvelteKit · PostgreSQL", between spaced middle dots.
 - **Platform Legend** (700, 5.5rem max, line-height 1, -0.02em, nowrap): the Garage's visible heading ("My garage") beside its tile, the largest of fixed sizes 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5 or 5.5rem whose line fits its room beside the tile. Thresholds are "My garage"'s measured 4.681em × the size plus a hair: 9.55, 11.9, 14.3, 16.65, 19.05, 21.45, 23.8 and 26.2rem of room. Its 1.75rem floor stays above the compact row titles (1.375rem). The first exception to the Legend Height Rule.
 - **Row Title** (700, 1.625rem, -0.005em): departure-row titles on the Garage board; 1.375rem in the compact board.
 - **Row Claim** (500, 1.25rem, line-height 1.3, `text-wrap: pretty`): the one line on what an experiment proves; 1rem in the compact board.
@@ -386,8 +368,6 @@ Two colours, both achromatic: enamel and paint. There is no accent.
 - **Connection Name** (650, 1.5rem, letter-spacing normal; 1.375rem on phones): the people on the Friends board. In a crowded row they condense by whole eighths to share one line, never below 1.125rem.
 - **Exit Legend** (700, 4, 3.5, 3, 2.5 or 2.25rem, line-height 1.05, -0.02em, `text-wrap: balance`): About's opening line ("Web enthusiast, generalist, tweaker."), the largest size whose line fits the board; rather than go below 2.25rem it wraps (on phones).
 - **Interests** (700, 2, 1.75, 1.5 or 1.25rem, line-height 1.2, -0.01em, balanced): the line under the exit legend, the largest size whose line fits; below that it wraps at 1.25rem.
-- **Stack Label** (700, 1.625rem): the "Stack" heading over the stack columns.
-- **Stack Item** (650, 1.125rem): one technology per ruled cell.
 - **Exit Label** (700, 1.625rem): exit rows; one size for all, stepping down by eighths only on a board too narrow for "Telegram" beside its tile, copy cell and arrow (below about 19rem).
 - **Exit Numeral** (700, 2rem, tabular figures): the figure in an exit's numeral tile, 0.6957 × the tile (2rem in 2.875rem) at every budget stage.
 
@@ -425,9 +405,9 @@ Every text line box is trimmed to cap height and alphabetic baseline (`text-box:
 
 **Compact Friends.** In portrait, or at 506px or less on either axis, the budget is off and the page scrolls. The edge is 1.25rem and the top padding 1.5rem; the tile is clamp(3.5rem, 13cqi, 5rem) with a 1rem gap, centred beside the legend; the board starts 1.25rem below. Badges and name cells are 2.75rem (44px), badges 1.25rem and names 1.375rem, and names do not condense.
 
-**About board.** One column inside the `measure`, side margin `edge`, 2.25rem above; below it the budget's air (1.125rem), with the room below as on the Garage board. Exit legend, then interests 1.6875rem below, then the stack block 1.875rem below (a rule, 0.8125rem, the "Stack" label, 0.375rem, the columns), then the exits 1.6875rem below, ruled full width. Stack items are CSS columns 2rem apart, read down each column, each item over its own rule on a 2.125rem pitch (`stack-row`): four columns at any width, two below a 30rem board, five only as the budget's last stage. Exit rows run on a 4rem pitch (`exit-row`): 0.5rem block padding around a 2.875rem numeral tile, then the rule.
+**About board.** One column inside the `measure`, side margin `edge`, 2.25rem above; below it the budget's air (1.125rem), with the room below as on the Garage board. Exit legend, then interests 1.6875rem below, then the exits 1.6875rem below, ruled full width. Exit rows run on a 4rem pitch (`exit-row`): 0.5rem block padding around a 2.875rem numeral tile, then the rule.
 
-**About height budget.** The board needs the bar plus 37.75rem (`exit-board`). On a shorter landscape screen it gives way in order: (1) the spacing between the bands (up to 2.75rem); (2) the stack pitch, 2.125rem down to 1.825rem (`stack-row-min`); (3) the exits pitch, 4rem down to 2.75rem (`exit-row-min`), the tiles 2.875rem down to 2.125rem (`exit-tile-min`), their figures stepping with them; (4) the stack takes five columns instead of four (a step, not a slide). Past that the page scrolls. In portrait, or at 506px or less on either axis, the budget is off: the edge is 1.25rem, the top padding 1.5rem, and exit tiles 2.75rem (44px) with a 1rem gap. An exit's figure is part of its tile, but it is still lettering, so it steps rather than scales (the No Fluid Type Rule): 2rem in a tile of 2.7rem or more, 1.75rem from 2.4rem, else 1.5rem.
+**About height budget.** The board needs the bar plus 22.75rem (`exit-board`). On a shorter landscape screen it gives way in order: (1) the spacing between the bands (up to 2.125rem); (2) the exits pitch, 4rem down to 2.75rem (`exit-row-min`), the tiles 2.875rem down to 2.125rem (`exit-tile-min`), their figures stepping with them. Past that the page scrolls. In portrait, or at 506px or less on either axis, the budget is off: the edge is 1.25rem, the top padding 1.5rem, and exit tiles 2.75rem (44px) with a 1rem gap. An exit's figure is part of its tile, but it is still lettering, so it steps rather than scales (the No Fluid Type Rule): 2rem in a tile of 2.7rem or more, 1.75rem from 2.4rem, else 1.5rem.
 
 **Navbar placements.** The shell places the bar where the ergonomic research puts it, and the sign world only sets its size and lettering:
 
@@ -535,10 +515,6 @@ About's ways out: an ordered list in `<nav aria-label="Exits">`, full-width rule
 - **Numeral tile:** a paint square, enamel figure in Exit Numeral type (0.6957 × tile, tabular). Tiles give 2.875rem → 2.125rem under the budget; 2.75rem on phones.
 - **Hover / Focus:** the row inverts flush with the rules, exactly as the Destination Row, whether its link or its copy cell is pointed at or focused; the tile merges into the panel, and the tile and label step `inset` (0.375rem) right while the arrow steps 0.375rem in from the right. No separate outline.
 - **Arrow:** by the Leaving Rule: the Email and Telegram exits end in ↗ (Telegram opens a new tab), the "My garage" exit in →.
-
-### Stack Columns
-
-About's stack: a rule, the "Stack" label, then the items in CSS columns, read down each column (column-major), each Stack Item over its own short rule on a 2.125rem pitch. Four columns at any width, two below a 30rem board, five only as the budget's last stage. Static; nothing here is a link.
 
 ### Navbar
 
