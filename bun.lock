@@ -22,7 +22,7 @@
         "@eslint/compat": "^2.1.1",
         "@eslint/js": "^10.0.1",
         "@playwright/test": "^1.66.0",
-        "@sveltejs/kit": "github:andriytyurnikov/kit#bc57803d532d9f047f3436c996a1339e09f1a9da",
+        "@sveltejs/kit": "github:andriytyurnikov/kit#5eb36c727da47b8083349a0d94495a6b72cad1fe",
         "@sveltejs/ts-content-mapper": "^0.2.1",
         "@sveltejs/vite-plugin-svelte": "^7.3.3",
         "@types/bun": "^1.4.5",
@@ -177,7 +177,7 @@
 
     "@sveltejs/adapter-vercel": ["@sveltejs/adapter-vercel@7.0.5", "", { "dependencies": { "@vercel/nft": "^1.10.2" }, "peerDependencies": { "@sveltejs/kit": "^3.0.0-next.0" } }, "sha512-k9SvvLjksmBcBct++y0lO2sHTtSnrDLKpTR31asmWASIyxy4CRQDnYtbqKU6KdI4//shERaTWFCmm2jG+KToYg=="],
 
-    "@sveltejs/kit": ["@sveltejs/kit@github:andriytyurnikov/kit#bc57803", { "dependencies": { "@jridgewell/trace-mapping": "^0.3.31", "@rolldown/pluginutils": "^1.0.1", "@standard-schema/spec": "^1.1.0", "cookie": "^2.0.1", "devalue": "^6.0.4", "esm-env": "^1.2.2", "magic-string": "^1.2.3", "mrmime": "^2.0.1", "sirv": "^3.0.2" }, "peerDependencies": { "@opentelemetry/api": "^1.0.0", "@sveltejs/vite-plugin-svelte": "^7.0.0", "svelte": "^5.57.1", "typescript": "^6.0.0 || ^7.1.0", "vite": "^8.0.12" }, "optionalPeers": ["@opentelemetry/api", "typescript"], "bin": { "svelte-kit": "svelte-kit.js" } }, "andriytyurnikov-kit-bc57803", "sha512-CFrfeiGzY8we/qir8VI/pdSuSvwnFp9J6nVXi++uxTOkNQEANghyX8hzxt0htezJKxjqvdRMqq80r0mezH736w=="],
+    "@sveltejs/kit": ["@sveltejs/kit@github:andriytyurnikov/kit#5eb36c7", { "dependencies": { "@jridgewell/trace-mapping": "^0.3.31", "@rolldown/pluginutils": "^1.0.1", "@standard-schema/spec": "^1.1.0", "cookie": "^2.0.1", "devalue": "^6.0.4", "esm-env": "^1.2.2", "magic-string": "^1.2.3", "mrmime": "^2.0.1", "sirv": "^3.0.2" }, "peerDependencies": { "@opentelemetry/api": "^1.0.0", "@sveltejs/vite-plugin-svelte": "^7.0.0", "svelte": "^5.57.1", "typescript": "^6.0.0 || ^7.1.0", "vite": "^8.0.12" }, "optionalPeers": ["@opentelemetry/api", "typescript"], "bin": { "svelte-kit": "svelte-kit.js" } }, "andriytyurnikov-kit-5eb36c7", "sha512-cAfEEfpSoiIntTzmDcdMk4NK27FgjYfzaXoeeddFO3l2YQZxi5+PcI8S/Qwbv6OA8LXbbFNj9+gguNiKiahjYw=="],
 
     "@sveltejs/load-config": ["@sveltejs/load-config@0.2.4", "", {}, "sha512-7DhNT+Yc8xTaWsMpTRokkpr1WBuI/LGK2EI+s5m2f/5YkfP2IhRP6e6fzf3Q5CeuwFmBD64rNWxPPVdtCpcybQ=="],
 
