@@ -51,9 +51,18 @@
 
 		<h2>Back and forward come back to where you were</h2>
 		<p>
-			Each stage remembers how far down its page was when you left it. Go back or forward to that
-			page, and its stage scrolls back to the same place before the page comes in. A link to a page
-			you have seen before starts at the top, as a link should.
+			Each stage remembers how far down its page was when you left it, for each step of the history:
+			two visits to one page keep a place each, and so does a step to a
+			<code>#heading</code> on the page. The record lasts as long as the tab, through a reload. Go back
+			or forward, and the stage scrolls back to the same place before the page comes in, so a transition
+			that measures the page sees it where it will stand. A link to a page you have seen before starts
+			at the top, as a link should.
+		</p>
+		<p>
+			Browsers without the Navigation API (Safari before 26.2, Firefox before 147) keep the places
+			with SvelteKit's <code>snapshot</code> instead. It doesn't keep a step to a
+			<code>#heading</code>, and a page seen twice can come back to the later visit's place for the
+			moment a transition measures it, before it is put right.
 		</p>
 		<p>
 			Try it here: scroll a little way down this page, open the <a

@@ -108,6 +108,11 @@
 			</p>
 			<Code code={BACK} />
 			<p>
+				A swipe back or forward on a phone or a trackpad is often animated by the browser itself,
+				which slides the pages for you. Glowing Ice doesn't play the move a second time: after such
+				a swipe the page swaps at once, as it does for less motion, and the rules' hooks still run.
+			</p>
+			<p>
 				When route ids are not enough, a rule can test the navigation itself with <code>when</code>:
 				the demo's five forms of ice share one route, and slide left or right by comparing their
 				order.
@@ -124,6 +129,24 @@
 				A transition may also return a function, which Svelte calls a moment later, once both pages
 				are on the stage. The demo's forms of ice grow out of their tiles that way: the function
 				finds the tile in the page being left, and starts from it.
+			</p>
+			<p>
+				Measure what is on screen, not only where it is. A tile scrolled off the field, or a plate
+				the page was read past, is still in the layout, but there is nothing to see there to grow
+				from. The demo's transition checks that at least half of each end is in sight, and thaws
+				instead when it isn't. Asked to with <code>reveal: true</code>, it scrolls the page coming
+				in to its end first; never the page going out, which is on screen.
+			</p>
+			<p>
+				Then match what is drawn, not only the boxes. A plate that runs the length of a long page is
+				mostly out of sight, so it is what is in sight of it that shrinks onto the tile. And a
+				picture that covers its box is framed by that box: a tall plate shows its drawing larger
+				than a wide tile shows the same one. The demo's transition reframes the plate's picture as
+				the tile's at the small end, in <code>tick</code>, which Svelte calls from the same
+				animation as <code>css</code>, so the drawing lands where the tile's is and doesn't jump. It
+				also holds the tile still till the page has landed. A transition measures once, and a hover
+				can move the tile after that: going back, the field returns under a pointer that rested
+				where the tile is, and the tile's zoom would play under the shrinking page.
 			</p>
 
 			<h2>Props</h2>
