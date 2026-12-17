@@ -10,7 +10,7 @@
 	// step down by whole steps only where their words would overrun their room.
 
 	// The stack as facts (PRODUCT.md: the work sought is full-stack).
-	const STACK = ['Rails', 'Node.js', 'SvelteKit', 'PostgreSQL'];
+	const STACK = ['Rails', 'Node.js', 'SvelteKit'];
 
 	// Each way to reach him is named by its medium; the address itself is one copy away.
 	const reach = [
