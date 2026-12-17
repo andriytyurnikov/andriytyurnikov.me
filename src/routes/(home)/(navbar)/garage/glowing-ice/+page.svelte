@@ -133,9 +133,10 @@
 			<p>
 				Measure what is on screen, not only where it is. A tile scrolled off the field, or a plate
 				the page was read past, is still in the layout, but there is nothing to see there to grow
-				from. The demo's transition checks that at least half of each end is in sight, and thaws
-				instead when it isn't. Asked to with <code>reveal: true</code>, it scrolls the page coming
-				in to its end first; never the page going out, which is on screen.
+				from. The demo's transition grows from a tile while any of it is in sight, and lands on what
+				shows of it; the plate needs half, as what is in sight of it is what shrinks. Otherwise it
+				thaws. Asked to with <code>reveal: true</code>, it scrolls the page coming in to its end
+				first; never the page going out, which is on screen.
 			</p>
 			<p>
 				Then match what is drawn, not only the boxes. A plate that runs the length of a long page is

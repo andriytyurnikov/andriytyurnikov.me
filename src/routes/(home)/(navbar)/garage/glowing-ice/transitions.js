@@ -36,9 +36,12 @@ export function thaw(
  * wide tile shows the same one. When both ends hold one, the plate's picture is framed as the
  * tile's at the small end and as its own at the large end, so the drawing doesn't jump.
  *
- * Both ends have to be in sight, at least half of each, or of as much as the screen can show.
- * A tile scrolled off the field, or a plate the page was read past, leaves nothing to grow
- * from, so the page thaws instead, as it does without a tile. With `reveal`, the page coming
+ * Both ends have to be in sight. Any of the tile will do: the page lands on what shows of it,
+ * and the edge of the screen cuts the rest, so each tile of a row the fold runs through grows.
+ * The plate needs half, or half of as much as the screen can show: what is in sight of it is
+ * what shrinks, and a sliver, cropped to the tile's shape, would bring the page around it. A
+ * tile scrolled off the field, or a plate the page was read past, leaves nothing to grow from,
+ * so the page thaws instead, as it does without a tile. With `reveal`, the page coming
  * in first scrolls its end into view: the field to the tile, going out; the page to its
  * plate, coming in. That is off unless asked for, because it moves the page from where it
  * would start (its top after a link, where it was left after back or forward). The page going
@@ -67,13 +70,15 @@ export function grow(
 		// on the arriving page; going out, the tile is.
 		const arrivingIsTile = direction === 'out';
 		let ends = measure(node, plate, tile);
-		const inSight = () => seen(ends.t, tile) >= IN_SIGHT && seen(ends.p, plate) >= IN_SIGHT;
+		const tileInSight = () => seen(ends.t, tile) > 0;
+		const plateInSight = () => seen(ends.p, plate) >= IN_SIGHT;
+		const inSight = () => tileInSight() && plateInSight();
 
 		if (!inSight() && reveal) {
 			const [end, rect, other] = arrivingIsTile ? [tile, ends.t, plate] : [plate, ends.p, tile];
 			// Only the arriving end is scrolled to, and only when the leaving one is in sight.
-			const leavingEnd = arrivingIsTile ? seen(ends.p, plate) : seen(ends.t, tile);
-			if (leavingEnd >= IN_SIGHT && bringIntoView(end, rect, other)) {
+			const leavingInSight = arrivingIsTile ? plateInSight() : tileInSight();
+			if (leavingInSight && bringIntoView(end, rect, other)) {
 				ends = measure(node, plate, tile);
 			}
 		}
@@ -161,7 +166,7 @@ export function sink(
 	};
 }
 
-/** How much of each end of a grow must be on screen for the page to grow from it. */
+/** How much of a plate must be on screen for its page to grow from it; any of a tile will do. */
 const IN_SIGHT = 0.5;
 
 /**
