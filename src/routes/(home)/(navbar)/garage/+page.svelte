@@ -4,19 +4,20 @@
 	import { GARAGE } from '#lib/sign/pictograms.js';
 
 	// Each line says what the experiment proves, in the words of its own description.
-	// Skywalk heads the board (user, 2026-12-14); it lives in the playground, at /skywalk.
+	// Glowing Ice heads the board (user, 2026-12-17), then Skywalk, which lives in the
+	// playground, at /skywalk.
 	// Mobile-first Layouts left it the same day: reachable by URL only, so vite.config.js
 	// prerenders it.
 	const departures = [
 		{
-			label: 'Skywalk Experiment',
-			claim: 'A zoom-like UI flown through clouds',
-			href: resolve('skywalk')
-		},
-		{
 			label: 'Glowing Ice',
 			claim: 'Rule-driven page transitions for SvelteKit',
 			href: resolve('garage/glowing-ice')
+		},
+		{
+			label: 'Skywalk Experiment',
+			claim: 'A zoom-like UI flown through clouds',
+			href: resolve('skywalk')
 		},
 		// ErgoUI overtakes Ergonomic Typography, the type calculator, and consolidates it; the
 		// calculator is hidden, reachable by URL only. ErgoUI is published elsewhere, so its row

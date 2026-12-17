@@ -485,7 +485,7 @@ A destination row that says what it proves: title, claim, stroked arrow, ruled a
 
 - **Height:** `board-row` (3.75rem) pitch less the rule, giving to 3.25rem under the budget; `board-row-compact` (4.5rem) in the compact board, with 1rem block padding whenever the claim sits under the title.
 - **Type:** Row Title and Row Claim; arrow 1.625rem, stroke 3.
-- **Rows:** four, Skywalk Experiment first (user, 2026-12-14), then Glowing Ice, ErgoUI (user, 2026-12-14) and Field of View Map. Mobile-first Layouts left the board (user, 2026-12-14), reachable by URL only. ErgoUI overtakes Ergonomic Typography, the type calculator, and consolidates it (user, 2026-12-14): it is published elsewhere (ergoui.github.io), so its row leaves the site, ending in ↗ and opening a new tab (the Leaving Rule), while the calculator is hidden, reachable by URL only.
+- **Rows:** four, Glowing Ice first (user, 2026-12-17), then Skywalk Experiment, ErgoUI (user, 2026-12-14) and Field of View Map. Mobile-first Layouts left the board (user, 2026-12-14), reachable by URL only. ErgoUI overtakes Ergonomic Typography, the type calculator, and consolidates it (user, 2026-12-14): it is published elsewhere (ergoui.github.io), so its row leaves the site, ending in ↗ and opening a new tab (the Leaving Rule), while the calculator is hidden, reachable by URL only.
 - **Hover / Focus:** the Inversion Rule, exactly as the Destination Row: a paint panel flush with the rules, enamel type (0.12s ease-out); the title and arrow step `inset` (0.375rem) inside. The claim holds still. Hover inverts only where the device can hover (`@media (hover: hover)`); on touch a row inverts while pressed (`:active`); focus inverts everywhere.
 
 ### Field Badge / Connections Row
