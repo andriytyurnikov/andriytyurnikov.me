@@ -165,12 +165,6 @@ function keepsPlaces() {
 		await back(page, DEMO);
 		expect(await page.evaluate(() => (window as unknown as { added: number }).added)).toBe(left);
 	});
-}
-
-test.describe('Glowing Ice, where back and forward bring a page', () => {
-	test.use({ viewport: { width: 390, height: 844 } });
-
-	keepsPlaces();
 
 	test('back and forward across a #hash link on one page', async ({ page }) => {
 		await page.goto(GUIDE);
@@ -191,6 +185,12 @@ test.describe('Glowing Ice, where back and forward bring a page', () => {
 		await page.waitForTimeout(400);
 		expect(await topOf(page, DOCS)).toBe(atHeading);
 	});
+}
+
+test.describe('Glowing Ice, where back and forward bring a page', () => {
+	test.use({ viewport: { width: 390, height: 844 } });
+
+	keepsPlaces();
 });
 
 test.describe('Glowing Ice, where back and forward bring a page, without the Navigation API', () => {

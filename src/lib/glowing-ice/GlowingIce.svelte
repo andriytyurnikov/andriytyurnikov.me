@@ -99,7 +99,6 @@
 	// being left is noted as the browser starts any navigation, a #hash link's included,
 	// while it is still on screen: SvelteKit has already moved to the new entry by the time
 	// it calls onNavigate.
-	const place = (/** @type {URL} */ url) => url.pathname + url.search;
 	$effect(() => {
 		if (!scroll || !entries) return;
 		const api = entries;
@@ -122,18 +121,21 @@
 	});
 
 	// Without the Navigation API, SvelteKit's snapshot keeps a page's place by history entry,
-	// and through a reload, but puts it back only after the transition has measured; so the
-	// URL's place goes first, and this puts it right where one URL was seen twice.
+	// and through a reload. `early` puts it back as the page updates, before the transition
+	// measures; it, and snapshots across #hash links, come from a SvelteKit fork for now
+	// (sveltejs/kit#18046 and its follow-up).
 	if (!entries) {
 		snapshot({
 			// Fixed when registered, as a snapshot's id has to be: an instance keeps its scope.
 			// svelte-ignore state_referenced_locally
 			id: `glowing-ice ${scope ?? '/'}`,
+			early: true,
 			capture: () => (scroll && entry.node ? entry.node.scrollTop : null),
+			// The arriving stage may not be attached yet: `stand` then scrolls it.
 			restore: (/** @type {number | null} */ y) => {
-				if (scroll && entry.node && y !== null && entry.node.scrollTop !== y) {
-					entry.node.scrollTop = y;
-				}
+				if (!scroll || y === null) return;
+				entry.restore = y;
+				if (entry.node) entry.node.scrollTop = y;
 			}
 		});
 	}
@@ -144,11 +146,7 @@
 		const { from, to } = navigation;
 		if (!to || to.url.pathname === from?.url.pathname) return;
 
-		// Without the Navigation API, pages are known by URL; the page is still on screen here.
-		if (scroll && !entries && from && entry.node) {
-			remember(scope ?? '/', place(from.url), entry.node.scrollTop);
-		}
-		const key = entries ? here() : place(to.url);
+		const key = here();
 		const back = scroll && navigation.type === 'popstate' && key;
 		const restore = back ? recall(scope ?? '/', key) : undefined;
 

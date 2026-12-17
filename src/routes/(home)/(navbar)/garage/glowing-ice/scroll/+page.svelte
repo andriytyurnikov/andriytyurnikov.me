@@ -60,9 +60,8 @@
 		</p>
 		<p>
 			Browsers without the Navigation API (Safari before 26.2, Firefox before 147) keep the places
-			with SvelteKit's <code>snapshot</code> instead. It doesn't keep a step to a
-			<code>#heading</code>, and a page seen twice can come back to the later visit's place for the
-			moment a transition measures it, before it is put right.
+			with SvelteKit's <code>snapshot</code> instead, restored as early, with
+			<code>early: true</code> (in a fork of SvelteKit, for now).
 		</p>
 		<p>
 			Try it here: scroll a little way down this page, open the <a

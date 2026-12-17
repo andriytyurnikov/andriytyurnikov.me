@@ -24,7 +24,7 @@
 		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.66.0",
-		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/kit": "github:andriytyurnikov/kit#bc57803d532d9f047f3436c996a1339e09f1a9da",
 		"@sveltejs/ts-content-mapper": "^0.2.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@types/bun": "^1.4.5",
