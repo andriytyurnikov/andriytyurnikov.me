@@ -8,6 +8,8 @@
  * per page — means the document head is rendered exactly once, so there is no
  * risk of two layouts emitting a competing <title> or duplicate og: tags.
  */
+import { METADATA as GLOWING_ICE } from '../../routes/(home)/(navbar)/garage/glowing-ice/metadata.js';
+import { DOCS } from '../../routes/(home)/(navbar)/garage/glowing-ice/place.js';
 
 export const SITE_URL = 'https://andriytyurnikov.me';
 export const SITE_NAME = 'Andriy Tyurnikov';
@@ -51,36 +53,10 @@ export const METADATA = {
 		description:
 			'Sizing type by the angle it subtends at the eye rather than by pixels, so text stays comfortable at any viewing distance.'
 	},
-	'/(home)/(navbar)/garage/glowing-ice': {
-		title: 'Glowing Ice — Page Transitions for SvelteKit, Chosen by Rules',
-		description:
-			'Glowing Ice plays a transition between the page you leave and the page you reach, picked by rules: nested layouts, scrolling pages, back and forward, and reduced motion.'
-	},
-	'/(home)/(navbar)/garage/glowing-ice/rules': {
-		title: 'Glowing Ice — Rules, by Example',
-		description:
-			'One photo journal’s transition rules, tried live in a matcher and taken apart a condition at a time: routes, navigation type, direction, when(), order, in and out, and hooks.'
-	},
-	'/(home)/(navbar)/garage/glowing-ice/scope': {
-		title: 'Glowing Ice — Scope: Nested Layouts, One Animation',
-		description:
-			'How nested Glowing Ice instances share the work: the deepest one whose layout holds both pages plays the navigation, mapped live on this site’s own four.'
-	},
-	'/(home)/(navbar)/garage/glowing-ice/scroll': {
-		title: 'Glowing Ice — Scroll: Pages That Keep Their Place',
-		description:
-			'Why pages jump when the document scrolls during a transition, shown side by side, and how a stage of their own lets each page keep its place, back and forward included.'
-	},
-	'/(home)/(navbar)/garage/glowing-ice/demo': {
-		title: 'Glowing Ice — Demo: Five Forms of Sea Ice',
-		description:
-			'From frazil to floe: each form grows out of its tile, slides to the next, and shrinks back on the way out, while a strip names the rule that played.'
-	},
-	'/(home)/(navbar)/garage/glowing-ice/demo/[stage]': {
-		title: 'Glowing Ice — Demo: Sea Ice, Form by Form',
-		description:
-			'One form of new sea ice, from the Glowing Ice demo: step through them by link, arrow keys or the browser’s buttons, and see which rule plays each passage.'
-	},
+	// The Glowing Ice docs bring their own, beneath their layout's route id.
+	...Object.fromEntries(
+		Object.entries(GLOWING_ICE).map(([page, metadata]) => [DOCS + page, metadata])
+	),
 	'/(home)/(navbar)/garage/mobile-first-layouts': {
 		title: 'Mobile-first Layouts — Andriy Tyurnikov',
 		description:

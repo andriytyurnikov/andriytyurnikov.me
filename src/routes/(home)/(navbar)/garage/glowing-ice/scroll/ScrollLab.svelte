@@ -8,7 +8,7 @@
 	 */
 	import { tick } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { thaw } from '../transitions.js';
+	import { thaw } from '#glowing-ice/transitions';
 
 	/** @type {'log' | 'entry'} */
 	let page = $state('log');

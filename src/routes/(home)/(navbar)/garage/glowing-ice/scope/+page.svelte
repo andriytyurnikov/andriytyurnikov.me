@@ -1,10 +1,10 @@
 <script>
 	/*
-	 * Scope: how nested Glowing Ice instances share the work, shown on this site's own four,
+	 * Scope: how nested Glowing Ice instances share the work, shown on an app that nests four,
 	 * then how to set it, what counts as inside, and what happens without it.
 	 */
-	import { resolve } from '$app/paths';
 	import Code from '../Code.svelte';
+	import { hrefOf } from '../place.js';
 	import { SCOPE, SCOPE_RULE } from '../samples.js';
 	import ScopeMap from './ScopeMap.svelte';
 
@@ -36,7 +36,8 @@
 
 	<div class="wide">
 		<p class="map-intro gi-measure">
-			This site runs four, one inside the other. Pick a navigation to see which one plays it.
+			Here is an app that runs four, one inside the other. Pick a navigation to see which one plays
+			it.
 		</p>
 		<ScopeMap />
 	</div>
@@ -105,16 +106,16 @@
 		<p>
 			The same test is yours to use: <code>within(routeId, scope)</code> comes with the rules. The outer
 			instance still plays the way into and out of a scoped layout, so its rules can treat those passages
-			on their own. This site's navbar shell does, to fade the docs in and out:
+			on their own. An app shell can, to fade the docs in and out:
 		</p>
 		<Code code={SCOPE_RULE} />
 
 		<h2>One rule of thumb</h2>
 		<p>
 			Put an instance in every layout whose chrome should stay put while its pages change, and give
-			each one below the top its own route id as scope. This site nests four: open the
-			<a href={resolve('garage/glowing-ice/demo')}>demo</a>, and the site's bar, the docs' bar and
-			the demo's strip each hold still at their own level while the ice moves beneath them.
+			each one below the top its own route id as scope. These docs nest two: open the
+			<a href={hrefOf('demo')}>demo</a>, and the docs' bar and the demo's strip each hold still at
+			their own level while the ice moves beneath them.
 		</p>
 	</div>
 </article>

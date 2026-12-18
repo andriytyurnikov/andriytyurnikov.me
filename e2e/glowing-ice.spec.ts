@@ -140,10 +140,10 @@ function keepsPlaces() {
 	test('back into the field: the field is in place when it comes on the stage', async ({
 		page
 	}) => {
-		await page.goto('/garage/glowing-ice/demo');
+		await page.goto(`${GUIDE}/demo`);
 		await settled(page, DEMO);
 		await page.evaluate(() =>
-			document.querySelector('[data-tile="pancake"]')!.scrollIntoView({ block: 'center' })
+			document.querySelector('[data-gi-grow-tile="pancake"]')!.scrollIntoView({ block: 'center' })
 		);
 		const left = await topOf(page, DEMO);
 		expect(left).toBeGreaterThan(0);
@@ -154,7 +154,7 @@ function keepsPlaces() {
 		await page.evaluate((stage) => {
 			const field = new MutationObserver(() => {
 				const added = [...document.querySelectorAll(stage)].find((s) =>
-					s.querySelector('[data-tile]')
+					s.querySelector('[data-gi-grow-tile]')
 				);
 				if (!added) return;
 				(window as unknown as { added: number }).added = Math.round(added.scrollTop);

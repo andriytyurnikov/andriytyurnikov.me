@@ -55,6 +55,8 @@
 		"three": "^0.187.0"
 	},
 	"imports": {
+		"#glowing-ice": "./src/lib/glowing-ice/index.js",
+		"#glowing-ice/transitions": "./src/lib/glowing-ice/transitions.js",
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	}

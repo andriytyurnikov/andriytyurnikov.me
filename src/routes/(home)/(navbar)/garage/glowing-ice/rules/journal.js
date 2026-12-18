@@ -1,5 +1,5 @@
 import { fade, fly, scale } from 'svelte/transition';
-import { passageOf } from '#lib/glowing-ice/rules.js';
+import { passageOf } from '#glowing-ice';
 
 /*
  * The Rules page's one example: the rules of a small photo journal (a grid of photos, a page
@@ -8,8 +8,8 @@ import { passageOf } from '#lib/glowing-ice/rules.js';
  * source says is what the rule does.
  */
 
-/** @typedef {import('#lib/glowing-ice/rules.js').Rule & { name: string }} JournalRule */
-/** @typedef {import('#lib/glowing-ice/rules.js').Check['field']} Field */
+/** @typedef {import('#glowing-ice').Rule & { name: string }} JournalRule */
+/** @typedef {import('#glowing-ice').Check['field']} Field */
 
 /**
  * A rule and its source. Each line of source that sets a condition names it, so the page
@@ -126,7 +126,7 @@ function at(path) {
  * @property {string} id
  * @property {string} label What happens, in the reader's words.
  * @property {string} how How it starts: Link, Back button, Form.
- * @property {import('#lib/glowing-ice/rules.js').Passage} passage
+ * @property {import('#glowing-ice').Passage} passage
  */
 
 /** @type {Case[]} */

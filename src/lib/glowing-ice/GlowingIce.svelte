@@ -123,7 +123,8 @@
 	// Without the Navigation API, SvelteKit's snapshot keeps a page's place by history entry,
 	// and through a reload. `early` puts it back as the page updates, before the transition
 	// measures; it, and snapshots across #hash links, come from a SvelteKit fork for now
-	// (sveltejs/kit#18046 and its follow-up).
+	// (sveltejs/kit#18049 and #18046). Released SvelteKit ignores `early`: it puts the place
+	// back once the transition has measured, and forgets it across a #hash link.
 	if (!entries) {
 		snapshot({
 			// Fixed when registered, as a snapshot's id has to be: an instance keeps its scope.

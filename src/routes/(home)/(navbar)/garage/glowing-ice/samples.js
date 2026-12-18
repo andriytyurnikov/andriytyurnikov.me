@@ -3,7 +3,7 @@
 /* The guide */
 
 export const LAYOUT = `<script>
-	import GlowingIce from '$lib/glowing-ice/GlowingIce.svelte';
+	import { GlowingIce } from 'glowing-ice';
 	import rules from './transitionRules.js';
 
 	let { children } = $props();
@@ -49,6 +49,31 @@ export function thaw(node, { duration = 420, y = 0.75, amount = 6 } = {}) {
 			\`opacity: \${t}; transform: translateY(\${u * y}rem); filter: blur(\${u * amount}px)\`
 	};
 }`;
+
+export const GROW = `import { grow, sink } from 'glowing-ice/transitions';
+
+export default [
+	{
+		fromRouteId: '/photos',
+		toRouteId: '/photos/[id]',
+		intro: { function: grow },
+		outro: { function: sink }
+	},
+	{
+		fromRouteId: '/photos/[id]',
+		toRouteId: '/photos',
+		intro: { function: sink },
+		outro: { function: grow }
+	}
+];`;
+
+export const GROW_MARKS = `<!-- src/routes/photos/+page.svelte -->
+<a href="/photos/{photo.id}">
+	<span data-gi-grow-tile={photo.id}><img src={photo.src} alt={photo.alt} /></span>
+</a>
+
+<!-- src/routes/photos/[id]/+page.svelte -->
+<div data-gi-grow-stage={photo.id}><img src={photo.src} alt={photo.alt} /></div>`;
 
 /* Rules: the photo journal, a piece at a time */
 
@@ -124,7 +149,7 @@ console.log(rule?.name);`;
 
 export const SCOPE = `<!-- src/routes/(app)/docs/+layout.svelte -->
 <script>
-	import GlowingIce from '$lib/glowing-ice/GlowingIce.svelte';
+	import { GlowingIce } from 'glowing-ice';
 	import docsRules from './docsRules.js';
 
 	let { children } = $props();
@@ -137,7 +162,7 @@ export const SCOPE = `<!-- src/routes/(app)/docs/+layout.svelte -->
 </GlowingIce>`;
 
 export const SCOPE_RULE = `import { fade } from 'svelte/transition';
-import { within } from '$lib/glowing-ice/rules.js';
+import { within } from 'glowing-ice';
 
 const DOCS = '/(app)/docs';
 

@@ -106,11 +106,3 @@
 		@apply after:content-['_↗'];
 	}
 }
-
-@utility bg-ice {
-	@apply bg-center bg-cover bg-cyan-300 text-cyan-950;
-
-	background-image:
-		linear-gradient(rgba(0, 0, 0, 0.125), rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.125)),
-		url('/images/glowing-ice.webp');
-}

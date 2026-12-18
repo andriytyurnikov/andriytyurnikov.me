@@ -2,10 +2,10 @@
 	/*
 	 * The field: five forms of sea ice, smallest first, each a tile. On wide screens the
 	 * tiles stand in a row and grow taller left to right, as the ice does. A tile's drawing
-	 * is marked `data-tile`, for its page to grow out of (transitions.js, grow).
+	 * is marked `data-gi-grow-tile`, for its page to grow out of (`grow`).
 	 */
-	import { resolve } from '$app/paths';
 	import IceArt from '../IceArt.svelte';
+	import { hrefOf } from '../place.js';
 	import { STAGES } from './stages.js';
 </script>
 
@@ -20,8 +20,8 @@
 	<ol class="tiles">
 		{#each STAGES as stage (stage.slug)}
 			<li class="tile-slot">
-				<a class="tile" href={resolve(`garage/glowing-ice/demo/${stage.slug}`)}>
-					<span class="tile-art" data-tile={stage.slug}><IceArt kind={stage.kind} /></span>
+				<a class="tile" href={hrefOf(`demo/${stage.slug}`)}>
+					<span class="tile-art" data-gi-grow-tile={stage.slug}><IceArt kind={stage.kind} /></span>
 					<span class="tile-text">
 						<span class="tile-name">{stage.name}</span>
 						<span class="tile-size">{stage.size}</span>

@@ -5,7 +5,7 @@
 	 * order; each condition is checked until one fails; the first rule whose conditions all
 	 * hold plays, and the rules after it are never asked.
 	 */
-	import { checkRule } from '#lib/glowing-ice/rules.js';
+	import { checkRule } from '#glowing-ice';
 	import Choices from '../Choices.svelte';
 	import { highlight } from '../highlight.js';
 	import Browser from './Browser.svelte';

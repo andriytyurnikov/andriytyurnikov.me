@@ -1,12 +1,10 @@
-import { thaw } from './transitions.js';
+import { thaw } from '#glowing-ice/transitions';
 
 /*
  * The Glowing Ice docs animate their own pages with these rules (the instance in this
  * folder's +layout.svelte). The demo nests a Glowing Ice of its own (demo/demoRules.js),
  * which plays every navigation inside the demo; these only bring it in and out.
  */
-
-export const DOCS = '/(home)/(navbar)/garage/glowing-ice';
 
 export default [
 	{

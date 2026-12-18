@@ -13,13 +13,13 @@
 	 * @type {{
 	 *   from: import('@sveltejs/kit').NavigationTarget,
 	 *   to: import('@sveltejs/kit').NavigationTarget,
-	 *   rule?: import('#lib/glowing-ice/rules.js').Rule,
+	 *   rule?: import('#glowing-ice').Rule,
 	 *   run: number
 	 * }}
 	 */
 	let { from, to, rule, run } = $props();
 
-	/** @typedef {{ key: number, target: import('@sveltejs/kit').NavigationTarget, rule?: import('#lib/glowing-ice/rules.js').Rule, leaving?: import('#lib/glowing-ice/rules.js').Rule }} View */
+	/** @typedef {{ key: number, target: import('@sveltejs/kit').NavigationTarget, rule?: import('#glowing-ice').Rule, leaving?: import('#glowing-ice').Rule }} View */
 
 	const reducedMotion = new MediaQuery('prefers-reduced-motion: reduce');
 	let key = 0;
@@ -27,7 +27,7 @@
 	/** @type {View} */
 	let view = $state.raw({ key: key++, target: untrack(() => from) });
 
-	/** @param {import('@sveltejs/kit').NavigationTarget} target @param {import('#lib/glowing-ice/rules.js').Rule} [by] */
+	/** @param {import('@sveltejs/kit').NavigationTarget} target @param {import('#glowing-ice').Rule} [by] */
 	function show(target, by) {
 		view.leaving = by;
 		view = { key: key++, target, rule: by };
@@ -46,7 +46,7 @@
 
 	/**
 	 * @param {Element} node
-	 * @param {import('#lib/glowing-ice/rules.js').TransitionSpec | undefined} spec
+	 * @param {import('#glowing-ice').TransitionSpec | undefined} spec
 	 * @param {{ direction: 'in' | 'out' | 'both' }} options
 	 */
 	function play(node, spec, options) {

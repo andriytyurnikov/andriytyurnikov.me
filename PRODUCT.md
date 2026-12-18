@@ -48,7 +48,7 @@ Device tiers are inferred from screen size (turned to the window's orientation),
 ## Evidence on Hand
 
 - Portrait: `static/images/me_ghibli.webp` (an illustrated portrait). Open Graph image: `static/images/og-sign.png` (source `og-sign.svg`), in the sign's look: the → tile beside the name, then ruled rows for the offer and the stack.
-- Article images in `static/images/`: `balance`, `center`, `garage`, `glowing-ice`.
+- Article images in `static/images/`: `balance`, `center`, `garage`. Glowing Ice keeps its own beside its docs.
 - Contact: email, phone, GitHub, LinkedIn, X and Telegram, all on the home page.
 - Friends in Craft: real people with links, grouped by field (radial and zoom UIs, mobile and AR/VR, Web3 and DeFi, Ruby on Rails).
 - Skills: the home page's facts line, Rails · Node.js · SvelteKit. About's keyword list was removed as noise (user, 2026-12-17); don't bring it back.

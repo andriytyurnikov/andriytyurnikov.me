@@ -3,13 +3,12 @@
 	 * The demo: a field of five forms of sea ice, and a page for each. Its own Glowing Ice
 	 * (scope: this layout) plays every navigation inside it, so the strip above, which names
 	 * each rule as it plays, holds still; the docs' Glowing Ice only brings the demo in and
-	 * out. Three instances nest here: the navbar shell's, the docs', and this one.
+	 * out.
 	 */
 	import { afterNavigate } from '$app/navigation';
 	import { MediaQuery } from 'svelte/reactivity';
-	import GlowingIce from '#lib/glowing-ice/GlowingIce.svelte';
-	import { passageOf, within } from '#lib/glowing-ice/rules.js';
-	import { DOCS } from '../docsRules.js';
+	import { GlowingIce, passageOf, within } from '#glowing-ice';
+	import { DOCS } from '../place.js';
 	import demoRules, { DEMO, SLOW, STAGE } from './demoRules.js';
 	import { live } from './live.svelte.js';
 	import { STAGES } from './stages.js';
@@ -22,11 +21,11 @@
 	/**
 	 * How the page on show arrived: opened directly, brought in from elsewhere by an
 	 * instance further out, or by one of the demo's rules.
-	 * @type {{ by: 'opened' } | { by: 'docs' | 'shell', from: string } | { by: 'demo', line: string }}
+	 * @type {{ by: 'opened' } | { by: 'docs' | 'outside', from: string } | { by: 'demo', line: string }}
 	 */
 	let arrival = $state({ by: 'opened' });
 
-	/** @param {import('#lib/glowing-ice/rules.js').Passage['to']} target */
+	/** @param {import('#glowing-ice').Passage['to']} target */
 	function nameOf(target) {
 		const id = target?.route.id;
 		if (id === DEMO) return 'Field';
@@ -42,7 +41,7 @@
 			arrival = { by: 'opened' };
 			live.rule = null;
 		} else if (!within(from.route.id, DEMO)) {
-			arrival = { by: within(from.route.id, DOCS) ? 'docs' : 'shell', from: nameOf(from) };
+			arrival = { by: within(from.route.id, DOCS) ? 'docs' : 'outside', from: nameOf(from) };
 			live.rule = null;
 		} else {
 			const passage = passageOf(navigation);
@@ -93,8 +92,8 @@
 			{:else if arrival.by === 'docs'}
 				In from {arrival.from}: the docs' own Glowing Ice played that one, as it does for every page
 				of the docs.
-			{:else if arrival.by === 'shell'}
-				In from {arrival.from}, outside the docs: the navbar shell's Glowing Ice played that one.
+			{:else if arrival.by === 'outside'}
+				In from {arrival.from}, outside the docs: the Glowing Ice around them played that one.
 			{:else}
 				<span class="said-line">{arrival.line}</span>
 				{#if live.rule}<span class="said-how">

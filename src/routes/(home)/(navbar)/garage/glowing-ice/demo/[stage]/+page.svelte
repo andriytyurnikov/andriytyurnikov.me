@@ -1,12 +1,12 @@
 <script>
 	/*
-	 * One form of sea ice. Its plate is marked `data-stage`, so the page can grow out of
+	 * One form of sea ice. Its plate is marked `data-gi-grow-stage`, so the page can grow out of
 	 * the field's tile of the same name and shrink back into it. The arrow keys step to the
 	 * next and previous forms.
 	 */
 	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import IceArt from '../../IceArt.svelte';
+	import { hrefOf } from '../../place.js';
 	import { STAGES } from '../stages.js';
 
 	/** @type {{ data: { index: number } }} */
@@ -15,8 +15,8 @@
 	const stage = $derived(STAGES[data.index]);
 	const previous = $derived(STAGES[data.index - 1]);
 	const next = $derived(STAGES[data.index + 1]);
-	const field = resolve('garage/glowing-ice/demo');
-	const href = (/** @type {string} */ slug) => resolve(`garage/glowing-ice/demo/${slug}`);
+	const field = hrefOf('demo');
+	const href = (/** @type {string} */ slug) => hrefOf(`demo/${slug}`);
 
 	/** @param {KeyboardEvent} event */
 	function step(event) {
@@ -39,7 +39,7 @@
 {/snippet}
 
 <article class="stage">
-	<div class="plate" data-stage={stage.slug}><IceArt kind={stage.kind} /></div>
+	<div class="plate" data-gi-grow-stage={stage.slug}><IceArt kind={stage.kind} /></div>
 
 	<div class="stage-body">
 		<a class="all" href={field}>

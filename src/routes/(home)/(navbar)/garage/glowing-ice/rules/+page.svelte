@@ -4,9 +4,9 @@
 	 * taken apart a condition at a time, each with the navigations it decides. A reference
 	 * list closes the page.
 	 */
-	import { resolve } from '$app/paths';
 	import Code from '../Code.svelte';
 	import Fields from '../Fields.svelte';
+	import { hrefOf } from '../place.js';
 	import {
 		DIRECTION,
 		HOOKS,
@@ -160,19 +160,19 @@
 			A side with no transition is instant: an old page with no way out leaves at once, so the new
 			page should cover it, or the reader sees it vanish. The arriving page stands above the leaving
 			one. Any Svelte transition works, with its own <code>params</code>, and so does one
-			<a href="{resolve('garage/glowing-ice')}#your-own">of your own</a>.
+			<a href="{hrefOf()}#your-own">of your own</a>.
 		</p>
 
 		<h2>Hooks</h2>
 		<p>
 			A rule can hook into its passage. Each hook gets the transition event; its
-			<code>target</code> is the stage the page stands on. The site's home page uses one to land on top
+			<code>target</code> is the stage the page stands on. Here the home page uses one to land on top
 			of the page it covers:
 		</p>
 		<Code code={HOOKS} />
 		<p>
-			The <a href={resolve('garage/glowing-ice/demo')}>demo</a>'s rules use two more, to tell the
-			strip above it when they start and stop playing.
+			The <a href={hrefOf('demo')}>demo</a>'s rules use two more, to tell the strip above it when
+			they start and stop playing.
 		</p>
 
 		<h2>Fields of your own</h2>

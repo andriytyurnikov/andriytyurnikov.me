@@ -1,7 +1,7 @@
 import { expoOut } from 'svelte/easing';
 import { fly } from 'svelte/transition';
-import { DOCS } from '../docsRules.js';
-import { grow, sink } from '../transitions.js';
+import { grow, sink } from '#glowing-ice/transitions';
+import { DOCS } from '../place.js';
 import { observed, slowed } from './live.svelte.js';
 import { stageIndex } from './stages.js';
 
@@ -15,12 +15,14 @@ import { stageIndex } from './stages.js';
 export const DEMO = `${DOCS}/demo`;
 export const STAGE = `${DEMO}/[stage]`;
 
-/** @typedef {import('#lib/glowing-ice/rules.js').Passage} Passage */
+/** @typedef {import('#glowing-ice').Passage} Passage */
 
 /** @param {Passage['to']} target */
 const order = (target) => stageIndex(target?.params.stage);
 
 const SLIDE = { duration: 520, easing: expoOut };
+/** The tiles' cut corner, in rem: `--gi-cut`, in the docs' layout. */
+const CUT = 0.875;
 
 /** @type {import('./live.svelte.js').NamedRule[]} */
 const RULES = [
@@ -29,7 +31,7 @@ const RULES = [
 		how: 'The form grows out of its tile; the field sinks back and dims.',
 		fromRouteId: DEMO,
 		toRouteId: STAGE,
-		intro: { function: grow, params: { duration: 620 } },
+		intro: { function: grow, params: { duration: 620, cut: CUT } },
 		outro: { function: sink, params: { duration: 620 } }
 	},
 	{
@@ -38,7 +40,7 @@ const RULES = [
 		fromRouteId: STAGE,
 		toRouteId: DEMO,
 		intro: { function: sink, params: { duration: 520 } },
-		outro: { function: grow, params: { duration: 520 } }
+		outro: { function: grow, params: { duration: 520, cut: CUT } }
 	},
 	{
 		name: 'Onward',

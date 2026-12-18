@@ -3,7 +3,7 @@
 	 * A few of the journal's navigations and the rule each one plays, worked out by the
 	 * real matcher, with a word on why where it isn't plain.
 	 */
-	import { matchRule } from '#lib/glowing-ice/rules.js';
+	import { matchRule } from '#glowing-ice';
 	import { RULES, caseOf } from './journal.js';
 
 	/** @type {{ cases: { id: string, why?: string }[] }} */

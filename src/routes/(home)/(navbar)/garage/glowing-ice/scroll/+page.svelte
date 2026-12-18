@@ -4,8 +4,8 @@
 	 * each page scroll on its own stage, and what changes when it does. The page is its own
 	 * example: long, on a stage of its own, and its last link leaves from where it was read.
 	 */
-	import { resolve } from '$app/paths';
 	import Code from '../Code.svelte';
+	import { hrefOf } from '../place.js';
 	import { SCROLL, SCROLL_LISTEN } from '../samples.js';
 	import ScrollLab from './ScrollLab.svelte';
 </script>
@@ -64,11 +64,8 @@
 			<code>early: true</code> (in a fork of SvelteKit, for now).
 		</p>
 		<p>
-			Try it here: scroll a little way down this page, open the <a
-				href={resolve('garage/glowing-ice/demo')}
-			>
-				demo
-			</a>, then press the browser's back button.
+			Try it here: scroll a little way down this page, open the <a href={hrefOf('demo')}> demo </a>,
+			then press the browser's back button.
 		</p>
 
 		<h2>What changes when the stage scrolls</h2>
@@ -97,12 +94,12 @@
 
 		<h2>This page is the example</h2>
 		<p>
-			It stands on a stage of its own, inside the docs' Glowing Ice, which this site gives
+			It stands on a stage of its own, inside the docs' Glowing Ice, which has
 			<code>scroll</code>. You have read it to the end; follow the link below, and it leaves from
 			right here, while the next page starts at its top.
 		</p>
 		<p class="onward">
-			<a class="onward-link" href={resolve('garage/glowing-ice/demo')}>
+			<a class="onward-link" href={hrefOf('demo')}>
 				On to the demo<svg viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M4 12H19M13 6L19 12L13 18" />
 				</svg>

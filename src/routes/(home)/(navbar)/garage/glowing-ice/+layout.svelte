@@ -2,27 +2,28 @@
 	/*
 	 * The Glowing Ice docs: a guide, rules by example, scope, scroll and a demo, in a look of
 	 * their own (clear ice: glacier white, deep arctic ink, a cyan glow for what is current
-	 * or focused, and panels cut at one corner like a facet), so they can leave this site as
-	 * they are.
+	 * or focused, and panels cut at one corner like a facet). They bring what they need (type,
+	 * a reset, titles for the head in metadata.js), so they can stand in any app as tall as
+	 * its window; place.js says where they stand in this one.
 	 *
 	 * The docs animate their own pages with a nested Glowing Ice: its `scope` is this
-	 * layout's route id, so the navbar shell's instance leaves navigations in here to it,
+	 * layout's route id, so an instance around the docs leaves navigations in here to it,
 	 * and the bar below stays put while pages pass.
 	 */
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import GlowingIce from '#lib/glowing-ice/GlowingIce.svelte';
-	import { within } from '#lib/glowing-ice/rules.js';
-	import docsRules, { DOCS } from './docsRules.js';
+	import { GlowingIce, within } from '#glowing-ice';
+	import docsRules from './docsRules.js';
+	import { DOCS, hrefOf } from './place.js';
+	import './reset.css';
 
 	let { children } = $props();
 
 	const sections = [
-		{ label: 'Guide', href: resolve('garage/glowing-ice'), route: DOCS, exact: true },
-		{ label: 'Rules', href: resolve('garage/glowing-ice/rules'), route: `${DOCS}/rules` },
-		{ label: 'Scope', href: resolve('garage/glowing-ice/scope'), route: `${DOCS}/scope` },
-		{ label: 'Scroll', href: resolve('garage/glowing-ice/scroll'), route: `${DOCS}/scroll` },
-		{ label: 'Demo', href: resolve('garage/glowing-ice/demo'), route: `${DOCS}/demo` }
+		{ label: 'Guide', href: hrefOf(), route: DOCS, exact: true },
+		{ label: 'Rules', href: hrefOf('rules'), route: `${DOCS}/rules` },
+		{ label: 'Scope', href: hrefOf('scope'), route: `${DOCS}/scope` },
+		{ label: 'Scroll', href: hrefOf('scroll'), route: `${DOCS}/scroll` },
+		{ label: 'Demo', href: hrefOf('demo'), route: `${DOCS}/demo` }
 	];
 
 	/** @param {{ route: string, exact?: boolean }} section */
@@ -57,7 +58,7 @@
 
 <style>
 	/* Archivo (wdth 62–125, wght 100–900) and Martian Mono (wdth 75–112.5, wght 100–800),
-	   self-hosted under SIL OFL (static/fonts/glowing-ice), latin subset. Not preloaded: a
+	   self-hosted under SIL OFL (fonts/), latin subset. Not preloaded: a
 	   docs page swaps its face in harmlessly, and on a client-side visit a preload would
 	   only fetch the file a second time. */
 	@font-face {
@@ -65,7 +66,7 @@
 		font-weight: 100 900;
 		font-stretch: 62% 125%;
 		font-display: swap;
-		src: url('/fonts/glowing-ice/archivo-latin.woff2') format('woff2');
+		src: url('./fonts/archivo-latin.woff2') format('woff2');
 		unicode-range:
 			U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
 			U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -76,7 +77,7 @@
 		font-weight: 100 800;
 		font-stretch: 75% 112.5%;
 		font-display: swap;
-		src: url('/fonts/glowing-ice/martian-mono-latin.woff2') format('woff2');
+		src: url('./fonts/martian-mono-latin.woff2') format('woff2');
 		unicode-range:
 			U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
 			U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -100,7 +101,7 @@
 		--gi-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
 		--gi-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 		--gi-edge: 1.25rem;
-		/* Panels lose one corner, like a facet. */
+		/* Panels lose one corner, like a facet. The demo's `grow` lands on it (demoRules.js). */
 		--gi-cut: 0.875rem;
 		--gi-facet: polygon(0 0, calc(100% - var(--gi-cut)) 0, 100% var(--gi-cut), 100% 100%, 0 100%);
 
@@ -253,7 +254,7 @@
 
 	/*
 	 * Reading: the pages' shared type. Fixed rem sizes only, stepping at container widths
-	 * (rem is the site's angular unit, set per device tier). Text runs in a 40rem measure.
+	 * (rem may be an angular unit, set per device tier, as on andriytyurnikov.me). Text runs in a 40rem measure.
 	 */
 	.ice :global(.gi-page) {
 		container-type: inline-size;

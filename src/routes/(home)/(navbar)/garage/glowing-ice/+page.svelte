@@ -1,8 +1,8 @@
 <script>
-	import { resolve } from '$app/paths';
 	import Code from './Code.svelte';
 	import Fields from './Fields.svelte';
-	import { BACK, CUSTOM, LAYOUT, NESTED, RULES } from './samples.js';
+	import { hrefOf } from './place.js';
+	import { BACK, CUSTOM, GROW, GROW_MARKS, LAYOUT, NESTED, RULES } from './samples.js';
 
 	const PROPS = [
 		{
@@ -14,13 +14,13 @@
 			name: 'scope',
 			type: 'string',
 			about: "For an instance in a deeper layout: that layout's route id.",
-			href: resolve('garage/glowing-ice/scope')
+			href: hrefOf('scope')
 		},
 		{
 			name: 'scroll',
 			type: 'boolean',
 			about: 'Each page scrolls on its own stage, and back and forward return to where it was.',
-			href: resolve('garage/glowing-ice/scroll')
+			href: hrefOf('scroll')
 		},
 		{
 			name: 'debug',
@@ -28,6 +28,27 @@
 			about: 'Logs each navigation, its route ids and the rule it matched.'
 		},
 		{ name: 'children', type: 'Snippet', about: "The layout's children." }
+	];
+
+	const TRANSITIONS = [
+		{
+			name: 'thaw',
+			type: '{ y?, amount? }',
+			about:
+				'A page comes in from a blur and a small drift, and leaves the same way. y is the drift in rem (0.75), amount the blur in px (6).'
+		},
+		{
+			name: 'grow',
+			type: '{ cut?, reveal? }',
+			about:
+				"A page grows out of the tile that leads to it, and shrinks back into it. cut is how much of the tile's top right corner is cut off, in rem (0). reveal scrolls the tile or picture on the arriving page into view first (false)."
+		},
+		{
+			name: 'sink',
+			type: '{ depth?, dim? }',
+			about:
+				'The page under a growing one sinks back and dims; on its way back in it only brightens. depth is how much smaller it gets (0.05), dim how much darker (0.5).'
+		}
 	];
 </script>
 
@@ -46,10 +67,10 @@
 				share the screen for one transition, and your rules say which one plays.
 			</p>
 			<p class="actions">
-				<a class="action action--deep" href={resolve('garage/glowing-ice/demo')}>
+				<a class="action action--deep" href={hrefOf('demo')}>
 					See it move{@render arrow()}
 				</a>
-				<a class="action" href={resolve('garage/glowing-ice/rules')}>
+				<a class="action" href={hrefOf('rules')}>
 					Rules, by example{@render arrow()}
 				</a>
 			</p>
@@ -72,8 +93,8 @@
 			</p>
 			<Code file="src/routes/transitionRules.js" code={RULES} />
 			<p>
-				<a href={resolve('garage/glowing-ice/rules')}>Rules</a> takes one app's rules apart, a condition
-				at a time, with a matcher to try them on.
+				<a href={hrefOf('rules')}>Rules</a> takes one app's rules apart, a condition at a time, with a
+				matcher to try them on.
 			</p>
 
 			<h2>Nested layouts</h2>
@@ -85,9 +106,8 @@
 			</p>
 			<Code file="src/routes/docs/+layout.svelte" code={NESTED} />
 			<p>
-				This site nests four, down to the demo. <a href={resolve('garage/glowing-ice/scope')}>
-					Scope
-				</a> maps them, and shows which one plays which navigation.
+				<a href={hrefOf('scope')}>Scope</a> maps an app that nests four, and shows which one plays which
+				navigation.
 			</p>
 
 			<h2>Pages that scroll</h2>
@@ -96,7 +116,7 @@
 				scroll too, and the page you leave jumps. With <code>scroll</code>, each page scrolls on a
 				stage of its own: the old one leaves from where you were, the new one starts at its top, and
 				back and forward return each to where it was.
-				<a href={resolve('garage/glowing-ice/scroll')}>Scroll</a> shows the difference side by side.
+				<a href={hrefOf('scroll')}>Scroll</a> shows the difference side by side.
 			</p>
 
 			<h2>Back and forward</h2>
@@ -118,6 +138,24 @@
 				order.
 			</p>
 
+			<h2>Transitions it comes with</h2>
+			<p>
+				Three come from <code>glowing-ice/transitions</code>, apart from the component, so an app
+				that doesn't use them doesn't load them. Each also takes <code>delay</code>,
+				<code>duration</code> and <code>easing</code>.
+			</p>
+			<Fields fields={TRANSITIONS} />
+			<p>
+				<code>grow</code> and <code>sink</code> make a pair: one page opens out of a tile while the other
+				sinks under it, and the way back is the same, reversed.
+			</p>
+			<Code file="src/routes/transitionRules.js" code={GROW} />
+			<p>
+				<code>grow</code> finds its two ends by name: <code>data-gi-grow-tile</code> on the tile,
+				<code>data-gi-grow-stage</code> around the page's own picture.
+			</p>
+			<Code code={GROW_MARKS} />
+
 			<h2 id="your-own">Bring your own transition</h2>
 			<p>
 				A rule plays any Svelte transition: <code>fade</code>, <code>fly</code>, <code>scale</code>,
@@ -133,7 +171,7 @@
 			<p>
 				Measure what is on screen, not only where it is. A tile scrolled off the field, or a plate
 				the page was read past, is still in the layout, but there is nothing to see there to grow
-				from. The demo's transition grows from a tile while any of it is in sight, and lands on what
+				from. <code>grow</code> grows from a tile while any of it is in sight, and lands on what
 				shows of it; the plate needs half, as what is in sight of it is what shrinks. Otherwise it
 				thaws. Asked to with <code>reveal: true</code>, it scrolls the page coming in to its end
 				first; never the page going out, which is on screen.
@@ -142,12 +180,12 @@
 				Then match what is drawn, not only the boxes. A plate that runs the length of a long page is
 				mostly out of sight, so it is what is in sight of it that shrinks onto the tile. And a
 				picture that covers its box is framed by that box: a tall plate shows its drawing larger
-				than a wide tile shows the same one. The demo's transition reframes the plate's picture as
-				the tile's at the small end, in <code>tick</code>, which Svelte calls from the same
-				animation as <code>css</code>, so the drawing lands where the tile's is and doesn't jump. It
-				also holds the tile still till the page has landed. A transition measures once, and a hover
-				can move the tile after that: going back, the field returns under a pointer that rested
-				where the tile is, and the tile's zoom would play under the shrinking page.
+				than a wide tile shows the same one. <code>grow</code> reframes the plate's picture as the
+				tile's at the small end, in <code>tick</code>, which Svelte calls from the same animation as
+				<code>css</code>, so the drawing lands where the tile's is and doesn't jump. It also holds
+				the tile still till the page has landed. A transition measures once, and a hover can move
+				the tile after that: going back, the field returns under a pointer that rested where the
+				tile is, and the tile's zoom would play under the shrinking page.
 			</p>
 
 			<h2>Props</h2>
@@ -171,9 +209,9 @@
 
 			<h2>Status</h2>
 			<p>
-				Research, in progress. Glowing Ice is not on npm yet: it is two files,
-				<code>GlowingIce.svelte</code> and <code>rules.js</code>, written for SvelteKit 3 and Svelte
-				5. It does not use the View Transitions API yet.
+				Research, in progress. Glowing Ice is not on npm yet; it will be <code>glowing-ice</code>,
+				the name these samples import from. It is written for SvelteKit 3 and Svelte 5, and does not
+				use the View Transitions API yet.
 			</p>
 		</div>
 	</article>
@@ -190,7 +228,7 @@
 				color-mix(in oklab, var(--gi-ground) 72%, transparent),
 				color-mix(in oklab, var(--gi-ground) 30%, transparent)
 			),
-			url('/images/glowing-ice.webp') center / cover;
+			url('./ice.webp') center / cover;
 		clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%);
 	}
 

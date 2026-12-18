@@ -1,47 +1,47 @@
 <script>
 	/*
-	 * This site's four nested Glowing Ice instances, drawn as nested frames: the site's, the
-	 * navbar shell's, the docs' and the demo's. Pick a navigation and the map plays it: the
+	 * An app's four nested Glowing Ice instances, drawn as nested frames: the site's, the app
+	 * shell's, the docs' and a tour's inside them. Pick a navigation and the map plays it: the
 	 * deepest instance whose scope holds both ends lights up, and the page passes inside its
 	 * frame while everything outside stays put. Worked out with the real `within`.
 	 */
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { within } from '#lib/glowing-ice/rules.js';
+	import { within } from '#glowing-ice';
+	import { thaw } from '#glowing-ice/transitions';
 	import Choices from '../Choices.svelte';
-	import { DOCS } from '../docsRules.js';
-	import { thaw } from '../transitions.js';
 
-	const DEMO = `${DOCS}/demo`;
-	const GARAGE = '/(home)/(navbar)/garage';
+	const APP = '/(app)';
+	const DOCS = `${APP}/docs`;
+	const TOUR = `${DOCS}/tour`;
 
 	const LEVELS = [
 		{ name: 'Site', scope: '/', chrome: [] },
-		{ name: 'Navbar shell', scope: '/(home)/(navbar)', chrome: ['Home', 'My garage', 'About'] },
-		{ name: 'Docs', scope: DOCS, chrome: ['Guide', 'Rules', 'Scope', 'Scroll', 'Demo'] },
-		{ name: 'Demo', scope: DEMO, chrome: ['Dive in', 'Surface', 'Onward', 'Backward'] }
+		{ name: 'App shell', scope: APP, chrome: ['Home', 'Blog', 'Docs'] },
+		{ name: 'Docs', scope: DOCS, chrome: ['Guide', 'API', 'Tour'] },
+		{ name: 'Tour', scope: TOUR, chrome: ['Step 1', 'Step 2', 'Step 3'] }
 	];
 
 	/** @type {Record<string, string>} */
 	const PAGES = {
-		'/(home)': 'Home',
-		[GARAGE]: 'Garage',
+		'/': 'Home',
+		[`${APP}/blog`]: 'Blog',
 		[DOCS]: 'Guide',
-		[`${DOCS}/rules`]: 'Rules',
-		[DEMO]: 'Field',
-		[`${DEMO}/[stage]`]: 'Pancake'
+		[`${DOCS}/api`]: 'API',
+		[TOUR]: 'Tour',
+		[`${TOUR}/[step]`]: 'Step 1'
 	};
 
 	const TRIPS = [
-		{ id: 'home-garage', from: '/(home)', to: GARAGE },
-		{ id: 'garage-guide', from: GARAGE, to: DOCS },
-		{ id: 'guide-rules', from: DOCS, to: `${DOCS}/rules` },
-		{ id: 'rules-field', from: `${DOCS}/rules`, to: DEMO },
-		{ id: 'field-pancake', from: DEMO, to: `${DEMO}/[stage]` },
-		{ id: 'pancake-home', from: `${DEMO}/[stage]`, to: '/(home)' }
+		{ id: 'home-blog', from: '/', to: `${APP}/blog` },
+		{ id: 'blog-guide', from: `${APP}/blog`, to: DOCS },
+		{ id: 'guide-api', from: DOCS, to: `${DOCS}/api` },
+		{ id: 'api-tour', from: `${DOCS}/api`, to: TOUR },
+		{ id: 'tour-step', from: TOUR, to: `${TOUR}/[step]` },
+		{ id: 'step-home', from: `${TOUR}/[step]`, to: '/' }
 	].map((trip) => ({ ...trip, label: `${PAGES[trip.from]} to ${PAGES[trip.to]}` }));
 
-	let chosen = $state('guide-rules');
+	let chosen = $state('guide-api');
 	const trip = $derived(TRIPS.find((each) => each.id === chosen) ?? TRIPS[0]);
 
 	/** The deepest instance whose scope holds both ends plays the navigation. */
@@ -100,7 +100,7 @@
 		<p class="frame-head">
 			<span class="frame-name">{level.name}</span>
 			<code class="frame-scope">
-				{level.scope === '/' ? 'no scope' : level.scope.replace(GARAGE, '…')}
+				{level.scope === '/' ? 'no scope' : level.scope}
 			</code>
 			<span class="frame-state">{stateOf(depth)}</span>
 		</p>
@@ -127,7 +127,7 @@
 	{:else}
 		<div class="page">
 			<span class="page-name">{PAGES[at]}</span>
-			<code class="page-route">{at.replace(GARAGE, '…')}</code>
+			<code class="page-route">{at}</code>
 		</div>
 	{/if}
 {/snippet}

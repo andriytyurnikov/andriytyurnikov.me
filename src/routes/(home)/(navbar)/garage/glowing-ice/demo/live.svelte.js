@@ -3,7 +3,7 @@
  * report it themselves, through their hooks.
  */
 
-/** @typedef {import('#lib/glowing-ice/rules.js').Rule & { name: string, how: string }} NamedRule */
+/** @typedef {import('#glowing-ice').Rule & { name: string, how: string }} NamedRule */
 
 export const live = $state({
 	/** The name of the rule that played last. @type {string | null} */
@@ -39,7 +39,7 @@ export function observed(rule) {
  * @returns {NamedRule}
  */
 export function slowed(rule, factor) {
-	/** @param {import('#lib/glowing-ice/rules.js').TransitionSpec | undefined} spec */
+	/** @param {import('#glowing-ice').TransitionSpec | undefined} spec */
 	const slow = (spec) =>
 		spec && {
 			...spec,

@@ -1,8 +1,8 @@
 import { expoOut } from 'svelte/easing';
 
 /*
- * Transitions the docs play, written as ordinary Svelte transitions, the way any rule can
- * bring its own.
+ * The transitions Glowing Ice comes with, for a rule to play: ordinary Svelte transitions, as
+ * an app's own would be, with nothing here the component needs.
  */
 
 /**
@@ -27,9 +27,10 @@ export function thaw(
 
 /**
  * A page grows out of the tile that leads to it, and going out shrinks back into it. At the
- * small end, what is in sight of the page's plate (`[data-stage="name"]`) lies exactly over
- * the tile of the same name (`[data-tile="name"]`), cropped to the tile; at the large end the
- * page fills its stage. A plate can run on below its stage, as it does beside a long page.
+ * small end, what is in sight of the page's plate (`[data-gi-grow-stage="name"]`) lies exactly
+ * over the tile of the same name (`[data-gi-grow-tile="name"]`), cropped to the tile; at
+ * the large end the page fills its stage. A plate can run on below its stage, as it does beside
+ * a long page.
  *
  * A picture that covers its box from the middle (an svg's `xMidYMid slice`, an img's
  * `object-fit: cover`) is framed by that box: a tall plate shows its drawing larger than a
@@ -51,19 +52,21 @@ export function thaw(
  * stage, so it can find the tile in whichever page holds it. Going out, it lifts its page
  * above the arriving one, to be seen going.
  * @param {HTMLElement} node
- * @param {{ delay?: number, duration?: number, easing?: (t: number) => number, reveal?: boolean }} [params]
+ * @param {{ delay?: number, duration?: number, easing?: (t: number) => number, cut?: number, reveal?: boolean }} [params]
+ *   `cut` is how much of the tile's top right corner is cut off, in rem, for the page to land
+ *   on a tile of that shape.
  * @param {{ direction?: 'in' | 'out' | 'both' }} [options]
  */
 export function grow(
 	node,
-	{ delay = 0, duration = 620, easing = expoOut, reveal = false } = {},
+	{ delay = 0, duration = 620, easing = expoOut, cut = 0, reveal = false } = {},
 	{ direction = 'in' } = {}
 ) {
 	return () => {
 		if (direction === 'out') node.style.zIndex = '2';
-		const plate = node.querySelector('[data-stage]');
-		const name = plate?.getAttribute('data-stage');
-		const tile = name ? document.querySelector(`[data-tile="${CSS.escape(name)}"]`) : null;
+		const plate = node.querySelector('[data-gi-grow-stage]');
+		const name = plate?.getAttribute('data-gi-grow-stage');
+		const tile = name ? document.querySelector(`[data-gi-grow-tile="${CSS.escape(name)}"]`) : null;
 		if (!plate || !tile) return thaw(node, { delay, duration, easing });
 
 		// The plate is on this page and the tile on the other: coming in, the plate is the end
@@ -85,7 +88,7 @@ export function grow(
 		if (!inSight()) return thaw(node, { delay, duration, easing });
 
 		// The tile holds still, as it is drawn now, till the page has landed. A hover could move
-		// it meanwhile (the demo's art zooms), under a page that measured it once: the field
+		// it meanwhile (as a tile's picture that zooms), under a page that measured it once: the field
 		// comes back under a pointer that rested where the tile is.
 		const held = [tile, tile.querySelector('svg[viewBox], img')].filter((el) => el !== null);
 		held.forEach(hold);
@@ -95,7 +98,6 @@ export function grow(
 		const ccy = crop.top - box.top + crop.height / 2;
 		const tcx = t.left - box.left + t.width / 2;
 		const tcy = t.top - box.top + t.height / 2;
-		const cut = parseFloat(getComputedStyle(tile).getPropertyValue('--gi-cut')) || 0;
 		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
 		// At the small end, the plate's drawing moves and scales, within the plate, to where the
