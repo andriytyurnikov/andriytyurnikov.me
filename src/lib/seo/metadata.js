@@ -8,8 +8,6 @@
  * per page — means the document head is rendered exactly once, so there is no
  * risk of two layouts emitting a competing <title> or duplicate og: tags.
  */
-import { METADATA as GLOWING_ICE } from '../../routes/(home)/(navbar)/garage/glowing-ice/metadata.js';
-import { DOCS } from '../../routes/(home)/(navbar)/garage/glowing-ice/place.js';
 
 export const SITE_URL = 'https://andriytyurnikov.me';
 export const SITE_NAME = 'Andriy Tyurnikov';
@@ -53,10 +51,6 @@ export const METADATA = {
 		description:
 			'Sizing type by the angle it subtends at the eye rather than by pixels, so text stays comfortable at any viewing distance.'
 	},
-	// The Glowing Ice docs bring their own, beneath their layout's route id.
-	...Object.fromEntries(
-		Object.entries(GLOWING_ICE).map(([page, metadata]) => [DOCS + page, metadata])
-	),
 	'/(home)/(navbar)/garage/mobile-first-layouts': {
 		title: 'Mobile-first Layouts — Andriy Tyurnikov',
 		description:

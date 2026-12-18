@@ -51,12 +51,11 @@
 		"@vercel/speed-insights": "^2.1.1",
 		"cuelume": "^0.2.10",
 		"dialkit": "3",
+		"glowing-ice": "github:glowing-ice/glowing-ice.github.io#2651c352c440bfe1a0a46b86963ab26b656e5b77",
 		"tailwindcss": "^4.3.5",
 		"three": "^0.187.0"
 	},
 	"imports": {
-		"#glowing-ice": "./src/lib/glowing-ice/index.js",
-		"#glowing-ice/transitions": "./src/lib/glowing-ice/transitions.js",
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	}

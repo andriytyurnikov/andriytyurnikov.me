@@ -12,9 +12,6 @@ src/
   lib/
     cuelume/       Cuelume (interaction sounds) for SvelteKit: a layout component that binds
                    cues and sounds navigations, and the remembered Sound setting
-    glowing-ice/   GlowingIce — page transitions chosen by rules (guide, rules, scope,
-                   scroll and a demo at /garage/glowing-ice); imported as #glowing-ice and
-                   #glowing-ice/transitions, on its way to a package of its own
     orientation/   Screen Orientation API exposed to CSS as a class, data-attr and custom property
     seo/           Per-route <title>/description/OG metadata, rendered once in the root layout
   routes/
@@ -28,6 +25,11 @@ src/
 
 Route groups carry their own stylesheet and font subset, so the two halves of the
 site do not pay for each other's CSS.
+
+Page transitions are [Glowing Ice](https://glowing-ice.github.io/), which grew up here. Until
+it is on npm, `package.json` pins a commit of the `package` branch in
+[its repo](https://github.com/glowing-ice/glowing-ice.github.io); its README says how that
+branch is refreshed. `/garage/glowing-ice` redirects to the site.
 
 ## Development
 

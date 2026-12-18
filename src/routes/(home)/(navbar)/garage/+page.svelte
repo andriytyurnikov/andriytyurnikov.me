@@ -5,14 +5,15 @@
 
 	// Each line says what the experiment proves, in the words of its own description.
 	// Glowing Ice heads the board (user, 2026-12-17), then Skywalk, which lives in the
-	// playground, at /skywalk.
+	// playground, at /skywalk. Glowing Ice and ErgoUI are published elsewhere, so their rows
+	// leave the site and end in ↗ (the Leaving Rule).
 	// Mobile-first Layouts left it the same day: reachable by URL only, so vite.config.js
 	// prerenders it.
 	const departures = [
 		{
 			label: 'Glowing Ice',
 			claim: 'Rule-driven page transitions for SvelteKit',
-			href: resolve('garage/glowing-ice')
+			href: 'https://glowing-ice.github.io/'
 		},
 		{
 			label: 'Skywalk Experiment',
@@ -20,8 +21,7 @@
 			href: resolve('skywalk')
 		},
 		// ErgoUI overtakes Ergonomic Typography, the type calculator, and consolidates it; the
-		// calculator is hidden, reachable by URL only. ErgoUI is published elsewhere, so its row
-		// leaves the site and ends in ↗ (the Leaving Rule).
+		// calculator is hidden, reachable by URL only.
 		{
 			label: 'ErgoUI',
 			claim: 'Ergonomic UI for the real world',

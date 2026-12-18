@@ -1,7 +1,7 @@
 <script>
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { GlowingIce } from '#glowing-ice';
+	import { GlowingIce } from 'glowing-ice';
 	import { sound } from '#lib/cuelume/sound.svelte.js';
 
 	let { children } = $props();

@@ -4,7 +4,7 @@
 	let { children } = $props();
 
 	import transitionRules from './transitionRules';
-	import { GlowingIce } from '#glowing-ice';
+	import { GlowingIce } from 'glowing-ice';
 	import Cuelume from '#lib/cuelume/Cuelume.svelte';
 </script>
 
