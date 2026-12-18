@@ -21,14 +21,14 @@ const KEYS = [
 	{ y: -150, far: 320, fog: [200, 214, 228], top: [214, 224, 234], pace: 8 }
 ];
 
-export const LOOP = 8000;
+const LOOP = 8000;
 // A camera neither turned nor banked.
 const LEVEL = [0, 0];
-export const CAP = -8;
+const CAP = -8;
 const CELL = 1500;
 const NEAR_FAR = [600, 2000];
-export const SWELL = 3;
-export const DIP = 300;
+const SWELL = 3;
+const DIP = 300;
 const COUNT = 8000;
 /** Degrees the camera sees from the top of the canvas to the bottom. */
 export const FOV = 30;
@@ -278,7 +278,7 @@ const STRIDE = 7 * 4;
  * scale rand*rand*1.5 + 0.5 on a 64-unit plane. A wider band (±1500) is only seen far away.
  * Sorted far to near, with each sprite's z alongside, to find the ones in range.
  */
-export function layout() {
+function layout() {
 	let seed = 12345;
 	const rnd = () => {
 		seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

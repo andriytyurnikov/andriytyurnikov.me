@@ -276,7 +276,6 @@
      tour then starts as promptly as one by a hovered click. -->
 <div class="skywalk" data-sveltekit-preload-code="eager" data-dialog={dialogLook} {@attach wheel}>
 	<CloudSky
-		renderer={lab.sky}
 		{depth}
 		side={stop}
 		move={zoom.move}
