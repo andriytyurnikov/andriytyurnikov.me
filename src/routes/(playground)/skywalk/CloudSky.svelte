@@ -1,7 +1,8 @@
 <!--
-	The sky the panels float in: mrdoob's clouds (clouds.js), flown at a depth. A change of depth is
-	one ease-out quart, however many levels it crosses, and the camera turns toward the picked spot as
-	it goes; between changes it drifts, faster the deeper it is.
+	The sky the panels float in: mrdoob's clouds (clouds.js), or the lab's CSS 3D ones (layers.js,
+	puffs.js, loaded when picked), flown at a depth. A change of depth is one ease-out quart, however
+	many levels it crosses, and the camera turns toward the picked spot as it goes; between changes it
+	drifts, faster the deeper it is.
 
 	One frame loop on one clock: each frame's timestamp, the time the pages' zoom animations run on
 	too, so sky and panels move as one. It asks for frames only while something moves: under
@@ -24,6 +25,7 @@
 
 	/**
 	 * @type {{
+	 *   renderer?: 'sprites' | 'css' | 'puffs',
 	 *   depth: number,
 	 *   side?: number,
 	 *   move?: import('#lib/zoom/zoom.js').Move | null,
@@ -36,13 +38,14 @@
 	 * its depth: between two pages at one depth the camera swerves across to the page beside, as the
 	 * pages' camera does (see passCamera). move is the pages' move, read as a glide
 	 * starts, so sky and pages take the same time; without one, a glide takes 600 ms (300 with
-	 * reduced motion).
+	 * reduced motion). renderer is what draws the clouds; a new one starts on a new canvas, the
+	 * flight going on where it was.
 	 */
-	let { depth, side = 0, move = null, view, onerror, ...rest } = $props();
+	let { renderer = 'sprites', depth, side = 0, move = null, view, onerror, ...rest } = $props();
 
 	const reduce = new MediaQuery('prefers-reduced-motion: reduce');
 
-	/** @type {ReturnType<typeof createClouds>} */
+	/** @type {{ paint: (z: number, dist: number, cam: number[], turn: number[], ahead: number[]) => void, destroy: () => void } | null} */
 	let clouds = null;
 
 	// The loop's own state: plain variables, so a frame costs no reactivity.
@@ -91,7 +94,9 @@
 		}
 		const drifting = !reduce.current;
 		if (drifting) dist += (z - z0) * DIVE + dt * DRIFT * look(z).pace;
-		clouds?.paint(z, dist, cam, turn);
+		// Where the glide ends, for a sky that draws ahead of itself: its depth, and how far off it is.
+		const to = glide ? glide.z1 : z;
+		clouds?.paint(z, dist, cam, turn, [to, drifting ? (to - z) * DIVE : 0]);
 		if (glide || drifting) wake();
 		else last = null;
 	};
@@ -102,15 +107,28 @@
 	};
 
 	/**
-	 * The canvas, attached: the scene starts with it and ends with it.
-	 * @param {HTMLCanvasElement} canvas
+	 * The canvas (an empty div for the CSS layers), attached: the scene starts with it and ends with it.
+	 * @param {any} canvas
 	 */
 	const sky = (canvas) => {
-		clouds = untrack(() =>
-			createClouds(canvas, asset('images/skywalk/clouds.png'), onerror, { invalidate: wake })
-		);
-		wake();
+		let gone = false;
+		const kind = untrack(() => renderer);
+		/** @param {typeof createClouds | typeof import('./layers.js').createClouds} create */
+		const start = (create) => {
+			if (gone) return;
+			clouds = untrack(() =>
+				create(canvas, asset('images/skywalk/clouds.png'), onerror, { invalidate: wake })
+			);
+			wake();
+		};
+		if (kind !== 'sprites')
+			(kind === 'css' ? import('./layers.js') : import('./puffs.js')).then(
+				(module) => start(module.createClouds),
+				() => onerror('These clouds failed to load. Reload the page to try again.')
+			);
+		else start(createClouds);
 		return () => {
+			gone = true;
 			cancelAnimationFrame(raf);
 			raf = 0;
 			clouds?.destroy();
@@ -152,12 +170,16 @@
 	});
 </script>
 
-<canvas
-	class="scene"
-	{@attach sky}
-	aria-label="Clouds. Scroll, drag up or down, or use the arrow keys to change depth."
-	{...rest}
-></canvas>
+{#key renderer}
+	<svelte:element
+		this={renderer === 'sprites' ? 'canvas' : 'div'}
+		class="scene"
+		role="img"
+		{@attach sky}
+		aria-label="Clouds. Scroll, drag up or down, or use the arrow keys to change depth."
+		{...rest}
+	></svelte:element>
+{/key}
 
 <style>
 	.scene {

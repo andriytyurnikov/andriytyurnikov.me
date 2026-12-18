@@ -6,6 +6,7 @@
 
 /**
  * @typedef {{
+ *   sky: 'sprites' | 'css' | 'puffs',
  *   cancel: 'back' | 'cancel',
  *   spotlight: 'still' | 'glide' | 'stretch' | 'spring',
  *   hud: 'outline' | 'fill',
@@ -15,6 +16,19 @@
 
 /** @satisfies {import('dialkit/svelte').DialConfig} */
 export const LAB = {
+	/**
+	 * What draws the clouds (CloudSky): mrdoob's sprites in WebGL (clouds.js), CSS 3D layers (layers.js),
+	 * or a few hundred CSS 3D puffs (puffs.js).
+	 */
+	sky: {
+		type: 'select',
+		options: [
+			{ value: 'sprites', label: 'Sprites' },
+			{ value: 'css', label: 'Baked CSS' },
+			{ value: 'puffs', label: 'CSS puffs' }
+		],
+		default: 'sprites'
+	},
 	/** How Cancel and Escape close the dialog (LogDialog). */
 	cancel: {
 		type: 'select',
