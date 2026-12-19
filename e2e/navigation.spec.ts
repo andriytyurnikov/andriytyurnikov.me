@@ -1,18 +1,30 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+/** A destination in the navbar, which every page inside the shell has. */
+const navbar = (page: Page, name: string) =>
+	page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name, exact: true });
+
+/** The page's own heading: its h1. */
+const title = (page: Page, name: string) =>
+	page.getByRole('heading', { level: 1, name, exact: true });
+
+/** The home page's way to the Garage. */
+const garageRow = (page: Page) => page.getByRole('link', { name: 'Research, in progress' });
 
 test.describe('Navigation', () => {
 	test('home page loads with content', async ({ page }) => {
 		await page.goto('/');
-		await expect(page.locator('.p-name')).toContainText('Andriy Tyurnikov');
-		await expect(page.locator('.p-job-title')).toContainText('Web Developer');
-		await expect(page.locator('.ui-photo')).toBeVisible();
+		await expect(title(page, 'Andriy Tyurnikov')).toBeVisible();
+		await expect(page.locator('.p-job-title')).toHaveText('Full-stack product developer');
+		await expect(page.getByRole('link', { name: 'Email' })).toHaveAttribute('href', /^mailto:/);
+		await expect(garageRow(page)).toBeVisible();
 	});
 
-	test('home to garage navigation via CTA', async ({ page }) => {
+	test('home leads to the garage', async ({ page }) => {
 		await page.goto('/');
-		await page.click('text=MY GARAGE');
+		await garageRow(page).click();
 		await expect(page).toHaveURL('/garage');
-		await expect(page.locator('text=Work with the garage door up').first()).toBeVisible();
+		await expect(title(page, 'My garage')).toBeVisible();
 	});
 
 	test('garage page shows experiment links', async ({ page }) => {
@@ -33,39 +45,42 @@ test.describe('Navigation', () => {
 
 	test('navbar home link works', async ({ page }) => {
 		await page.goto('/garage');
-		await page.click('a.ui-navbar-item >> text=Home');
+		await navbar(page, 'Home').click();
 		await expect(page).toHaveURL('/');
+		await expect(title(page, 'Andriy Tyurnikov')).toBeVisible();
 	});
 
 	test('navbar friends link works', async ({ page }) => {
-		await page.goto('/');
-		// Navigate to garage first to access navbar
-		await page.click('text=MY GARAGE');
-		await expect(page).toHaveURL('/garage');
-		await page.click('a.ui-navbar-item >> text=Friends');
+		await page.goto('/garage');
+		await navbar(page, 'Friends').click();
 		await expect(page).toHaveURL('/friends');
+		await expect(title(page, 'Friends in Craft')).toBeVisible();
+		await expect(navbar(page, 'Friends')).toHaveAttribute('aria-current', 'page');
 	});
 
 	test('navbar about link works', async ({ page }) => {
 		await page.goto('/garage');
-		await page.click('a.ui-navbar-item >> text=About');
+		await navbar(page, 'About').click();
 		await expect(page).toHaveURL('/about');
+		await expect(title(page, 'About')).toBeVisible();
+		await expect(navbar(page, 'About')).toHaveAttribute('aria-current', 'page');
 	});
 
 	test('direct URL access works', async ({ page }) => {
-		await page.goto('/garage');
-		await expect(page.locator('text=Work with the garage door up')).toBeVisible();
-
-		await page.goto('/friends');
-		await expect(page).toHaveURL('/friends');
-
-		await page.goto('/about');
-		await expect(page).toHaveURL('/about');
+		for (const [path, name] of [
+			['/garage', 'My garage'],
+			['/friends', 'Friends in Craft'],
+			['/about', 'About']
+		]) {
+			await page.goto(path);
+			await expect(page).toHaveURL(path);
+			await expect(title(page, name)).toBeVisible();
+		}
 	});
 
 	test('browser back button navigation', async ({ page }) => {
 		await page.goto('/');
-		await page.click('text=Research, in progress');
+		await garageRow(page).click();
 		await expect(page).toHaveURL('/garage');
 
 		await page.click('text=Skywalk Experiment');
