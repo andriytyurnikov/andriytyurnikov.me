@@ -5,7 +5,7 @@
  * a row that stays on the site ends in →, and an inline link that stays carries no arrow.
  * Web pages elsewhere open in a new tab and say so to screen readers; mail and app links
  * open where they belong. A link that leaves sounds cuelume's tap as it is pressed; one that
- * stays sounds through the navigation it starts (src/lib/sound), so it carries no cue.
+ * stays sounds through the navigation it starts (cuelume-svelte), so it carries no cue.
  */
 import { OUT_ROW_ARROW, ROW_ARROW } from './arrows.js';
 

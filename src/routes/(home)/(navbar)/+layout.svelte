@@ -2,7 +2,7 @@
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { GlowingIce } from 'glowing-ice';
-	import { sound } from '#lib/sound/index.js';
+	import { sound } from 'cuelume-svelte';
 
 	let { children } = $props();
 

@@ -5,7 +5,7 @@
 
 	import transitionRules from './transitionRules';
 	import { GlowingIce } from 'glowing-ice';
-	import { InteractionSounds } from '#lib/sound/index.js';
+	import { InteractionSounds } from 'cuelume-svelte';
 </script>
 
 <!-- Interaction sounds for the public site (the playground stays silent): marked controls,

@@ -17,7 +17,7 @@
 	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { InteractionSounds, navigationCue, sound } from '#lib/sound/index.js';
+	import { InteractionSounds, navigationCue, sound } from 'cuelume-svelte';
 	import { dragSteps, wheelSteps } from '#lib/steps/steps.js';
 	import { ZoomNavigation } from '#lib/zoom/navigation.svelte.js';
 	import { zoomIn, zoomOut } from '#lib/zoom/zoom.js';
@@ -172,8 +172,7 @@
 	 * The zoom's whoosh: rising on (deeper, or across to the atlas), falling back, stronger for a
 	 * jump of levels, softer when the tour moves. Anything that is not a zoom or a pan keeps
 	 * cuelume's own cue.
-	 * @param {import('@sveltejs/kit').BeforeNavigate} nav
-	 * @returns {import('cuelume').PlayOptions | null}
+	 * @type {import('cuelume-svelte').Navigate}
 	 */
 	const zoomCue = (nav) => {
 		const cue = navigationCue(nav);

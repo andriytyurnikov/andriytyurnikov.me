@@ -537,7 +537,7 @@ The site's wayfinding strip on every page inside the shell: Home, My garage, Fri
 
 ### Sound
 
-Interaction sounds on the public site, synthesized by [cuelume](https://github.com/danielwh2/cuelume) in its default theme (glass, wood and air) at 0.2 of its volume (full was too loud, 0.4 still not quiet enough; user, 2026-12-19), through `src/lib/sound/`. On until the visitor mutes it with the navbar's Sound setting (user, 2026-12-14); the choice is kept in `localStorage` (`sound`: `off`) and reaches the site's other open tabs at once. The playground stays silent. A sound answers a move the visitor made; nothing sounds on its own.
+Interaction sounds on the public site, synthesized by [cuelume](https://github.com/danielwh2/cuelume) in its default theme (glass, wood and air) at 0.2 of its volume (full was too loud, 0.4 still not quiet enough; user, 2026-12-19), through [cuelume-svelte](https://github.com/andriytyurnikov/cuelume-svelte), which grew up here. On until the visitor mutes it with the navbar's Sound setting (user, 2026-12-14); the choice is kept in `localStorage` (`sound`: `off`) and reaches the site's other open tabs at once. The playground stays silent. A sound answers a move the visitor made; nothing sounds on its own.
 
 - **Navigate:** every client-side move between pages, falling on Back. Not a link to the page already open, a form, or a link that leaves the site.
 - **Tap:** a link that leaves the site, as it is pressed (`linkAttrs`, beside the Leaving Rule's ↗ and new tab).

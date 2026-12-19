@@ -12,8 +12,6 @@ src/
   lib/
     orientation/   Screen Orientation API exposed to CSS as a class, data-attr and custom property
     seo/           Per-route <title>/description/OG metadata, rendered once in the root layout
-    sound/         Interaction sounds: all of cuelume, plus a layout component that binds cues and
-                   sounds navigations, levels per cue, and the remembered Sound setting
   routes/
     (home)/        The public site: home, garage, about, friends
     (playground)/  Unlinked experiments — reachable by URL, listed in vite.config.js

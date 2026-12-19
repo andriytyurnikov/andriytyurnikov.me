@@ -14,7 +14,7 @@
 -->
 <script>
 	import { MediaQuery } from 'svelte/reactivity';
-	import { play } from '#lib/sound/index.js';
+	import { play } from 'cuelume-svelte';
 	import { Morph, boxOf, onScreen } from '#lib/morph/morph.js';
 
 	import Act from './Act.svelte';
