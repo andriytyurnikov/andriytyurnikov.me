@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import { countPageViews } from '#lib/analytics/goatcounter.js';
 	import { initOrientationDetection } from '#lib/orientation/orientation.js';
 	import { metadataFor, OG_IMAGE, SITE_NAME, SITE_URL } from '#lib/seo/metadata.js';
 
@@ -9,6 +10,8 @@
 	const meta = $derived(metadataFor(page.route.id, page.data));
 	const canonical = $derived(new URL(page.url.pathname, SITE_URL).href);
 	const ogImage = $derived(new URL(OG_IMAGE, SITE_URL).href);
+
+	countPageViews();
 
 	onMount(() => {
 		return initOrientationDetection();

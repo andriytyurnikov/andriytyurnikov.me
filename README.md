@@ -10,6 +10,7 @@ Vercel as a fully prerendered static site.
 ```
 src/
   lib/
+    analytics/     Page views, counted with GoatCounter on the site itself only
     orientation/   Screen Orientation API exposed to CSS as a class, data-attr and custom property
     seo/           Per-route <title>/description/OG metadata, rendered once in the root layout
   routes/
