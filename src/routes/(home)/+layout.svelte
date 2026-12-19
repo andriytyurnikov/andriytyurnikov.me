@@ -5,12 +5,12 @@
 
 	import transitionRules from './transitionRules';
 	import { GlowingIce } from 'glowing-ice';
-	import Cuelume from '#lib/cuelume/Cuelume.svelte';
+	import { InteractionSounds } from '#lib/sound/index.js';
 </script>
 
 <!-- Interaction sounds for the public site (the playground stays silent): marked controls,
      and a navigate cue on every page move. -->
-<Cuelume />
+<InteractionSounds volume={0.2} />
 
 <div class="bg-black text-white contents">
 	<GlowingIce rules={transitionRules}>

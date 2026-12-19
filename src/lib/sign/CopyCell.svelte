@@ -1,7 +1,6 @@
 <script>
 	import { onDestroy } from 'svelte';
-	import { play } from 'cuelume';
-	import { sound } from '#lib/cuelume/sound.svelte.js';
+	import { play, sound } from '#lib/sound/index.js';
 
 	/*
 	 * The Copy Cell (DESIGN.md): a square as tall as its row, lying over the row's link just

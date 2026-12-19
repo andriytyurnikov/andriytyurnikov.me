@@ -7,7 +7,8 @@
  * audio inside that same click, as browsers require, and answers with the toggle cue;
  * muting is silent at once.
  */
-import { play, setEnabled, unlock } from 'cuelume';
+import { setEnabled, unlock } from 'cuelume';
+import { play } from './voice.js';
 
 const KEY = 'sound';
 
@@ -27,7 +28,7 @@ export const sound = {
 		return enabled;
 	},
 
-	/** Read the stored choice. Call once in the browser, on mount. */
+	/** Read the stored choice. Call in the browser, on mount. */
 	restore() {
 		let stored = null;
 		try {
@@ -36,6 +37,18 @@ export const sound = {
 			// storage refused (private mode, a sandboxed frame): keep the default
 		}
 		apply(stored !== 'off');
+	},
+
+	/**
+	 * Take up a choice made in another tab: a listener for the window's `storage` event, which
+	 * browsers send to every tab of the site but the one that wrote. Its key is null when the
+	 * whole storage was cleared.
+	 * @param {StorageEvent} event
+	 */
+	follow({ key }) {
+		if (key !== KEY && key !== null) return;
+		sound.restore();
+		sound.warm();
 	},
 
 	/** Flip the choice and remember it. Call from the click that asks for it. */

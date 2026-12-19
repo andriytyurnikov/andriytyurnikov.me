@@ -17,9 +17,7 @@
 	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Cuelume from '#lib/cuelume/Cuelume.svelte';
-	import { navigationCue } from '#lib/cuelume/navigation.js';
-	import { sound } from '#lib/cuelume/sound.svelte.js';
+	import { InteractionSounds, navigationCue, sound } from '#lib/sound/index.js';
 	import { dragSteps, wheelSteps } from '#lib/steps/steps.js';
 	import { ZoomNavigation } from '#lib/zoom/navigation.svelte.js';
 	import { zoomIn, zoomOut } from '#lib/zoom/zoom.js';
@@ -394,7 +392,7 @@
 	<p class="sr-only" aria-live="polite">{status}</p>
 </div>
 
-<Cuelume navigate={zoomCue} />
+<InteractionSounds navigate={zoomCue} volume={0.2} />
 
 <!-- The lab's panels, loaded once the page is up, so DialKit never holds up its first view. -->
 {#await import('./LabDials.svelte') then { default: LabDials }}
