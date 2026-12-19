@@ -142,9 +142,11 @@
 
 	const box = $derived.by(() => {
 		if (!spot) return null;
-		if (mode !== 'spring') return { left: spot.x, right: spot.x + spot.w, top: spot.y, h: spot.h };
-		const h = spot.h * drawn.height;
-		return { left: drawn.left, right: drawn.right, top: spot.y + (spot.h - h) / 2, h };
+		if (mode !== 'spring') return { left: spot.x, right: spot.x + spot.w, inset: 0 };
+		// The names take the inset back, to stay on the stop's line. In quarters of a pixel the two
+		// cancel exactly; any finer and the engines' rounding makes the names jump a pixel.
+		const inset = Math.round(spot.h * (1 - drawn.height) * 2) / 4;
+		return { left: drawn.left, right: drawn.right, inset };
 	});
 </script>
 
@@ -153,13 +155,13 @@
 		<span
 			class="spot ui-squircle"
 			data-look={look}
-			style:top="{box.top}px"
-			style:height="{box.h}px"
+			style:top="{spot.y + box.inset}px"
+			style:height="{spot.h - 2 * box.inset}px"
 			style:--sw-spot-left="{box.left}px"
 			style:--sw-spot-right="{box.right}px"
 			style:transition
 		>
-			<span class="spot-names">
+			<span class="spot-names" style:top="{-box.inset}px" style:height="{spot.h}px">
 				{#each names as name, i (i)}
 					<span style:left="{spots[i].x}px" style:width="{spots[i].w}px">{name}</span>
 				{/each}
@@ -198,8 +200,6 @@
 	}
 	.spot-names {
 		position: absolute;
-		top: 0;
-		bottom: 0;
 		left: calc(-1 * var(--sw-spot-left));
 	}
 	.spot-names span {
