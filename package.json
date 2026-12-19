@@ -15,8 +15,8 @@
 		"lint": "prettier --check . && eslint .",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
-		"test:unit": "vitest",
-		"test": "bun run test:unit -- --run",
+		"test:unit": "bun test --watch",
+		"test": "bun test",
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui"
 	},
@@ -37,8 +37,7 @@
 		"svelte": "^5.61.1",
 		"svelte-check": "^4.8.1",
 		"typescript": "^7.1.1-rc",
-		"vite": "^8.4.4",
-		"vitest": "^5.1.2"
+		"vite": "^8.4.4"
 	},
 	"dependencies": {
 		"@sveltejs/adapter-vercel": "^7.0.5",

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'bun:test';
 import { Morph, boxOf, onScreen } from './morph.js';
 
 /** A Web Animation stand-in: finish() or cancel() settles `finished`. */

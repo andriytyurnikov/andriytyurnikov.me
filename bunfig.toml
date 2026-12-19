@@ -1,0 +1,3 @@
+[test]
+# The specs in e2e/ are Playwright's, and fail under bun test.
+root = "src"

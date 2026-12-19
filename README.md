@@ -47,7 +47,7 @@ saves edits made in its editor back into the `.svelte` source, so check
 ```bash
 bun run lint       # prettier --check && eslint
 bun run check      # svelte-check (svelte + css diagnostics)
-bun run test       # vitest, single run
+bun run test       # bun test (Bun 1.5+), single run; test:unit watches
 bun run test:e2e   # playwright, builds and previews first
 bun run build
 ```

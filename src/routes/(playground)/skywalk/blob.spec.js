@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { Blob, DIALS, heightOf, TUNING } from './blob.js';
 
 const { windup: WINDUP, pull: PULL, lag: LAG } = TUNING;

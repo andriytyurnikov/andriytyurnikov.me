@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 import { ballPositionAt, planBallMotion } from './ball-motion.js';
 
 const options = { collisionZ: 0.04, squashedZ: 0.03, speed: 2, squashDuration: 0.3 };
