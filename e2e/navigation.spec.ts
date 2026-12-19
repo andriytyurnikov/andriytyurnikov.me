@@ -20,22 +20,14 @@ test.describe('Navigation', () => {
 		await expect(page.locator('text=Skywalk Experiment')).toBeVisible();
 		await expect(page.locator('text=Glowing Ice')).toBeVisible();
 		await expect(page.locator('text=ErgoUI')).toBeVisible();
-		await expect(page.locator('text=Field of View Map')).toBeVisible();
+		await expect(page.locator('a:has-text("cuelume-svelte")')).toHaveAttribute('target', '_blank');
+		await expect(page.locator('text=Field of View Map')).toHaveCount(0);
 		await expect(page.locator('text=Mobile-first Layouts')).toHaveCount(0);
 	});
 
-	test('garage to fov-map navigation', async ({ page }) => {
-		await page.goto('/garage');
-		await page.click('text=Field of View Map');
-		await expect(page).toHaveURL('/garage/fov-map');
-	});
-
-	test('fov-map back to garage', async ({ page }) => {
-		// Navigate to fov-map via garage to have history
-		await page.goto('/garage');
-		await page.click('text=Field of View Map');
-		await expect(page).toHaveURL('/garage/fov-map');
-		await page.goBack();
+	test('fov-map, off the board, opens by URL and leads back to the garage', async ({ page }) => {
+		await page.goto('/garage/fov-map');
+		await page.click('text=Back');
 		await expect(page).toHaveURL('/garage');
 	});
 
@@ -73,11 +65,11 @@ test.describe('Navigation', () => {
 
 	test('browser back button navigation', async ({ page }) => {
 		await page.goto('/');
-		await page.click('text=MY GARAGE');
+		await page.click('text=Research, in progress');
 		await expect(page).toHaveURL('/garage');
 
-		await page.click('text=Field of View Map');
-		await expect(page).toHaveURL('/garage/fov-map');
+		await page.click('text=Skywalk Experiment');
+		await expect(page).toHaveURL('/skywalk');
 
 		await page.goBack();
 		await expect(page).toHaveURL('/garage');

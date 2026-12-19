@@ -17,7 +17,7 @@ export default defineConfig(({ command }) => ({
 				runtime: 'nodejs24.x'
 			}),
 			prerender: {
-				// The playground routes, the Garage's hidden Ergonomic Typography and the
+				// The playground routes, the Garage's hidden articles and the
 				// /ergonomic-web redirect are static but unlinked, so the crawler never
 				// reaches them. Listing them here keeps them prerendered rather than served
 				// by a serverless function on every request.
@@ -25,6 +25,7 @@ export default defineConfig(({ command }) => ({
 					'*',
 					'/ergonomic-web',
 					'/garage/ergonomic-typography',
+					'/garage/fov-map',
 					'/garage/mobile-first-layouts',
 					'/3d',
 					'/colors',

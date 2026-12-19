@@ -5,10 +5,10 @@
 
 	// Each line says what the experiment proves, in the words of its own description.
 	// Glowing Ice heads the board (user, 2026-12-17), then Skywalk, which lives in the
-	// playground, at /skywalk. Glowing Ice and ErgoUI are published elsewhere, so their rows
-	// leave the site and end in ↗ (the Leaving Rule).
-	// Mobile-first Layouts left it the same day: reachable by URL only, so vite.config.js
-	// prerenders it.
+	// playground, at /skywalk. Glowing Ice, ErgoUI and cuelume-svelte are published elsewhere,
+	// so their rows leave the site and end in ↗ (the Leaving Rule).
+	// Mobile-first Layouts and Field of View Map left it: reachable by URL only, so
+	// vite.config.js prerenders them.
 	const departures = [
 		{
 			label: 'Glowing Ice',
@@ -28,9 +28,9 @@
 			href: 'https://ergoui.github.io/'
 		},
 		{
-			label: 'Field of View Map',
-			claim: 'Composition zoned by visual acuity',
-			href: resolve('garage/fov-map')
+			label: 'cuelume-svelte',
+			claim: 'Interaction sounds for SvelteKit',
+			href: 'https://github.com/andriytyurnikov/cuelume-svelte'
 		}
 	];
 

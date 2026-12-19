@@ -44,7 +44,7 @@ export const METADATA = {
 	'/(home)/(navbar)/garage': {
 		title: 'My garage — Andriy Tyurnikov',
 		description:
-			'Experiments in a zoom-like UI flown through clouds, page transitions and field-of-view mapping, and ErgoUI, ergonomic UI for the real world.'
+			'Experiments in a zoom-like UI flown through clouds, page transitions and interaction sounds, and ErgoUI, ergonomic UI for the real world.'
 	},
 	'/(home)/(navbar)/garage/ergonomic-typography': {
 		title: 'Ergonomic Typography — Andriy Tyurnikov',
